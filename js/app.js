@@ -1,0 +1,259 @@
+(() => {
+  'use strict';
+  const KEY = 'gorod-chudes-cms-v3';
+  const defaults = window.GOROD_DEFAULTS;
+  const supabase = window.gorodSupabase || null;
+  const clone = value => JSON.parse(JSON.stringify(value));
+  function normalizeData(saved) {
+    return {
+      members: Array.isArray(saved?.members) ? saved.members : clone(defaults.members),
+      committees: Array.isArray(saved?.committees) ? saved.committees : clone(defaults.committees),
+      projects: Array.isArray(saved?.projects) ? saved.projects : clone(defaults.projects),
+      gallery: Array.isArray(saved?.gallery) ? saved.gallery : [],
+      settings: {...clone(defaults.settings), ...(saved?.settings || {})}
+    };
+  }
+  const $ = id => document.getElementById(id);
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  function readData() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (!saved) return clone(defaults);
+      return normalizeData(saved);
+    } catch { return clone(defaults); }
+  }
+  let data = readData();
+  function notify(message) { const el=$('adminNotice'); if(el){el.textContent=message;el.hidden=false;} }
+  async function save(message='Изменения сохранены.') {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(data));
+      document.dispatchEvent(new Event('gorod-data-changed'));
+    } catch {
+      notify('Не удалось сохранить резервную копию в браузере. Проверьте свободное место.');
+      return;
+    }
+    if (!supabase) { notify('Supabase не подключён: изменения сохранены только в этом браузере.'); return; }
+    const { error } = await supabase.from('site_content').update({
+      data, updated_at: new Date().toISOString()
+    }).eq('id', 1).select('id').single();
+    if (error) {
+      console.error('Supabase save error:', error);
+      notify('Не удалось сохранить изменения в общей базе: ' + error.message);
+      return;
+    }
+    notify(message + ' Изменения опубликованы для всех посетителей.');
+  }
+  async function loadRemoteData() {
+    if (!supabase) return;
+    const { data: row, error } = await supabase.from('site_content').select('data').eq('id', 1).maybeSingle();
+    if (error) { console.warn('Не удалось загрузить данные Supabase:', error.message); return; }
+    if (row && row.data) {
+      data = normalizeData(row.data);
+      try { localStorage.setItem(KEY, JSON.stringify(data)); } catch {}
+    }
+  }
+  function watchRemoteData() {
+    if (!supabase) return;
+    supabase.channel('gorod-chudes-content')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'site_content', filter: 'id=eq.1' }, payload => {
+        if (payload.new && payload.new.data) {
+          data = normalizeData(payload.new.data);
+          try { localStorage.setItem(KEY, JSON.stringify(data)); } catch {}
+          document.dispatchEvent(new Event('gorod-data-changed'));
+        }
+      })
+      .subscribe();
+  }
+  function syncImages() {
+    const logo=data.settings.logo;
+    ['headerLogo'].forEach(id=>{if($(id)&&logo)$(id).src=logo;});
+    const banner=$('homeBanner'); if(banner&&data.settings.banner)banner.src=data.settings.banner;
+    const team=$('teamBanner'); if(team&&data.settings.teamBanner)team.src=data.settings.teamBanner;
+    document.querySelectorAll('.social-links a[aria-label="ВКонтакте"] img').forEach(img=>{if(data.settings.vkLogo)img.src=data.settings.vkLogo;});
+    document.querySelectorAll('.social-links a[aria-label="MAX"] img').forEach(img=>{if(data.settings.maxLogo)img.src=data.settings.maxLogo;});
+  }
+  function renderHome() {
+    if($('homeTitle'))$('homeTitle').innerHTML=esc(data.settings.homeTitle).replace('«Город ЧУДЕС»','<em>«Город ЧУДЕС»</em>');
+    if($('homeText'))$('homeText').textContent=data.settings.homeText;
+    if($('joinDescription'))$('joinDescription').textContent=data.settings.joinDescription||defaults.settings.joinDescription;
+    if($('joinStatusTitle'))$('joinStatusTitle').textContent=data.settings.joinOpen?'Набор открыт':'Набор временно закрыт';
+    if($('joinStatusText'))$('joinStatusText').textContent=data.settings.joinOpen?'Оставь заявку и стань частью команды.':'Следи за обновлениями в наших сообществах.';
+    if($('joinStatus'))$('joinStatus').classList.toggle('is-open',!!data.settings.joinOpen);
+    if($('joinDescription'))$('joinDescription').textContent=data.settings.joinOpen?'Сейчас открыт набор в ученическое самоуправление второго корпуса. Свяжись с нами через сообщества, чтобы узнать подробности.':(data.settings.joinDescription||defaults.settings.joinDescription);
+    const textBindings={homeSectionTitle:'homeSectionTitle',committeesTitle:'committeesTitle',galleryTitle:'galleryTitle',teamPageTitle:'teamPageTitle',teamPageText:'teamPageText',projectsPageTitle:'projectsPageTitle',projectsPageText:'projectsPageText'};
+    Object.entries(textBindings).forEach(([id,key])=>{if($(id)&&data.settings[key])$(id).textContent=data.settings[key];});
+    const cg=$('committeeGrid');
+    if(cg) cg.innerHTML=data.committees.map((c,i)=>`<article class="committee-card glass-panel"><span class="feature-index">НАПРАВЛЕНИЕ / ${String(i+1).padStart(2,'0')}</span><h3>${esc(c.name)}</h3><p>${esc(c.description)}</p><small>Председатель: ${esc(c.chair||'не указан')}</small></article>`).join('');
+    const gg=$('galleryGrid');
+    if(gg){gg.innerHTML=data.gallery.slice(0,12).map(g=>`<figure class="gallery-item glass-panel"><img src="${esc(g.image_url)}" alt="${esc(g.caption)}"><figcaption>${esc(g.caption)}</figcaption></figure>`).join('');if($('galleryEmpty'))$('galleryEmpty').hidden=data.gallery.length>0;}
+  }
+  function renderTeam() {
+    const root=$('teamGroups'); if(!root)return;
+    const order=['Наставник','Куратор','Председатель','Заместитель председателя'];
+    const leadership=order.flatMap(role=>data.members.filter(m=>(m.kind||'Участник')===role));
+    const others=data.members.filter(m=>!order.includes(m.kind||'Участник'));
+    const card=m=>`<article class="person-card glass-panel"><div class="person-content"><span class="person-kicker">${esc(m.role||m.kind)}</span><h3>${esc(m.name)}</h3>${m.schoolClass?`<p class="person-meta">${esc(m.schoolClass)}</p>`:''}${m.committee?`<p class="person-meta">${esc(m.committee)}</p>`:''}${m.bio?`<p class="person-bio">${esc(m.bio)}</p>`:''}</div></article>`;
+    let html='';
+    if(leadership.length)html+=`<section class="team-group leadership-group"><div class="people-grid leadership-grid">${leadership.map(card).join('')}</div></section>`;
+    if(others.length)html+=`<section class="team-group"><div class="section-heading"><div><span class="eyebrow">КОМАНДА</span><h2>Участники</h2></div><span class="count-pill">${others.length}</span></div><div class="people-grid">${others.map(card).join('')}</div></section>`;
+    root.innerHTML=html||'<p class="empty-state">Состав команды скоро появится.</p>';
+  }
+  function renderProjects() {
+    const root=$('projectGrid'); if(!root)return;
+    root.innerHTML=data.projects.map(p=>{
+      const upcoming=p.status==='Планируется';
+      return `<article class="event-row ${upcoming?'event-upcoming':''}"><span class="event-date">${upcoming?'СКОРО':esc(p.date||'Дата уточняется')}</span><div class="event-copy"><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p></div><span class="event-arrow" aria-hidden="true">${upcoming?'✦':'↗'}</span></article>`;
+    }).join('');
+    if($('projectEmpty'))$('projectEmpty').hidden=data.projects.length>0;
+  }
+  function render() { data=readData(); syncImages(); renderHome(); renderTeam(); renderProjects(); }
+  document.addEventListener('gorod-data-changed',()=>{data=readData();syncImages();renderHome();renderTeam();renderProjects();});
+  if($('menuToggle')) { $('menuToggle').addEventListener('click',()=>{const open=$('mainNav').classList.toggle('open');$('menuToggle').classList.toggle('is-open',open);$('menuToggle').setAttribute('aria-expanded',String(open));$('menuToggle').setAttribute('aria-label',open?'Закрыть меню':'Открыть меню');}); document.querySelectorAll('#mainNav a').forEach(a=>a.addEventListener('click',()=>{$('mainNav').classList.remove('open');$('menuToggle').classList.remove('is-open');$('menuToggle').setAttribute('aria-expanded','false');})); }
+  if($('year'))$('year').textContent=new Date().getFullYear();
+  async function boot() {
+    await loadRemoteData();
+    render();
+    watchRemoteData();
+    if ($('adminNotice')) initAdminGate();
+  }
+  boot();
+
+  function initAdminGate() {
+    const login = $('adminLogin');
+    const workspace = $('adminWorkspace');
+    const form = $('adminLoginForm');
+    const email = $('adminEmail');
+    const password = $('adminPassword');
+    const error = $('loginError');
+    async function isAdmin(user) {
+      if (!supabase || !user) return false;
+      const { data: record, error: checkError } = await supabase
+        .from('admin_users').select('user_id').eq('user_id', user.id).maybeSingle();
+      if (checkError) { console.error('Admin permission check:', checkError); return false; }
+      return !!record;
+    }
+    async function showWorkspace(user) {
+      if (!(await isAdmin(user))) {
+        await supabase.auth.signOut();
+        error.textContent = 'У этой учётной записи нет прав администратора.';
+        error.hidden = false;
+        return;
+      }
+      login.hidden = true;
+      workspace.hidden = false;
+      initAdmin();
+    }
+    if (supabase) {
+      supabase.auth.getSession().then(({ data: sessionData }) => {
+        if (sessionData.session) showWorkspace(sessionData.session.user);
+      });
+    } else {
+      error.textContent = 'Не удалось подключиться к Supabase. Обновите страницу и попробуйте снова.';
+      error.hidden = false;
+    }
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      error.hidden = true;
+      if (!supabase) { error.textContent = 'Сервис входа временно недоступен.'; error.hidden = false; return; }
+      const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
+        email: email.value.trim(), password: password.value
+      });
+      if (authError) {
+        error.textContent = 'Не удалось войти. Проверьте электронную почту и пароль.';
+        error.hidden = false;
+        return;
+      }
+      if (!(await isAdmin(authData.user))) {
+        await supabase.auth.signOut();
+        error.textContent = 'У этой учётной записи нет прав администратора.';
+        error.hidden = false;
+        return;
+      }
+      password.value = '';
+      await loadRemoteData();
+      render();
+      login.hidden = true;
+      workspace.hidden = false;
+      initAdmin();
+    });
+    $('adminLogout').addEventListener('click', async () => {
+      if (supabase) await supabase.auth.signOut();
+      workspace.hidden = true;
+      login.hidden = false;
+      password.value = '';
+      error.hidden = true;
+      password.focus();
+    });
+  }
+
+  function initAdmin() {
+    document.querySelectorAll('[data-tab]').forEach(button=>button.addEventListener('click',()=>{
+      document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b===button));
+      document.querySelectorAll('.admin-tab').forEach(panel=>panel.hidden=panel.id!=='tab-'+button.dataset.tab);
+    }));
+    const makeId=prefix=>prefix+'-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);
+    const val=id=>$(id).value.trim();
+    async function compressImage(file, callback) {
+      if(!file)return;
+      if(!file.type.startsWith('image/')){notify('Выберите файл изображения.');return;}
+      if(!supabase){notify('Для загрузки фотографий необходимо подключение к Supabase.');return;}
+      const reader=new FileReader(); reader.onload=()=>{
+        const img=new Image(); img.onload=()=>{
+          const max=1800,scale=Math.min(1,max/Math.max(img.width,img.height));
+          const canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
+          canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+          canvas.toBlob(async blob=>{
+            if(!blob){notify('Не удалось обработать изображение.');return;}
+            const ext='jpg';
+            const path='uploads/'+Date.now()+'-'+Math.random().toString(36).slice(2,9)+'.'+ext;
+            const {error}=await supabase.storage.from('site-images').upload(path,blob,{contentType:'image/jpeg',upsert:false});
+            if(error){console.error(error);notify('Не удалось загрузить фотографию: '+error.message);return;}
+            const {data:publicData}=supabase.storage.from('site-images').getPublicUrl(path);
+            callback(publicData.publicUrl);
+          },'image/jpeg',.82);
+        };img.onerror=()=>notify('Не удалось прочитать изображение.');img.src=reader.result;
+      };reader.readAsDataURL(file);
+    }
+    function preview(fileInput,previewId,targetId){$(fileInput).addEventListener('change',e=>compressImage(e.target.files[0],url=>{$(targetId).value=url;$(previewId).src=url;$(previewId).hidden=false;}));}
+    function resetForm(ids, heading, title){ids.forEach(id=>{if($(id))$(id).value='';});if($(heading))$(heading).textContent=title;}
+    function renderAdmin(){
+      $('memberList').innerHTML=data.members.map(m=>`<div class="admin-list-row"><div><b>${esc(m.name)}</b><small>${esc(m.kind)} · ${esc(m.role)}</small></div><div><button data-edit-member="${esc(m.id)}">Изменить</button><button data-delete-member="${esc(m.id)}" class="delete-link">Удалить</button></div></div>`).join('')||'<p class="admin-help">Участников пока нет.</p>';
+      $('committeeList').innerHTML=data.committees.map(c=>`<div class="admin-list-row"><div><b>${esc(c.name)}</b><small>Председатель: ${esc(c.chair||'не указан')}</small></div><div><button data-edit-committee="${esc(c.id)}">Изменить</button><button data-delete-committee="${esc(c.id)}" class="delete-link">Удалить</button></div></div>`).join('')||'<p class="admin-help">Комитетов пока нет.</p>';
+      $('projectList').innerHTML=data.projects.map(p=>`<div class="admin-list-row"><div><b>${esc(p.title)}</b><small>${esc(p.status)} · ${esc(p.date)}</small></div><div><button data-edit-project="${esc(p.id)}">Изменить</button><button data-delete-project="${esc(p.id)}" class="delete-link">Удалить</button></div></div>`).join('')||'<p class="admin-help">Проектов пока нет.</p>';
+      $('galleryList').innerHTML=data.gallery.map(g=>`<div class="gallery-admin-item"><img src="${esc(g.image_url)}" alt=""><div><b>${esc(g.caption)}</b><button class="delete-link" data-delete-gallery="${esc(g.id)}">Удалить</button></div></div>`).join('')||'<p class="admin-help">Фотографий пока нет.</p>';
+      document.querySelectorAll('[data-edit-member]').forEach(b=>b.onclick=()=>{const m=data.members.find(x=>x.id===b.dataset.editMember);if(!m)return;Object.entries({memberId:m.id,memberName:m.name,memberRole:m.role,memberKind:m.kind,memberClass:m.schoolClass,memberCommittee:m.committee,memberBio:m.bio,memberPhoto:m.photo_url}).forEach(([id,v])=>$(id).value=v||'');$('memberPreview').src=m.photo_url||'';$('memberPreview').hidden=!m.photo_url;$('memberFormHeading').textContent='Изменить участника';});
+      document.querySelectorAll('[data-delete-member]').forEach(b=>b.onclick=()=>{if(confirm('Удалить участника?')){data.members=data.members.filter(x=>x.id!==b.dataset.deleteMember);save('Участник удалён.');renderAdmin();}});
+      document.querySelectorAll('[data-edit-committee]').forEach(b=>b.onclick=()=>{const c=data.committees.find(x=>x.id===b.dataset.editCommittee);if(!c)return;Object.entries({committeeId:c.id,committeeName:c.name,committeeDescription:c.description,committeeChair:c.chair}).forEach(([id,v])=>$(id).value=v||'');$('committeeFormHeading').textContent='Изменить комитет';});
+      document.querySelectorAll('[data-delete-committee]').forEach(b=>b.onclick=()=>{if(confirm('Удалить комитет?')){data.committees=data.committees.filter(x=>x.id!==b.dataset.deleteCommittee);save('Комитет удалён.');renderAdmin();}});
+      document.querySelectorAll('[data-edit-project]').forEach(b=>b.onclick=()=>{const p=data.projects.find(x=>x.id===b.dataset.editProject);if(!p)return;Object.entries({projectId:p.id,projectTitle:p.title,projectDescription:p.description,projectStatus:p.status,projectDate:p.date,projectImage:p.image_url}).forEach(([id,v])=>$(id).value=v||'');$('projectPreview').src=p.image_url||'';$('projectPreview').hidden=!p.image_url;$('projectFormHeading').textContent='Изменить проект / событие';});
+      document.querySelectorAll('[data-delete-project]').forEach(b=>b.onclick=()=>{if(confirm('Удалить проект или событие?')){data.projects=data.projects.filter(x=>x.id!==b.dataset.deleteProject);save('Проект удалён.');renderAdmin();}});
+      document.querySelectorAll('[data-delete-gallery]').forEach(b=>b.onclick=()=>{if(confirm('Удалить фотографию из галереи?')){data.gallery=data.gallery.filter(x=>x.id!==b.dataset.deleteGallery);save('Фотография удалена.');renderAdmin();}});
+    }
+    $('memberForm').onsubmit=e=>{e.preventDefault();const id=val('memberId')||makeId('member');const item={id,name:val('memberName'),role:val('memberRole'),kind:$('memberKind').value,schoolClass:val('memberClass'),committee:val('memberCommittee'),bio:val('memberBio'),photo_url:val('memberPhoto')};const i=data.members.findIndex(x=>x.id===id);if(i>=0)data.members[i]=item;else data.members.push(item);save('Карточка участника сохранена.');resetForm(['memberId','memberName','memberRole','memberClass','memberCommittee','memberBio','memberPhoto'],'memberFormHeading','Добавить участника');$('memberPreview').hidden=true;$('memberPhotoFile').value='';renderAdmin();};
+    $('committeeForm').onsubmit=e=>{e.preventDefault();const id=val('committeeId')||makeId('committee');const item={id,name:val('committeeName'),description:val('committeeDescription'),chair:val('committeeChair')};const i=data.committees.findIndex(x=>x.id===id);if(i>=0)data.committees[i]=item;else data.committees.push(item);save('Комитет сохранён.');resetForm(['committeeId','committeeName','committeeDescription','committeeChair'],'committeeFormHeading','Добавить комитет');renderAdmin();};
+    $('projectForm').onsubmit=e=>{e.preventDefault();const id=val('projectId')||makeId('project');const item={id,title:val('projectTitle'),description:val('projectDescription'),status:$('projectStatus').value,date:val('projectDate'),image_url:val('projectImage')};const i=data.projects.findIndex(x=>x.id===id);if(i>=0)data.projects[i]=item;else data.projects.unshift(item);save('Проект или событие сохранено.');resetForm(['projectId','projectTitle','projectDescription','projectDate','projectImage'],'projectFormHeading','Добавить проект / событие');$('projectStatus').value='Планируется';$('projectPreview').hidden=true;$('projectImageFile').value='';renderAdmin();};
+    $('galleryForm').onsubmit=e=>{e.preventDefault();const image=val('galleryUrl');if(!image){notify('Добавьте фотографию: выберите файл или укажите URL.');return;}data.gallery.unshift({id:makeId('photo'),caption:val('galleryCaption'),image_url:image});save('Фотография добавлена в галерею.');$('galleryCaption').value='';$('galleryUrl').value='';$('galleryFile').value='';$('galleryPreview').hidden=true;renderAdmin();};
+    $('clearMember').onclick=()=>{resetForm(['memberId','memberName','memberRole','memberClass','memberCommittee','memberBio','memberPhoto'],'memberFormHeading','Добавить участника');$('memberPreview').hidden=true;};
+    $('clearCommittee').onclick=()=>resetForm(['committeeId','committeeName','committeeDescription','committeeChair'],'committeeFormHeading','Добавить комитет');
+    $('clearProject').onclick=()=>{resetForm(['projectId','projectTitle','projectDescription','projectDate','projectImage'],'projectFormHeading','Добавить проект / событие');$('projectStatus').value='Планируется';$('projectPreview').hidden=true;};
+    preview('memberPhotoFile','memberPreview','memberPhoto');preview('projectImageFile','projectPreview','projectImage');preview('galleryFile','galleryPreview','galleryUrl');
+    document.querySelectorAll('.photo-setting').forEach(form=>{
+      const key=form.dataset.setting,input=form.querySelector('input[type=file]'),url=form.querySelector('.setting-url'),img=$('preview-'+key);url.value=data.settings[key]||'';img.src=data.settings[key]||'';
+      input.onchange=e=>compressImage(e.target.files[0],v=>{url.value=v;img.src=v;});
+      form.onsubmit=e=>{e.preventDefault();data.settings[key]=url.value.trim();save('Изображение обновлено.');};
+    });
+    $('homeTitleInput').value=data.settings.homeTitle;$('homeTextInput').value=data.settings.homeText;
+    if($('joinOpenInput'))$('joinOpenInput').checked=!!data.settings.joinOpen;
+    if($('joinDescriptionInput'))$('joinDescriptionInput').value=data.settings.joinDescription||defaults.settings.joinDescription;
+    const textInputs={homeSectionTitleInput:'homeSectionTitle',committeesTitleInput:'committeesTitle',galleryTitleInput:'galleryTitle',teamPageTitleInput:'teamPageTitle',teamPageTextInput:'teamPageText',projectsPageTitleInput:'projectsPageTitle',projectsPageTextInput:'projectsPageText'};
+    Object.entries(textInputs).forEach(([id,key])=>{if($(id))$(id).value=data.settings[key]||'';});
+    $('textsForm').onsubmit=e=>{e.preventDefault();data.settings.homeTitle=val('homeTitleInput');data.settings.homeText=val('homeTextInput');data.settings.joinOpen=$('joinOpenInput').checked;data.settings.joinDescription=val('joinDescriptionInput');
+      const textInputs={homeSectionTitleInput:'homeSectionTitle',committeesTitleInput:'committeesTitle',galleryTitleInput:'galleryTitle',teamPageTitleInput:'teamPageTitle',teamPageTextInput:'teamPageText',projectsPageTitleInput:'projectsPageTitle',projectsPageTextInput:'projectsPageText'};
+      Object.entries(textInputs).forEach(([id,key])=>{if($(id))data.settings[key]=val(id);});
+      save('Тексты сайта обновлены.');};
+    $('exportData').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='gorod-chudes-backup.json';a.click();URL.revokeObjectURL(a.href);};
+    $('importData').onchange=e=>{const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const d=JSON.parse(reader.result);if(!Array.isArray(d.members)||!Array.isArray(d.committees)||!Array.isArray(d.projects)||!Array.isArray(d.gallery)||!d.settings)throw Error();data=d;save('Резервная копия восстановлена.');renderAdmin();}catch{notify('Не удалось прочитать резервную копию: проверьте формат JSON.');}};reader.readAsText(file);};
+    $('resetData').onclick=()=>{if(confirm('Сбросить все локальные изменения и восстановить исходное содержимое?')){data=clone(defaults);save('Исходные данные восстановлены.');renderAdmin();location.reload();}};
+    renderAdmin();
+  }
+})();

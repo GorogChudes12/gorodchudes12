@@ -107,7 +107,9 @@
   function renderStories(){
     const rail=$('storiesRail'); if(!rail)return;
     const stories=[...(data.stories||[])].sort((a,b)=>(b.created_at||'').localeCompare(a.created_at||''));
-    rail.innerHTML=stories.length?stories.map((s,i)=>`<button type="button" class="story-bubble" data-story-index="${i}" aria-label="Открыть историю: ${esc(s.title)}"><span class="story-ring"><img src="${esc(s.image_url)}" alt=""></span><b>${esc(s.title)}</b></button>`).join(''):'<p class="empty-state">Новые истории скоро появятся.</p>';
+    const section=rail.closest('.stories-section');
+    if(section)section.hidden=stories.length===0;
+    rail.innerHTML=stories.map((s,i)=>`<button type="button" class="story-bubble" data-story-index="${i}" aria-label="Открыть историю: ${esc(s.title)}"><span class="story-ring"><img src="${esc(s.image_url)}" alt=""></span><b>${esc(s.title)}</b></button>`).join('');
     rail.querySelectorAll('[data-story-index]').forEach(button=>button.addEventListener('click',()=>openStory(Number(button.dataset.storyIndex))));
   }
   function openStory(index){
@@ -127,12 +129,24 @@
   if($('storyNext'))$('storyNext').addEventListener('click',()=>moveStory(1));
   if($('storyViewer'))$('storyViewer').addEventListener('click',e=>{if(e.target.id==='storyViewer')closeStory();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeStory();if(!$('storyViewer')?.hidden&&e.key==='ArrowRight')moveStory(1);if(!$('storyViewer')?.hidden&&e.key==='ArrowLeft')moveStory(-1);});
+  const blockedProfanity=[/х[уy][йиеёяю]/i,/п[иеы]зд/i,/бл[яе]д/i,/блят/i,/еб[а-яё]*/i,/ёб[а-яё]*/i,/нах[уy]/i,/муд[а-яё]*/i,/гандон/i,/залуп/i,/шлюх/i,/су[ч4]к/i];
+  function containsProfanity(value){
+    const normalized=String(value||'').toLowerCase().replace(/ё/g,'е')
+      .replace(/[0о]/g,'о').replace(/[3з]/g,'з').replace(/[4а]/g,'а')
+      .replace(/[!|]/g,'и').replace(/[^a-zа-я0-9]+/g,'');
+    return blockedProfanity.some(pattern=>pattern.test(normalized));
+  }
   const ideaForm=$('publicIdeaForm');
   if(ideaForm)ideaForm.addEventListener('submit',async e=>{
     e.preventDefault();const notice=$('ideaFormNotice'),button=ideaForm.querySelector('button[type="submit"]');
     if(!supabase){notice.textContent='Отправка временно недоступна. Попробуй немного позже.';return;}
     button.disabled=true;notice.textContent='Отправляем…';
     const payload={name:$('ideaName').value.trim(),school_class:$('ideaClass').value.trim(),message:$('ideaMessage').value.trim()};
+    if(containsProfanity(payload.name)||containsProfanity(payload.school_class)||containsProfanity(payload.message)){
+      button.disabled=false;
+      notice.textContent='В предложении обнаружены недопустимые выражения. Пожалуйста, убери их и отправь идею снова.';
+      return;
+    }
     const {error}=await supabase.from('idea_submissions').insert(payload);
     button.disabled=false;
     if(error){console.error('Idea submission:',error);notice.textContent='Не удалось отправить идею. Попробуй ещё раз позже.';return;}

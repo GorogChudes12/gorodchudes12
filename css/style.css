@@ -210,3 +210,54 @@ p,.site-footer,.project-bottom,.person-content p{color:#9A8B70}
  .main-nav{background:rgba(255,253,245,.97);border-color:#E9D58C}
  .main-nav a.active{background:#FFF1B8}
 }
+
+
+/* Warm sunflower palette — yellow-led, deliberately not black/yellow branded */
+:root{
+  --ink:#383329;
+  --muted:#9A8B70;
+  --yellow:#DDBB55;
+  --gold:#C9A64A;
+  --line:rgba(154,139,112,.20);
+  --glass:rgba(255,253,245,.86);
+  --shadow:0 18px 55px rgba(94,77,39,.08);
+}
+html,body{background:#FFFDF5!important;color:#383329}
+body{background:linear-gradient(145deg,#FFFDF5 0%,#FBF5E5 55%,#F5E9C9 100%)!important;color:#383329}
+.site-header,.glass-panel{background:rgba(255,253,245,.88)!important;border-color:rgba(255,255,255,.94)!important}
+.intro,.feature-card,.committee-card,.gallery-item,.motto,.person-card,.project-card,.admin-card,.admin-login-card{
+ background:rgba(250,245,226,.82)!important;border-color:rgba(201,166,74,.28)!important;
+}
+.hero-section{background:linear-gradient(112deg,#E7CC7B 0%,#F0DFAE 52%,#FBF5E5 100%)!important}
+.hero-section:before,.hero-section:after{background:rgba(255,253,245,.34)}
+.hero-primary,.primary-button,.admin-tabs button.active{
+ background:#DDBB55!important;color:#383329!important;border-color:#DDBB55!important;
+}
+.hero-secondary{color:#806D49;border-color:#C9A64A}
+.hero-image-note{background:rgba(255,253,245,.94);color:#806D49;border-color:#fff}
+.card-link{border-color:#C9A64A;color:#806D49}
+.count-pill,.status-pill{background:#F2E6BF;color:#806D49}
+.event-row{background:rgba(250,245,226,.86);border-color:rgba(201,166,74,.32)}
+.event-upcoming{background:linear-gradient(105deg,#F2E6BF,#FFFDF5);border-color:#C9A64A}
+.join-section{background:linear-gradient(120deg,#E7CC7B,#F0DFAE 58%,#FBF5E5)!important}
+.join-card{background:rgba(255,253,245,.9)!important;border-color:#fff}
+.join-status{background:rgba(250,245,226,.9);border-color:#fff}
+.join-status-mark{background:#E7CC7B;color:#383329}
+.join-max{background:#DDBB55!important;color:#383329!important}
+.admin-tabs{background:rgba(255,253,245,.94)}
+.admin-tabs button{background:#F6EBCB;color:#806D49;border-color:#D8C28A}
+.admin-card input:not([type=file]),.admin-card textarea,.admin-card select,.admin-login-card input{
+ background:#FFFDF5;color:#383329;border-color:rgba(154,139,112,.28)
+}
+.admin-card input:focus,.admin-card textarea:focus,.admin-card select:focus,.admin-login-card input:focus{
+ border-color:#C9A64A;box-shadow:0 0 0 3px rgba(221,187,85,.22)
+}
+.soft-button{background:#F2E6BF;color:#5E5138}
+.admin-notice,.storage-warning{background:#F6EBCB;border-color:#D8C28A;color:#806D49}
+.admin-check-label{background:#F6EBCB;border-color:#D8C28A}
+.photo-setting .wide-preview{background:#F6EBCB}
+.person-photo{background:linear-gradient(145deg,#F6EBCB,#FFFDF5)}
+.photo-empty{background:radial-gradient(circle at 50% 35%,rgba(255,253,245,.9),transparent 40%),linear-gradient(145deg,#F6EBCB,#D8C28A)}
+.menu-toggle{background:#F6EBCB;border-color:#D8C28A}
+.menu-toggle span{background:#383329}
+@media(max-width:700px){.main-nav{background:rgba(255,253,245,.98);border-color:#D8C28A}.main-nav a.active{background:#F2E6BF}}

@@ -4,7 +4,7 @@
   const status=document.getElementById('pushStatus');
   if(!button)return;
   // Public VAPID key; the private key stays in Supabase Function Secrets.
-  const VAPID_PUBLIC_KEY='BM1FN9ZK8kMEyvsJA5FDuSrqDcTapvMcXzPSvmd_2uUFzwMMRl4DZNnhWvgloO7UL6Bfl560rjqdK_3YyZa9zGc';
+  const VAPID_PUBLIC_KEY='BJUkZ3qO_GhUMalfWw8D8FQ5yL9APtk_QaVrE0d3iDWuLRXNxTqV3RFx-VCrYIJY__YIJYwU4f0fOCNMoYh55i0';
   const client=window.gorodSupabase;
   const say=message=>{if(status)status.textContent=message;};
   const decodeKey=value=>{const padding='='.repeat((4-value.length%4)%4);const base=(value+padding).replace(/-/g,'+').replace(/_/g,'/');const raw=atob(base);return Uint8Array.from([...raw].map(c=>c.charCodeAt(0)));};

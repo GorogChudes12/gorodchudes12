@@ -396,3 +396,65 @@ body.story-open{overflow:hidden}
 .faq-main{width:min(980px,calc(100% - 36px));margin:55px auto 80px}.faq-intro{padding:24px 0 28px}.faq-intro h1{font-size:clamp(42px,7vw,68px);letter-spacing:-.065em;line-height:1.04;margin:16px 0}.faq-intro h1 em{font-style:normal;color:#a87900}.faq-intro p{max-width:640px;color:#777}
 .faq-group{margin:48px 0}.faq-group .section-heading{margin-bottom:20px}.faq-item{padding:0 22px;margin:10px 0;border-radius:19px;overflow:hidden}.faq-item summary{list-style:none;cursor:pointer;position:relative;padding:19px 34px 19px 0;font-size:14px;font-weight:800}.faq-item summary::-webkit-details-marker{display:none}.faq-item summary:after{content:'+';position:absolute;right:2px;top:15px;font-size:23px;color:#9a7600}.faq-item[open] summary:after{content:'−'}.faq-item p{margin:0;padding:0 0 19px;font-size:13px;color:#666}.faq-item a{color:#8b6800;text-decoration:underline}.update-item{padding:20px 22px;border-radius:19px;margin:12px 0}.update-item time{font-size:10px;font-weight:800;letter-spacing:.08em;color:#9a7600}.update-item h3{font-size:17px;margin:9px 0 5px}.update-item p{font-size:12px;margin:0;color:#686b67}
 @media(max-width:700px){.faq-main{margin:32px auto 65px}.faq-group{margin:35px 0}.faq-item{padding:0 16px}.faq-item summary{font-size:12px}.update-item{padding:17px}}
+
+/* FAQ page — polished Telegram-inspired liquid glass */
+.faq-page{background:radial-gradient(ellipse at 12% 8%,rgba(255,224,112,.42),transparent 34%),radial-gradient(ellipse at 90% 35%,rgba(255,255,255,.72),transparent 35%),linear-gradient(145deg,#f8f5e9 0%,#f3edda 48%,#faf8f1 100%);background-attachment:fixed}
+.faq-page:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(rgba(150,124,57,.10) .7px,transparent .7px);background-size:17px 17px;opacity:.35}
+.faq-page .site-header{width:min(1180px,calc(100% - 36px));margin:18px auto 0;border-radius:24px;padding:12px 20px;background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(255,255,255,.40));backdrop-filter:blur(34px) saturate(190%);-webkit-backdrop-filter:blur(34px) saturate(190%);box-shadow:0 12px 35px rgba(90,76,37,.08),inset 0 1px 0 #fff}
+.faq-page .faq-main{width:min(1040px,calc(100% - 38px));margin:42px auto 90px}
+.faq-hero{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:space-between;min-height:290px;padding:clamp(28px,5vw,58px);border-radius:34px;background:linear-gradient(125deg,rgba(255,255,255,.82),rgba(255,255,255,.48) 56%,rgba(255,239,180,.50));border:1px solid rgba(255,255,255,.92);box-shadow:0 24px 65px rgba(87,73,34,.10),inset 0 1.5px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.55);backdrop-filter:blur(38px) saturate(190%);-webkit-backdrop-filter:blur(38px) saturate(190%)}
+.faq-hero:before,.faq-hero:after{content:"";position:absolute;border-radius:50%;z-index:-1;pointer-events:none}
+.faq-hero:before{width:360px;height:360px;right:5%;top:-190px;background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.95),rgba(255,219,94,.25) 48%,rgba(255,255,255,0) 72%);filter:blur(2px)}
+.faq-hero:after{width:260px;height:260px;right:23%;bottom:-200px;background:rgba(255,213,83,.20);filter:blur(28px)}
+.faq-hero-copy{max-width:640px;position:relative;z-index:2}
+.faq-hero .eyebrow,.faq-group-heading .eyebrow{font-size:10px;letter-spacing:.16em;font-weight:850;color:#9b7a24}
+.faq-hero h1{font-size:clamp(46px,7vw,78px);line-height:.98;letter-spacing:-.075em;margin:19px 0 15px;color:#29271f}
+.faq-hero h1 em{font-style:normal;color:#bd941d}
+.faq-hero p{max-width:560px;color:#777365;font-size:14px;line-height:1.8;margin:0}
+.faq-hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+.faq-hero-meta span{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid rgba(255,255,255,.9);border-radius:99px;background:rgba(255,255,255,.48);box-shadow:inset 0 1px 0 #fff;color:#726746;font-size:10px;font-weight:750;backdrop-filter:blur(14px)}
+.faq-hero-meta i{width:6px;height:6px;border-radius:50%;background:#d7ad2d;box-shadow:0 0 0 3px rgba(215,173,45,.15)}
+.faq-hero-orb{flex:0 0 clamp(120px,20vw,220px);width:clamp(120px,20vw,220px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;margin:0 3% 0 20px;background:radial-gradient(circle at 32% 25%,rgba(255,255,255,.98),rgba(255,255,255,.60) 25%,rgba(255,222,115,.45) 52%,rgba(226,187,68,.22) 70%,rgba(255,255,255,.36));border:1px solid rgba(255,255,255,.95);box-shadow:0 22px 55px rgba(156,124,37,.16),inset 0 3px 8px rgba(255,255,255,.95),inset 0 -12px 28px rgba(197,159,52,.12);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%)}
+.faq-hero-orb span{font-size:clamp(62px,10vw,112px);font-weight:850;letter-spacing:-.1em;color:rgba(157,119,19,.78);text-shadow:0 2px 0 #fff,0 12px 24px rgba(126,93,13,.13);transform:translateY(-5px)}
+.faq-page .faq-group{margin:58px 0 0}
+.faq-group-heading{display:flex;align-items:center;gap:17px;margin:0 0 22px 5px}
+.faq-group-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:17px;font-size:22px;color:#9b791f;background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(255,255,255,.38));border:1px solid rgba(255,255,255,.95);box-shadow:0 8px 22px rgba(95,79,37,.08),inset 0 1px 0 #fff;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.faq-group-heading h2{font-size:clamp(25px,4vw,34px);letter-spacing:-.055em;margin:4px 0 3px;color:#302d24}
+.faq-group-heading h2 em{font-style:normal;color:#b38a19}
+.faq-group-heading p{margin:0;color:#88816e;font-size:12px;line-height:1.6}
+.faq-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.faq-page .faq-item{position:relative;margin:0;padding:0 20px;border-radius:21px;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.76),rgba(255,255,255,.42));border:1px solid rgba(255,255,255,.92);box-shadow:0 12px 30px rgba(77,67,39,.065),inset 0 1px 0 #fff;backdrop-filter:blur(28px) saturate(185%);-webkit-backdrop-filter:blur(28px) saturate(185%);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.faq-page .faq-item:hover{transform:translateY(-2px);box-shadow:0 17px 38px rgba(77,67,39,.10),inset 0 1px 0 #fff;border-color:#fff}
+.faq-page .faq-item summary{padding:20px 34px 20px 0;font-size:13px;line-height:1.5;color:#38352c}
+.faq-page .faq-item summary:after{top:50%;transform:translateY(-52%);right:0;width:25px;height:25px;display:grid;place-items:center;border-radius:50%;font-size:17px;color:#97751d;background:rgba(226,194,103,.18);border:1px solid rgba(215,186,98,.18)}
+.faq-page .faq-item p{font-size:12px;line-height:1.8;color:#777365;padding:0 0 20px}
+.faq-page .faq-item a{color:#98741b;font-weight:750}
+.faq-page .updates-list{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.faq-page .update-item{position:relative;margin:0;padding:23px 23px 24px;border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(255,255,255,.40));border:1px solid rgba(255,255,255,.94);box-shadow:0 13px 32px rgba(77,67,39,.07),inset 0 1px 0 #fff;backdrop-filter:blur(28px) saturate(185%);-webkit-backdrop-filter:blur(28px) saturate(185%);overflow:hidden}
+.faq-page .update-item:before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:0 4px 4px 0;background:linear-gradient(#e9c34e,#f4e3a8)}
+.faq-page .update-item time{display:inline-block;padding:6px 10px;border-radius:99px;background:rgba(225,193,101,.16);color:#97751d;font-size:9px}
+.faq-page .update-item h3{font-size:16px;letter-spacing:-.025em;color:#38352c;margin:13px 0 7px}
+.faq-page .update-item p{font-size:12px;line-height:1.75;color:#777365}
+.faq-page .mobile-dock{background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(255,255,255,.50));border:1px solid rgba(255,255,255,.9);box-shadow:0 12px 38px rgba(66,56,31,.13),inset 0 1px 0 #fff;backdrop-filter:blur(34px) saturate(190%);-webkit-backdrop-filter:blur(34px) saturate(190%)}
+.faq-page .site-footer{color:#8a826f}
+@media(max-width:700px){
+ .faq-page .site-header{width:calc(100% - 22px);margin-top:10px;padding:9px 12px;border-radius:19px}
+ .faq-page .faq-main{width:calc(100% - 26px);margin:22px auto 65px}
+ .faq-hero{min-height:0;padding:27px 22px;border-radius:26px}
+ .faq-hero h1{font-size:clamp(43px,12vw,60px);margin:16px 0 12px}
+ .faq-hero p{font-size:12px;line-height:1.7}
+ .faq-hero-meta{gap:7px;margin-top:18px}.faq-hero-meta span{font-size:9px;padding:8px 10px}
+ .faq-hero-orb{position:absolute;right:-32px;top:-30px;width:125px;opacity:.35;margin:0}
+ .faq-hero-orb span{font-size:70px}
+ .faq-page .faq-group{margin-top:39px}
+ .faq-group-heading{gap:12px;margin-left:2px;margin-bottom:16px}
+ .faq-group-icon{width:42px;height:42px;flex-basis:42px;border-radius:14px}
+ .faq-group-heading h2{font-size:25px}.faq-group-heading p{font-size:10px}
+ .faq-list,.faq-page .updates-list{grid-template-columns:1fr;gap:10px}
+ .faq-page .faq-item{border-radius:18px;padding:0 16px}
+ .faq-page .faq-item summary{font-size:12px;padding:17px 32px 17px 0}
+ .faq-page .faq-item p{font-size:11px;line-height:1.75;padding-bottom:17px}
+ .faq-page .update-item{padding:19px 18px;border-radius:19px}
+ .faq-page .update-item h3{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){.faq-page .faq-item{transition:none}}

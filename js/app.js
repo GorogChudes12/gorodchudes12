@@ -134,7 +134,7 @@
     const normalized=String(value||'').toLowerCase().replace(/ё/g,'е')
       .replace(/[0о]/g,'о').replace(/[3з]/g,'з').replace(/[4а]/g,'а')
       .replace(/[!|]/g,'и').replace(/[^a-zа-я0-9]+/g,' ');
-    return normalized.split(/\\s+/).some(word=>blockedProfanity.some(pattern=>pattern.test(word)));
+    return normalized.split(/\s+/).some(word=>blockedProfanity.some(pattern=>pattern.test(word)));
   }
   const ideaForm=$('publicIdeaForm');
   if(ideaForm)ideaForm.addEventListener('submit',async e=>{

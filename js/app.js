@@ -306,6 +306,7 @@
       const pos=$('storyTextPosition')?.value||'bottom';
       storyTextPreview.style.alignItems=pos==='top'?'flex-start':pos==='center'?'center':'flex-end';
       if(storyFile?.files?.[0])storyStage.style.setProperty('--story-zoom',(($('storyCropZoom')?.value||100)/100));
+      if($('storyZoomValue'))$('storyZoomValue').textContent=($('storyCropZoom')?.value||100)+'%';
     };
     ['storyOverlayText','storyTextColor','storyTextSize','storyTextPosition','storyCropZoom'].forEach(id=>$(id)?.addEventListener('input',updateStoryPreview));
     if(storyFile)storyFile.addEventListener('change',e=>{

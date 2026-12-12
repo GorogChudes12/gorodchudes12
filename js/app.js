@@ -129,7 +129,7 @@
   if($('storyNext'))$('storyNext').addEventListener('click',()=>moveStory(1));
   if($('storyViewer'))$('storyViewer').addEventListener('click',e=>{if(e.target.id==='storyViewer')closeStory();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeStory();if(!$('storyViewer')?.hidden&&e.key==='ArrowRight')moveStory(1);if(!$('storyViewer')?.hidden&&e.key==='ArrowLeft')moveStory(-1);});
-  const blockedProfanity=[/^(?:х[уy][йиеяю]|п[иеы]зд[а-я]*|бл[яе]д[а-я]*|блят[а-я]*|(?:за|по|на|про|от|до|вы|у|в|раз|пере|при)?[её]б[а-я]*|муд[а-я]*|гандон[а-я]*|залуп[а-я]*|шлюх[а-я]*|п[иеы]дор[а-я]*|су[ч4]к[а-я]*)$/i];
+  const blockedProfanity=[/^(?:х[уy][йиеяю]|п[иеы]зд[а-я]*|бл[яе]д[а-я]*|бля[а-я]*|блят[а-я]*|(?:за|по|на|про|от|до|вы|у|в|раз|пере|при)?[её]б[а-я]*|муд[а-я]*|гандон[а-я]*|залуп[а-я]*|шлюх[а-я]*|п[иеы]дор[а-я]*|сук[а-я]*|су[ч4]к[а-я]*)$/i];
   function containsProfanity(value){
     const normalized=String(value||'').toLowerCase().replace(/ё/g,'е')
       .replace(/[0о]/g,'о').replace(/[3з]/g,'з').replace(/[4а]/g,'а')

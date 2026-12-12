@@ -322,3 +322,41 @@ body.story-open{overflow:hidden}
  .site-footer{width:calc(100% - 28px);margin-bottom:85px}
 }
 @media(prefers-reduced-motion:no-preference){.story-bubble{transition:transform .2s}.story-bubble:active{transform:scale(.96)}}
+
+/* Нижняя навигация для мобильной версии */
+.mobile-dock{display:none}
+@media(max-width:700px){
+ .site-header .menu-toggle{display:none!important}
+ .site-header .main-nav{display:none!important}
+ .mobile-dock{
+  position:fixed;z-index:900;left:12px;right:12px;bottom:max(10px,env(safe-area-inset-bottom));
+  display:flex;align-items:center;justify-content:space-around;gap:3px;
+  min-height:68px;padding:7px 5px;
+  border:1px solid rgba(255,255,255,.82);border-radius:23px;
+  background:rgba(255,253,245,.78)!important;
+  box-shadow:0 12px 38px rgba(67,55,29,.16);
+  -webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);
+ }
+ .dock-link{min-width:0;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  color:#95866a;text-decoration:none;padding:6px 2px;border-radius:16px;transition:background .2s,color .2s}
+ .dock-link .dock-icon{font-size:21px;line-height:1.05;font-weight:500}
+ .dock-link small{font-size:9px;font-weight:700;white-space:nowrap}
+ .dock-link.is-active{background:rgba(221,187,85,.22);color:#6e5930}
+ body{padding-bottom:92px}
+ .site-footer{margin-bottom:20px}
+ .stories-section{margin-top:22px!important;margin-bottom:24px!important}
+ .stories-section .section-heading{margin-bottom:10px}
+ .stories-section .section-heading>p{display:none}
+ .hero-section{margin-top:10px}
+ .ideas-main{min-height:calc(100dvh - 190px);padding-top:35px}
+ .ideas-intro{width:calc(100% - 34px);margin:18px auto 28px}
+ .ideas-intro h1{font-size:clamp(42px,12vw,58px);letter-spacing:-.06em;margin:15px 0}
+ .ideas-intro p{font-size:13px;line-height:1.8;max-width:560px}
+ .ideas-form-section{margin-top:0!important}
+}
+.ideas-intro{width:min(820px,calc(100% - 44px));margin:55px auto 20px}
+.ideas-intro h1{font-size:clamp(42px,7vw,72px);line-height:1.02;letter-spacing:-.065em;margin:18px 0}
+.ideas-intro h1 em{font-style:normal;color:#9A8B70}
+.ideas-intro p{max-width:600px;line-height:1.8;color:#9A8B70;font-size:14px}
+.ideas-form-section{margin-top:20px!important}
+.ideas-page .site-footer{margin-top:55px}

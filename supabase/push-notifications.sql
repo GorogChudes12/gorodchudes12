@@ -12,3 +12,9 @@ create policy "Visitors can register push subscriptions"
 on public.push_subscriptions for insert to anon, authenticated
 with check (length(endpoint)>20 and length(p256dh)>10 and length(auth)>5);
 grant insert on public.push_subscriptions to anon, authenticated;
+
+drop policy if exists "Visitors can refresh push subscriptions" on public.push_subscriptions;
+create policy "Visitors can refresh push subscriptions"
+on public.push_subscriptions for update to anon, authenticated
+using (true) with check (length(endpoint)>20 and length(p256dh)>10 and length(auth)>5);
+grant update on public.push_subscriptions to anon, authenticated;

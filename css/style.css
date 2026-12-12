@@ -129,3 +129,84 @@ p,.site-footer,.project-bottom,.person-content p{color:#9A8B70}
  .main-nav{background:rgba(255,253,245,.96);border-color:#D8C28A}
  .main-nav a.active{background:#F2E2A0}
 }
+
+
+/* Revised yellow-first palette. Text colors intentionally retained. */
+:root{
+  --ink:#383329;
+  --muted:#9A8B70;
+  --yellow:#F2D15B;
+  --gold:#E9D58C;
+  --line:rgba(154,139,112,.20);
+  --glass:rgba(255,253,245,.82);
+  --shadow:0 18px 55px rgba(56,51,41,.08);
+}
+html,body{background:#FFFDF5!important;color:#383329}
+body{background:linear-gradient(145deg,#FFFDF5 0%,#FFF9E5 55%,#F7EBC0 100%)!important;color:#383329}
+p,.site-footer,.project-bottom,.person-content p{color:#9A8B70}
+.site-header,.glass-panel{background:rgba(255,253,245,.84)!important;border-color:rgba(255,255,255,.92)!important}
+.brand small,.main-nav a,.site-footer{color:#9A8B70}
+.main-nav a:hover,.main-nav a.active,.admin-entry,.card-link,.admin-back{color:#9A8B70}
+.intro,.feature-card,.committee-card,.gallery-item,.motto,.person-card,.project-card,.admin-card,.admin-login-card{
+  background:rgba(247,235,192,.62)!important;
+  border-color:rgba(233,213,140,.42)!important;
+}
+.intro h1,.page-intro h1,.section-heading h2,.feature-card h3,.committee-card h3,
+.person-content h3,.project-card h2,.admin-card h2,.admin-login-card h1{color:#383329}
+.intro h1 em,.page-intro h1 em,.section-heading h2 em{color:#9A8B70}
+.eyebrow,.feature-index,.committee-card small,.person-kicker,.person-meta,
+.project-top>span:first-child,.event-date{color:#9A8B70}
+.card-link{border-color:#E9D58C;color:#9A8B70}
+.count-pill,.status-pill{background:#FFF1B8;color:#9A8B70}
+.person-role{color:#9A8B70!important}
+.hero-section{
+  background:linear-gradient(112deg,#F2D15B 0%,#F7E6A0 55%,#FFF4CF 100%)!important;
+}
+.hero-section:before,.hero-section:after{background:rgba(255,253,245,.38)}
+.hero-copy .eyebrow,.hero-footnote{color:#9A8B70}
+.hero-copy h1{color:#383329}
+.hero-copy h1 em{color:#9A8B70}
+.hero-copy>p{color:#9A8B70}
+.hero-primary,.primary-button,.admin-tabs button.active{
+  background:#F2D15B!important;color:#383329!important;border-color:#F2D15B!important;
+}
+.hero-secondary{color:#9A8B70;border-color:#E9D58C}
+.hero-image-note{background:rgba(255,253,245,.92);color:#9A8B70;border-color:#fff}
+.event-row{background:rgba(247,235,192,.68);border-color:rgba(233,213,140,.5)}
+.event-upcoming{background:linear-gradient(105deg,#FFF1B8,#FFFDF5);border-color:#E9D58C}
+.event-copy h3{color:#383329}
+.event-copy p,.event-arrow{color:#9A8B70}
+.join-section{background:linear-gradient(120deg,#F2D15B,#F7E6A0 58%,#FFF4CF)!important}
+.join-card{background:rgba(255,253,245,.82)!important;border-color:#fff}
+.join-card h2{color:#383329}
+.join-card h2 em{color:#9A8B70}
+.join-card>p,.join-status small{color:#9A8B70}
+.join-status{background:rgba(255,253,245,.85);border-color:#fff}
+.join-status-mark{background:#F7E6A0;color:#383329}
+.join-vk{background:#383329!important;color:#FFFDF5!important}
+.join-max{background:#F2D15B!important;color:#383329!important}
+.admin-tabs{background:rgba(255,253,245,.9)}
+.admin-tabs button{background:#FFF4CF;color:#9A8B70;border-color:#E9D58C}
+.admin-card input:not([type=file]),.admin-card textarea,.admin-card select,
+.admin-login-card input{background:#FFFDF5;color:#383329;border-color:rgba(154,139,112,.3)}
+.admin-card label,.admin-login-card label{color:#9A8B70}
+.admin-card input:focus,.admin-card textarea:focus,.admin-card select:focus,
+.admin-login-card input:focus{border-color:#F2D15B;box-shadow:0 0 0 3px rgba(242,209,91,.25)}
+.soft-button{background:#FFF1B8;color:#383329}
+.danger-button{background:#f1dfd7;color:#874f40}
+.admin-list-row{border-color:rgba(154,139,112,.2)}
+.admin-list-row small,.admin-help{color:#9A8B70}
+.admin-list-row button{color:#9A8B70}
+.admin-notice{background:#FFF4CF;color:#9A8B70}
+.storage-warning{background:#FFF4CF;border-color:#E9D58C;color:#9A8B70}
+.admin-check-label{background:#FFF4CF;border-color:#E9D58C}
+.photo-setting .wide-preview{background:#FFF4CF}
+.person-photo{background:linear-gradient(145deg,#FFF4CF,#FFFDF5)}
+.photo-empty{background:radial-gradient(circle at 50% 35%,rgba(255,253,245,.9),transparent 40%),linear-gradient(145deg,#FFF4CF,#E9D58C)}
+.site-footer{border-color:rgba(154,139,112,.22)}
+.menu-toggle{background:#FFF4CF;border-color:#E9D58C}
+.menu-toggle span{background:#383329}
+@media(max-width:700px){
+ .main-nav{background:rgba(255,253,245,.97);border-color:#E9D58C}
+ .main-nav a.active{background:#FFF1B8}
+}

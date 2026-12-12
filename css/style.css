@@ -374,3 +374,9 @@ body.story-open{overflow:hidden}
 .dock-link .dock-icon.dock-image{width:24px;height:24px;display:block}
 .dock-icon.dock-image img{width:100%;height:100%;object-fit:contain;display:block}
 @media(max-width:700px){.story-editor-controls{grid-template-columns:1fr 1fr}.story-editor-stage{width:min(100%,320px)}}
+
+.story-editor-stage>img{transform:scale(var(--story-zoom,1));transition:transform .12s}
+.push-optin{width:min(920px,calc(100% - 44px));margin:28px auto;padding:18px 22px;border-radius:22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.push-optin>div{flex:1;min-width:190px}.push-optin p{margin:5px 0 0;color:#91836b;font-size:12px;line-height:1.5}
+.push-optin small{width:100%;color:#81765f;font-size:11px}
+@media(max-width:700px){.push-optin{width:calc(100% - 28px);padding:16px;gap:10px}.push-optin button{width:100%}}

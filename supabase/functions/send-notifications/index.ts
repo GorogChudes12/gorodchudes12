@@ -6,7 +6,7 @@ Deno.serve(async req=>{
   if(req.method==="OPTIONS")return new Response("ok",{headers:cors});
   if(req.method!=="POST")return new Response("Method not allowed",{status:405,headers:cors});
   try{
-    const url=Deno.env.get("SUPABASE_URL")!, serviceKey=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+    const url=Deno.env.get("PROJECT_URL")!, serviceKey=Deno.env.get("SERVICE_ROLE_KEY")!;
     const authHeader=req.headers.get("Authorization")||"";
     const adminClient=createClient(url,serviceKey);
     const token=authHeader.replace(/^Bearer\s+/i,"");

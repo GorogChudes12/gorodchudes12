@@ -3,14 +3,13 @@
   const button=document.getElementById('enablePush');
   const status=document.getElementById('pushStatus');
   if(!button)return;
-  // Add the generated VAPID public key here after configuring Supabase Edge Function secrets.
-  const VAPID_PUBLIC_KEY='PASTE_VAPID_PUBLIC_KEY_HERE';
+  // Public VAPID key; the private key stays in Supabase Function Secrets.
+  const VAPID_PUBLIC_KEY='BM1FN9ZK8kMEyvsJA5FDuSrqDcTapvMcXzPSvmd_2uUFzwMMRl4DZNnhWvgloO7UL6Bfl560rjqdK_3YyZa9zGc';
   const client=window.gorodSupabase;
   const say=message=>{if(status)status.textContent=message;};
   const decodeKey=value=>{const padding='='.repeat((4-value.length%4)%4);const base=(value+padding).replace(/-/g,'+').replace(/_/g,'/');const raw=atob(base);return Uint8Array.from([...raw].map(c=>c.charCodeAt(0)));};
   button.addEventListener('click',async()=>{
     if(!('serviceWorker'in navigator)||!('PushManager'in window)||!('Notification'in window)){say('Этот браузер не поддерживает push-уведомления.');return;}
-    if(VAPID_PUBLIC_KEY.startsWith('PASTE_')){say('Система push пока настраивается администратором.');return;}
     if(!client){say('Не удалось подключиться к сервису уведомлений.');return;}
     button.disabled=true;say('Запрашиваем разрешение…');
     try{
@@ -25,5 +24,5 @@
     }catch(error){console.error(error);say('Не удалось включить уведомления: '+(error.message||'попробуй позже.'));}
     finally{button.disabled=false;}
   });
-  if(Notification.permission==='granted')button.textContent='Включить уведомления на этом устройстве';
+  if('Notification'in window&&Notification.permission==='granted')button.textContent='Включить уведомления на этом устройстве';
 })();

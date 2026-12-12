@@ -10,6 +10,7 @@
       committees: Array.isArray(saved?.committees) ? saved.committees : clone(defaults.committees),
       projects: Array.isArray(saved?.projects) ? saved.projects : clone(defaults.projects),
       gallery: Array.isArray(saved?.gallery) ? saved.gallery : [],
+      stories: Array.isArray(saved?.stories) ? saved.stories : [],
       settings: {...clone(defaults.settings), ...(saved?.settings || {})}
     };
   }
@@ -86,7 +87,45 @@
     if(cg) cg.innerHTML=data.committees.map((c,i)=>`<article class="committee-card glass-panel"><span class="feature-index">НАПРАВЛЕНИЕ / ${String(i+1).padStart(2,'0')}</span><h3>${esc(c.name)}</h3><p>${esc(c.description)}</p><small>Председатель: ${esc(c.chair||'не указан')}</small></article>`).join('');
     const gg=$('galleryGrid');
     if(gg){gg.innerHTML=data.gallery.slice(0,12).map(g=>`<figure class="gallery-item glass-panel"><img src="${esc(g.image_url)}" alt="${esc(g.caption)}"><figcaption>${esc(g.caption)}</figcaption></figure>`).join('');if($('galleryEmpty'))$('galleryEmpty').hidden=data.gallery.length>0;}
+    renderStories();
   }
+
+  let activeStoryIndex=0;
+  function renderStories(){
+    const rail=$('storiesRail'); if(!rail)return;
+    const stories=[...(data.stories||[])].sort((a,b)=>(b.created_at||'').localeCompare(a.created_at||''));
+    rail.innerHTML=stories.length?stories.map((s,i)=>`<button type="button" class="story-bubble" data-story-index="${i}" aria-label="Открыть историю: ${esc(s.title)}"><span class="story-ring"><img src="${esc(s.image_url)}" alt=""></span><b>${esc(s.title)}</b></button>`).join(''):'<p class="empty-state">Новые истории скоро появятся.</p>';
+    rail.querySelectorAll('[data-story-index]').forEach(button=>button.addEventListener('click',()=>openStory(Number(button.dataset.storyIndex))));
+  }
+  function openStory(index){
+    const stories=[...(data.stories||[])].sort((a,b)=>(b.created_at||'').localeCompare(a.created_at||''));
+    if(!stories.length)return;
+    activeStoryIndex=(index+stories.length)%stories.length;
+    const story=stories[activeStoryIndex],viewer=$('storyViewer');
+    $('storyViewerImage').src=story.image_url;$('storyViewerTitle').textContent=story.title;
+    $('storyViewerDate').textContent=story.created_at?new Date(story.created_at).toLocaleDateString('ru-RU'):'';
+    $('storyProgress').innerHTML=stories.map((s,i)=>`<span class="${i===activeStoryIndex?'is-active':''}"></span>`).join('');
+    viewer.hidden=false;document.body.classList.add('story-open');
+  }
+  function closeStory(){const viewer=$('storyViewer');if(viewer){viewer.hidden=true;document.body.classList.remove('story-open');}}
+  function moveStory(step){const count=(data.stories||[]).length;if(count)openStory(activeStoryIndex+step);}
+  if($('storyClose'))$('storyClose').addEventListener('click',closeStory);
+  if($('storyPrev'))$('storyPrev').addEventListener('click',()=>moveStory(-1));
+  if($('storyNext'))$('storyNext').addEventListener('click',()=>moveStory(1));
+  if($('storyViewer'))$('storyViewer').addEventListener('click',e=>{if(e.target.id==='storyViewer')closeStory();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeStory();if(!$('storyViewer')?.hidden&&e.key==='ArrowRight')moveStory(1);if(!$('storyViewer')?.hidden&&e.key==='ArrowLeft')moveStory(-1);});
+  const ideaForm=$('publicIdeaForm');
+  if(ideaForm)ideaForm.addEventListener('submit',async e=>{
+    e.preventDefault();const notice=$('ideaFormNotice'),button=ideaForm.querySelector('button[type="submit"]');
+    if(!supabase){notice.textContent='Отправка временно недоступна. Попробуй немного позже.';return;}
+    button.disabled=true;notice.textContent='Отправляем…';
+    const payload={name:$('ideaName').value.trim(),school_class:$('ideaClass').value.trim(),message:$('ideaMessage').value.trim()};
+    const {error}=await supabase.from('idea_submissions').insert(payload);
+    button.disabled=false;
+    if(error){console.error('Idea submission:',error);notice.textContent='Не удалось отправить идею. Попробуй ещё раз позже.';return;}
+    ideaForm.reset();notice.textContent='Спасибо! Идея отправлена администраторам на рассмотрение.';
+  });
+
   function renderTeam() {
     const root=$('teamGroups'); if(!root)return;
     const order=['Наставник','Куратор','Председатель','Заместитель председателя'];
@@ -216,11 +255,30 @@
     }
     function preview(fileInput,previewId,targetId){$(fileInput).addEventListener('change',e=>compressImage(e.target.files[0],url=>{$(targetId).value=url;$(previewId).src=url;$(previewId).hidden=false;}));}
     function resetForm(ids, heading, title){ids.forEach(id=>{if($(id))$(id).value='';});if($(heading))$(heading).textContent=title;}
+
+    function renderStoriesAdmin(){
+      const root=$('storyAdminList');if(!root)return;
+      root.innerHTML=(data.stories||[]).map(s=>`<div class="admin-list-row"><div><b>${esc(s.title)}</b><small>Опубликована ${s.created_at?new Date(s.created_at).toLocaleDateString('ru-RU'):''}</small></div><button class="delete-link" data-delete-story="${esc(s.id)}">Удалить</button></div>`).join('')||'<p class="admin-help">Историй пока нет.</p>';
+      root.querySelectorAll('[data-delete-story]').forEach(b=>b.onclick=()=>{if(confirm('Удалить эту историю?')){data.stories=data.stories.filter(s=>s.id!==b.dataset.deleteStory);save('История удалена.');renderStoriesAdmin();}});
+    }
+    async function loadIdeas(){
+      const root=$('ideaAdminList');if(!root||!supabase)return;
+      const {data:ideas,error}=await supabase.from('idea_submissions').select('*').order('created_at',{ascending:false});
+      if(error){root.innerHTML='<p class="admin-help">Не удалось загрузить идеи. Проверьте SQL-политики Supabase.</p>';console.error(error);return;}
+      root.innerHTML=ideas.length?ideas.map(i=>`<article class="idea-admin-item"><div class="idea-admin-top"><b>${esc(i.name)} ${i.school_class?`· ${esc(i.school_class)}`:''}</b><span class="idea-status idea-status-${esc(i.status)}">${i.status==='pending'?'На рассмотрении':i.status==='approved'?'Одобрена':'Отклонена'}</span></div><p>${esc(i.message)}</p><small>${new Date(i.created_at).toLocaleString('ru-RU')}</small><div class="idea-admin-actions">${i.status!=='approved'?`<button type="button" data-idea-status="approved" data-idea-id="${i.id}">Одобрить</button>`:''}${i.status!=='rejected'?`<button type="button" data-idea-status="rejected" data-idea-id="${i.id}">Отклонить</button>`:''}<button type="button" class="delete-link" data-idea-delete="${i.id}">Удалить</button></div></article>`).join(''):'<p class="admin-help">Пока никто не предложил идею.</p>';
+      root.querySelectorAll('[data-idea-status]').forEach(b=>b.onclick=async()=>{const {error}=await supabase.from('idea_submissions').update({status:b.dataset.ideaStatus}).eq('id',b.dataset.ideaId);if(error){notify('Не удалось изменить статус идеи: '+error.message);return;}notify('Статус идеи обновлён.');loadIdeas();});
+      root.querySelectorAll('[data-idea-delete]').forEach(b=>b.onclick=async()=>{if(!confirm('Удалить предложение?'))return;const {error}=await supabase.from('idea_submissions').delete().eq('id',b.dataset.ideaDelete);if(error){notify('Не удалось удалить идею: '+error.message);return;}loadIdeas();});
+    }
+    const storyFile=$('storyFile');
+    if(storyFile)storyFile.addEventListener('change',e=>{const f=e.target.files[0];if(f)compressImage(f,url=>{$('storyPreview').src=url;$('storyPreview').hidden=false;storyFile.dataset.uploadedUrl=url;});});
+    if($('storyForm'))$('storyForm').onsubmit=e=>{e.preventDefault();const image=storyFile.dataset.uploadedUrl;if(!image){notify('Сначала выбери фотографию и дождись загрузки.');return;}data.stories=data.stories||[];data.stories.unshift({id:makeId('story'),title:val('storyTitle'),image_url:image,created_at:new Date().toISOString()});save('История опубликована.');$('storyForm').reset();delete storyFile.dataset.uploadedUrl;$('storyPreview').hidden=true;renderStoriesAdmin();};
+
     function renderAdmin(){
       $('memberList').innerHTML=data.members.map(m=>`<div class="admin-list-row"><div><b>${esc(m.name)}</b><small>${esc(m.kind)} · ${esc(m.role)}</small></div><div><button data-edit-member="${esc(m.id)}">Изменить</button><button data-delete-member="${esc(m.id)}" class="delete-link">Удалить</button></div></div>`).join('')||'<p class="admin-help">Участников пока нет.</p>';
       $('committeeList').innerHTML=data.committees.map(c=>`<div class="admin-list-row"><div><b>${esc(c.name)}</b><small>Председатель: ${esc(c.chair||'не указан')}</small></div><div><button data-edit-committee="${esc(c.id)}">Изменить</button><button data-delete-committee="${esc(c.id)}" class="delete-link">Удалить</button></div></div>`).join('')||'<p class="admin-help">Комитетов пока нет.</p>';
       $('projectList').innerHTML=data.projects.map(p=>`<div class="admin-list-row"><div><b>${esc(p.title)}</b><small>${esc(p.status)} · ${esc(p.date)}</small></div><div><button data-edit-project="${esc(p.id)}">Изменить</button><button data-delete-project="${esc(p.id)}" class="delete-link">Удалить</button></div></div>`).join('')||'<p class="admin-help">Проектов пока нет.</p>';
       $('galleryList').innerHTML=data.gallery.map(g=>`<div class="gallery-admin-item"><img src="${esc(g.image_url)}" alt=""><div><b>${esc(g.caption)}</b><button class="delete-link" data-delete-gallery="${esc(g.id)}">Удалить</button></div></div>`).join('')||'<p class="admin-help">Фотографий пока нет.</p>';
+      renderStoriesAdmin();
       document.querySelectorAll('[data-edit-member]').forEach(b=>b.onclick=()=>{const m=data.members.find(x=>x.id===b.dataset.editMember);if(!m)return;Object.entries({memberId:m.id,memberName:m.name,memberRole:m.role,memberKind:m.kind,memberClass:m.schoolClass,memberCommittee:m.committee,memberBio:m.bio,memberPhoto:m.photo_url}).forEach(([id,v])=>$(id).value=v||'');$('memberPreview').src=m.photo_url||'';$('memberPreview').hidden=!m.photo_url;$('memberFormHeading').textContent='Изменить участника';});
       document.querySelectorAll('[data-delete-member]').forEach(b=>b.onclick=()=>{if(confirm('Удалить участника?')){data.members=data.members.filter(x=>x.id!==b.dataset.deleteMember);save('Участник удалён.');renderAdmin();}});
       document.querySelectorAll('[data-edit-committee]').forEach(b=>b.onclick=()=>{const c=data.committees.find(x=>x.id===b.dataset.editCommittee);if(!c)return;Object.entries({committeeId:c.id,committeeName:c.name,committeeDescription:c.description,committeeChair:c.chair}).forEach(([id,v])=>$(id).value=v||'');$('committeeFormHeading').textContent='Изменить комитет';});
@@ -255,5 +313,6 @@
     $('importData').onchange=e=>{const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const d=JSON.parse(reader.result);if(!Array.isArray(d.members)||!Array.isArray(d.committees)||!Array.isArray(d.projects)||!Array.isArray(d.gallery)||!d.settings)throw Error();data=d;save('Резервная копия восстановлена.');renderAdmin();}catch{notify('Не удалось прочитать резервную копию: проверьте формат JSON.');}};reader.readAsText(file);};
     $('resetData').onclick=()=>{if(confirm('Сбросить все локальные изменения и восстановить исходное содержимое?')){data=clone(defaults);save('Исходные данные восстановлены.');renderAdmin();location.reload();}};
     renderAdmin();
+    loadIdeas();
   }
 })();

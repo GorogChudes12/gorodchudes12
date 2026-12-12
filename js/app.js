@@ -43,6 +43,19 @@
       return;
     }
     notify(message + ' Изменения опубликованы для всех посетителей.');
+    // Push delivery is optional until the Edge Function and VAPID secrets are configured.
+    try {
+      const sessionResult=await supabase.auth.getSession();
+      if(sessionResult.data.session){
+        const isStory=/история опубликована/i.test(message);
+        const {error:pushError}=await supabase.functions.invoke('send-notifications',{body:{
+          title:isStory?'Новая история в «Городе ЧУДЕС»':'Обновление сайта «Город ЧУДЕС»',
+          message:isStory?'Загляни посмотреть новую историю!':'На сайте появились новости и обновления.',
+          url:isStory?'./#stories':'./'
+        }});
+        if(pushError)console.warn('Push notification was not sent:',pushError.message);
+      }
+    } catch(pushError) { console.warn('Push notification setup is incomplete:',pushError); }
   }
   async function loadRemoteData() {
     if (!supabase) return;

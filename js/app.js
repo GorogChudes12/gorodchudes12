@@ -340,8 +340,9 @@
     }
     if($('storyForm'))$('storyForm').onsubmit=async e=>{
       e.preventDefault();
-      if(!storyFile?.files?.[0]){notify('Сначала выбери фотографию.');return;}
-      const form=$('storyForm'),submit=form.querySelector('button[type=submit]');
+      if(!val('storyTitle')){notify('Сначала введи заголовок истории.');$('storyTitle').focus();return;}
+      if(!storyFile?.files?.[0]){notify('Сначала выбери фотографию.');storyFile?.focus();return;}
+      const form=$('storyForm'),submit=$('publishStoryButton');
       if(submit)submit.disabled=true;
       notify('Обрабатываем и загружаем историю…');
       try{

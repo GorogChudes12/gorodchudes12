@@ -270,8 +270,57 @@
       root.querySelectorAll('[data-idea-delete]').forEach(b=>b.onclick=async()=>{if(!confirm('Удалить предложение?'))return;const {error}=await supabase.from('idea_submissions').delete().eq('id',b.dataset.ideaDelete);if(error){notify('Не удалось удалить идею: '+error.message);return;}loadIdeas();});
     }
     const storyFile=$('storyFile');
-    if(storyFile)storyFile.addEventListener('change',e=>{const f=e.target.files[0];if(f)compressImage(f,url=>{$('storyPreview').src=url;$('storyPreview').hidden=false;storyFile.dataset.uploadedUrl=url;});});
-    if($('storyForm'))$('storyForm').onsubmit=e=>{e.preventDefault();const image=storyFile.dataset.uploadedUrl;if(!image){notify('Сначала выбери фотографию и дождись загрузки.');return;}data.stories=data.stories||[];data.stories.unshift({id:makeId('story'),title:val('storyTitle'),image_url:image,created_at:new Date().toISOString()});save('История опубликована.');$('storyForm').reset();delete storyFile.dataset.uploadedUrl;$('storyPreview').hidden=true;renderStoriesAdmin();};
+    const storyStage=$('storyEditorStage'), storyText=$('storyOverlayText'), storyTextPreview=$('storyTextPreview');
+    const updateStoryPreview=()=>{
+      if(!storyStage||!storyTextPreview)return;
+      storyTextPreview.textContent=storyText?.value||'';
+      storyTextPreview.style.color=$('storyTextColor')?.value||'#fff';
+      storyTextPreview.style.fontSize=($('storyTextSize')?.value||30)+'px';
+      const pos=$('storyTextPosition')?.value||'bottom';
+      storyTextPreview.style.alignItems=pos==='top'?'flex-start':pos==='center'?'center':'flex-end';
+      if(storyFile?.files?.[0])storyStage.style.setProperty('--story-zoom',(($('storyCropZoom')?.value||100)/100));
+    };
+    ['storyOverlayText','storyTextColor','storyTextSize','storyTextPosition','storyCropZoom'].forEach(id=>$(id)?.addEventListener('input',updateStoryPreview));
+    if(storyFile)storyFile.addEventListener('change',e=>{
+      const file=e.target.files[0];if(!file)return;
+      if(!file.type.startsWith('image/')){notify('Выбери файл изображения.');return;}
+      const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{$('storyPreview').src=reader.result;storyStage.hidden=false;updateStoryPreview();};img.src=reader.result;};reader.readAsDataURL(file);
+    });
+    async function makeStoryImage(file){
+      const image=await new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=URL.createObjectURL(file);});
+      const width=1080,height=1920,zoom=Number($('storyCropZoom')?.value||100)/100;
+      const base=Math.max(width/image.width,height/image.height),scale=base*zoom;
+      const sw=width/scale,sh=height/scale,sx=(image.width-sw)/2,sy=(image.height-sh)/2;
+      const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
+      const ctx=canvas.getContext('2d');ctx.drawImage(image,sx,sy,sw,sh,0,0,width,height);
+      const text=$('storyOverlayText')?.value?.trim()||'';
+      if(text){
+        const color=$('storyTextColor')?.value||'#fff',fontSize=Number($('storyTextSize')?.value||30)*2;
+        ctx.fillStyle=color;ctx.textAlign='center';ctx.textBaseline='middle';
+        ctx.font='800 '+fontSize+'px system-ui, -apple-system, sans-serif';
+        ctx.shadowColor='rgba(0,0,0,.72)';ctx.shadowBlur=14;ctx.shadowOffsetY=4;
+        const maxWidth=width*.84,words=text.split(/\s+/),lines=[];let line='';
+        words.forEach(word=>{const test=line?line+' '+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word;}else line=test;});if(line)lines.push(line);
+        const lineHeight=fontSize*1.2,total=lines.length*lineHeight,pos=$('storyTextPosition')?.value||'bottom';
+        let y=pos==='top'?height*.16:pos==='center'?(height-total)/2:height*.84-total;
+        lines.forEach((part,i)=>ctx.fillText(part,width/2,y+i*lineHeight,maxWidth));
+      }
+      const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.9));
+      if(!blob)throw new Error('Не удалось подготовить изображение');
+      return new File([blob],'story-edited.jpg',{type:'image/jpeg'});
+    }
+    if($('storyForm'))$('storyForm').onsubmit=async e=>{
+      e.preventDefault();if(!storyFile?.files?.[0]){notify('Сначала выбери фотографию.');return;}
+      const submit=$('storyForm').querySelector('button[type=submit]');submit.disabled=true;notify('Обрабатываем и загружаем историю…');
+      try{
+        const edited=await makeStoryImage(storyFile.files[0]);
+        await new Promise((resolve,reject)=>compressImage(edited,url=>{storyFile.dataset.uploadedUrl=url;resolve();}));
+        const image=storyFile.dataset.uploadedUrl;if(!image)throw new Error('Не удалось загрузить обработанное фото.');
+        data.stories=data.stories||[];data.stories.unshift({id:makeId('story'),title:val('storyTitle'),image_url:image,created_at:new Date().toISOString()});
+        await save('История опубликована.');$('storyForm').reset();delete storyFile.dataset.uploadedUrl;storyStage.hidden=true;renderStoriesAdmin();
+      }catch(error){console.error(error);notify(error.message||'Не удалось опубликовать историю.');}
+      finally{submit.disabled=false;}
+    };
 
     function renderAdmin(){
       $('memberList').innerHTML=data.members.map(m=>`<div class="admin-list-row"><div><b>${esc(m.name)}</b><small>${esc(m.kind)} · ${esc(m.role)}</small></div><div><button data-edit-member="${esc(m.id)}">Изменить</button><button data-delete-member="${esc(m.id)}" class="delete-link">Удалить</button></div></div>`).join('')||'<p class="admin-help">Участников пока нет.</p>';

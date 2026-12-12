@@ -31,16 +31,16 @@
       document.dispatchEvent(new Event('gorod-data-changed'));
     } catch {
       notify('Не удалось сохранить резервную копию в браузере. Проверьте свободное место.');
-      return;
+      return false;
     }
-    if (!supabase) { notify('Supabase не подключён: изменения сохранены только в этом браузере.'); return; }
+    if (!supabase) { notify('Supabase не подключён: изменения сохранены только в этом браузере.'); return false; }
     const { error } = await supabase.from('site_content').update({
       data, updated_at: new Date().toISOString()
     }).eq('id', 1).select('id').single();
     if (error) {
       console.error('Supabase save error:', error);
       notify('Не удалось сохранить изменения в общей базе: ' + error.message);
-      return;
+      return false;
     }
     notify(message + ' Изменения опубликованы для всех посетителей.');
     // Push delivery is optional until the Edge Function and VAPID secrets are configured.
@@ -56,6 +56,7 @@
         if(pushError)console.warn('Push notification was not sent:',pushError.message);
       }
     } catch(pushError) { console.warn('Push notification setup is incomplete:',pushError); }
+    return true;
   }
   async function loadRemoteData() {
     if (!supabase) return;
@@ -338,16 +339,31 @@
       return new File([blob],'story-edited.jpg',{type:'image/jpeg'});
     }
     if($('storyForm'))$('storyForm').onsubmit=async e=>{
-      e.preventDefault();if(!storyFile?.files?.[0]){notify('Сначала выбери фотографию.');return;}
-      const submit=$('storyForm').querySelector('button[type=submit]');submit.disabled=true;notify('Обрабатываем и загружаем историю…');
+      e.preventDefault();
+      if(!storyFile?.files?.[0]){notify('Сначала выбери фотографию.');return;}
+      const form=$('storyForm'),submit=form.querySelector('button[type=submit]');
+      if(submit)submit.disabled=true;
+      notify('Обрабатываем и загружаем историю…');
       try{
+        if(!supabase)throw new Error('Нет подключения к Supabase. Обнови страницу и войди в кабинет заново.');
         const edited=await makeStoryImage(storyFile.files[0]);
-        await new Promise((resolve,reject)=>compressImage(edited,url=>{storyFile.dataset.uploadedUrl=url;resolve();}));
-        const image=storyFile.dataset.uploadedUrl;if(!image)throw new Error('Не удалось загрузить обработанное фото.');
-        data.stories=data.stories||[];data.stories.unshift({id:makeId('story'),title:val('storyTitle'),image_url:image,created_at:new Date().toISOString()});
-        await save('История опубликована.');$('storyForm').reset();delete storyFile.dataset.uploadedUrl;storyStage.hidden=true;renderStoriesAdmin();
-      }catch(error){console.error(error);notify(error.message||'Не удалось опубликовать историю.');}
-      finally{submit.disabled=false;}
+        const path='uploads/'+Date.now()+'-'+Math.random().toString(36).slice(2,9)+'.jpg';
+        const {error:uploadError}=await supabase.storage.from('site-images').upload(path,edited,{contentType:'image/jpeg',upsert:false});
+        if(uploadError)throw new Error('Ошибка загрузки фотографии: '+uploadError.message);
+        const {data:publicData}=supabase.storage.from('site-images').getPublicUrl(path);
+        if(!publicData?.publicUrl)throw new Error('Supabase не вернул ссылку на загруженную фотографию.');
+        const previousStories=[...(data.stories||[])];
+        data.stories=data.stories||[];
+        data.stories.unshift({id:makeId('story'),title:val('storyTitle'),image_url:publicData.publicUrl,created_at:new Date().toISOString()});
+        const saved=await save('История опубликована.');
+        if(!saved){data.stories=previousStories;localStorage.setItem(KEY,JSON.stringify(data));return;}
+        form.reset();
+        storyStage.hidden=true;
+        renderStoriesAdmin();
+      }catch(error){
+        console.error('Story publish error:',error);
+        notify(error.message||'Не удалось опубликовать историю. Проверь подключение и попробуй ещё раз.');
+      }finally{if(submit)submit.disabled=false;}
     };
 
     function renderAdmin(){

@@ -432,3 +432,9 @@
  .story-bubble{flex-basis:72px}
  .story-ring{width:64px;height:64px}
 }
+
+/* FAQ and public change log */
+.faq-main{width:min(980px,calc(100% - 36px));margin:55px auto 80px}
+.faq-intro{padding:24px 0 28px}.faq-intro h1{font-size:clamp(42px,7vw,68px);letter-spacing:-.065em;line-height:1.04;margin:16px 0}.faq-intro h1 em{font-style:normal;color:#a87900}.faq-intro p{max-width:640px;color:#777}
+.faq-group{margin:48px 0}.faq-group .section-heading{margin-bottom:20px}.faq-item{padding:0 22px;margin:10px 0;border-radius:19px;overflow:hidden}.faq-item summary{list-style:none;cursor:pointer;position:relative;padding:19px 34px 19px 0;font-size:14px;font-weight:800}.faq-item summary::-webkit-details-marker{display:none}.faq-item summary:after{content:'+';position:absolute;right:2px;top:15px;font-size:23px;color:#9a7600}.faq-item[open] summary:after{content:'−'}.faq-item p{margin:0;padding:0 0 19px;font-size:13px;color:#666}.faq-item a{color:#8b6800;text-decoration:underline}.update-item{padding:20px 22px;border-radius:19px;margin:12px 0}.update-item time{font-size:10px;font-weight:800;letter-spacing:.08em;color:#9a7600}.update-item h3{font-size:17px;margin:9px 0 5px}.update-item p{font-size:12px;margin:0;color:#686b67}
+@media(max-width:700px){.faq-main{margin:32px auto 65px}.faq-group{margin:35px 0}.faq-item{padding:0 16px}.faq-item summary{font-size:12px}.update-item{padding:17px}}

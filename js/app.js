@@ -271,7 +271,7 @@
     }).join('');
     if($('projectEmpty'))$('projectEmpty').hidden=data.projects.length>0;
   }
-  function render() { data=readData(); syncImages(); renderHome(); renderTeam(); renderProjects(); }
+  function render() { syncImages(); renderHome(); renderTeam(); renderProjects(); }
   document.addEventListener('gorod-data-changed',()=>{data=readData();syncImages();renderHome();renderTeam();renderProjects();});
   if($('menuToggle')) { $('menuToggle').addEventListener('click',()=>{const open=$('mainNav').classList.toggle('open');$('menuToggle').classList.toggle('is-open',open);$('menuToggle').setAttribute('aria-expanded',String(open));$('menuToggle').setAttribute('aria-label',open?'Закрыть меню':'Открыть меню');}); document.querySelectorAll('#mainNav a').forEach(a=>a.addEventListener('click',()=>{$('mainNav').classList.remove('open');$('menuToggle').classList.remove('is-open');$('menuToggle').setAttribute('aria-expanded','false');})); }
   if($('year'))$('year').textContent=new Date().getFullYear();

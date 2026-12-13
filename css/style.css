@@ -679,3 +679,9 @@ body:has(.hero-section) .story-viewer-caption{bottom:57px;padding-bottom:24px}
   }
   body:has(.hero-section) .story-close{top:18px;right:18px}
 }
+
+/* Видео в Stories */
+.story-ring video{width:100%;height:100%;display:block;object-fit:cover;border-radius:50%}
+.story-viewer-card>video{width:100%;height:100%;object-fit:cover;display:block;background:#17130f}
+.story-editor-stage>video{width:100%;height:100%;max-height:520px;object-fit:contain;display:block;border-radius:18px;background:#17130f}
+.story-editor-stage>video[hidden]{display:none}

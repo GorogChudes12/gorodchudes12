@@ -105,24 +105,71 @@
   }
 
   let activeStoryIndex=0;
+  let storyLikes={};
+  let storyVisitorId='';
+  function getStoryVisitorId(){
+    if(storyVisitorId)return storyVisitorId;
+    try{
+      storyVisitorId=localStorage.getItem('gorod-chudes-story-visitor')||'';
+      if(!storyVisitorId){storyVisitorId=crypto.randomUUID?crypto.randomUUID():'visitor-'+Date.now()+'-'+Math.random().toString(36).slice(2);localStorage.setItem('gorod-chudes-story-visitor',storyVisitorId);}
+    }catch{storyVisitorId='visitor-'+Math.random().toString(36).slice(2);}
+    return storyVisitorId;
+  }
+  function sortedStories(){return [...(data.stories||[])].sort((a,b)=>(b.created_at||'').localeCompare(a.created_at||''));}
+  function updateStoryLikeUI(){
+    const stories=sortedStories(),story=stories[activeStoryIndex],button=$('storyLikeButton'),count=$('storyLikeCount');
+    if(!story||!button||!count)return;
+    const likes=storyLikes[story.id]||[];
+    const liked=likes.includes(getStoryVisitorId());
+    button.classList.toggle('is-liked',liked);
+    button.setAttribute('aria-pressed',String(liked));
+    count.textContent=String(likes.length);
+    button.disabled=!supabase;
+  }
+  async function loadStoryLikes(){
+    if(!supabase)return;
+    const ids=sortedStories().map(s=>s.id).filter(Boolean);
+    if(!ids.length)return;
+    const {data:rows,error}=await supabase.from('story_likes').select('story_id,visitor_id').in('story_id',ids);
+    if(error){console.warn('Не удалось загрузить лайки историй:',error.message);return;}
+    storyLikes={};
+    (rows||[]).forEach(row=>{(storyLikes[row.story_id]||(storyLikes[row.story_id]=[])).push(row.visitor_id);});
+    updateStoryLikeUI();
+    document.querySelectorAll('[data-story-like-count]').forEach(el=>{el.textContent=String((storyLikes[el.dataset.storyLikeCount]||[]).length);});
+  }
+  async function toggleStoryLike(){
+    const story=sortedStories()[activeStoryIndex];if(!story||!supabase)return;
+    const visitor=getStoryVisitorId(),likes=storyLikes[story.id]||[];
+    const alreadyLiked=likes.includes(visitor);
+    const button=$('storyLikeButton');if(button)button.disabled=true;
+    const result=alreadyLiked
+      ?await supabase.from('story_likes').delete().eq('story_id',story.id).eq('visitor_id',visitor)
+      :await supabase.from('story_likes').insert({story_id:story.id,visitor_id:visitor});
+    if(result.error){console.error('Story like error:',result.error);if(button)button.disabled=false;return;}
+    storyLikes[story.id]=alreadyLiked?likes.filter(id=>id!==visitor):[...likes,visitor];
+    updateStoryLikeUI();
+  }
   function renderStories(){
     const rail=$('storiesRail'); if(!rail)return;
-    const stories=[...(data.stories||[])].sort((a,b)=>(b.created_at||'').localeCompare(a.created_at||''));
+    const stories=sortedStories();
     const section=rail.closest('.stories-section');
     if(section)section.hidden=stories.length===0;
     rail.innerHTML=stories.map((s,i)=>`<button type="button" class="story-bubble" data-story-index="${i}" aria-label="Открыть историю: ${esc(s.title)}"><span class="story-ring"><img src="${esc(s.image_url)}" alt=""></span><b>${esc(s.title)}</b></button>`).join('');
     rail.querySelectorAll('[data-story-index]').forEach(button=>button.addEventListener('click',()=>openStory(Number(button.dataset.storyIndex))));
+    loadStoryLikes();
   }
   function openStory(index){
-    const stories=[...(data.stories||[])].sort((a,b)=>(b.created_at||'').localeCompare(a.created_at||''));
+    const stories=sortedStories();
     if(!stories.length)return;
     activeStoryIndex=(index+stories.length)%stories.length;
     const story=stories[activeStoryIndex],viewer=$('storyViewer');
     $('storyViewerImage').src=story.image_url;$('storyViewerTitle').textContent=story.title;
     $('storyViewerDate').textContent=story.created_at?new Date(story.created_at).toLocaleDateString('ru-RU'):'';
     $('storyProgress').innerHTML=stories.map((s,i)=>`<span class="${i===activeStoryIndex?'is-active':''}"></span>`).join('');
+    updateStoryLikeUI();
     viewer.hidden=false;document.body.classList.add('story-open');
   }
+  if($('storyLikeButton'))$('storyLikeButton').addEventListener('click',toggleStoryLike);
   function closeStory(){const viewer=$('storyViewer');if(viewer){viewer.hidden=true;document.body.classList.remove('story-open');}}
   function moveStory(step){const count=(data.stories||[]).length;if(count)openStory(activeStoryIndex+step);}
   if($('storyClose'))$('storyClose').addEventListener('click',closeStory);
@@ -148,9 +195,13 @@
       notice.textContent='В предложении обнаружены недопустимые выражения. Пожалуйста, убери их и отправь идею снова.';
       return;
     }
-    const {error}=await supabase.from('idea_submissions').insert(payload);
+    const {data:createdIdea,error}=await supabase.from('idea_submissions').insert(payload).select('id').single();
     button.disabled=false;
     if(error){console.error('Idea submission:',error);notice.textContent='Не удалось отправить идею. Попробуй ещё раз позже.';return;}
+    try{
+      const {error:notifyError}=await supabase.functions.invoke('send-idea-notification',{body:{idea_id:createdIdea.id}});
+      if(notifyError)console.warn('Уведомление администраторам об идее не отправлено:',notifyError.message);
+    }catch(notifyError){console.warn('Не удалось вызвать уведомление об идее:',notifyError);}
     ideaForm.reset();notice.textContent='Спасибо! Идея отправлена администраторам на рассмотрение.';
   });
 
@@ -258,6 +309,32 @@
       document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b===button));
       document.querySelectorAll('.admin-tab').forEach(panel=>panel.hidden=panel.id!=='tab-'+button.dataset.tab);
     }));
+    const enableAdminIdeaPush=$('enableAdminIdeaPush');
+    if(enableAdminIdeaPush)enableAdminIdeaPush.addEventListener('click',async()=>{
+      const status=$('adminIdeaPushStatus');
+      enableAdminIdeaPush.disabled=true;
+      if(status)status.textContent='Подключаем уведомления…';
+      try{
+        if(!supabase||!('serviceWorker'in navigator)||!('PushManager'in window)||!('Notification'in window))throw new Error('Браузер не поддерживает push-уведомления.');
+        const permission=await Notification.requestPermission();
+        if(permission!=='granted')throw new Error('Разрешение на уведомления не предоставлено.');
+        const publicKey='BJUkZ3qO_GhUMalfWw8D8FQ5yL9APtk_QaVrE0d3iDWuLRXNxTqV3RFx-VCrYIJY__YIJYwU4f0fOCNMoYh55i0';
+        const padding='='.repeat((4-publicKey.length%4)%4);
+        const raw=atob((publicKey+padding).replace(/-/g,'+').replace(/_/g,'/'));
+        const applicationServerKey=Uint8Array.from([...raw].map(c=>c.charCodeAt(0)));
+        const registration=await navigator.serviceWorker.register('./sw.js');
+        let subscription=await registration.pushManager.getSubscription();
+        if(!subscription)subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey});
+        const json=subscription.toJSON();
+        const {error}=await supabase.rpc('register_admin_push_subscription',{p_endpoint:json.endpoint,p_p256dh:json.keys.p256dh,p_auth:json.keys.auth});
+        if(error)throw error;
+        if(status)status.textContent='Готово! Это устройство будет получать уведомления о новых идеях.';
+        enableAdminIdeaPush.textContent='Уведомления администратора включены';
+      }catch(error){
+        console.error('Admin idea push registration:',error);
+        if(status)status.textContent=error.message||'Не удалось включить уведомления.';
+      }finally{enableAdminIdeaPush.disabled=false;}
+    });
     const pushBroadcastForm=$('pushBroadcastForm');
     if(pushBroadcastForm)pushBroadcastForm.addEventListener('submit',async event=>{
       event.preventDefault();

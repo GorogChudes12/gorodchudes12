@@ -275,11 +275,15 @@
   document.addEventListener('gorod-data-changed',()=>{data=readData();syncImages();renderHome();renderTeam();renderProjects();});
   if($('menuToggle')) { $('menuToggle').addEventListener('click',()=>{const open=$('mainNav').classList.toggle('open');$('menuToggle').classList.toggle('is-open',open);$('menuToggle').setAttribute('aria-expanded',String(open));$('menuToggle').setAttribute('aria-label',open?'Закрыть меню':'Открыть меню');}); document.querySelectorAll('#mainNav a').forEach(a=>a.addEventListener('click',()=>{$('mainNav').classList.remove('open');$('menuToggle').classList.remove('is-open');$('menuToggle').setAttribute('aria-expanded','false');})); }
   if($('year'))$('year').textContent=new Date().getFullYear();
-  async function boot() {
-    await loadRemoteData();
+  function boot() {
+    // Сначала показываем содержимое из локальной копии/встроенных данных.
+    // Запрос к Supabase не должен блокировать отрисовку всей страницы.
     render();
     watchRemoteData();
     if ($('adminNotice')) initAdminGate();
+    loadRemoteData()
+      .then(() => render())
+      .catch(error => console.warn('Не удалось обновить данные сайта:', error));
   }
   boot();
 

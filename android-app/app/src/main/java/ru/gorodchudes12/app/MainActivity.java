@@ -17,6 +17,7 @@ import android.webkit.WebChromeClient.FileChooserParams;
 public class MainActivity extends Activity {
     private static final String HOME = "https://gorogchudes12.github.io/gorodchudes12/";
     private WebView webView;
+    private WebChromeClient chromeClient;
     private ValueCallback<Uri[]> fileCallback;
     private static final int FILE_CHOOSER = 1001;
     private View customView;
@@ -52,7 +53,7 @@ public class MainActivity extends Activity {
                 return false;
             }
         });
-        webView.setWebChromeClient(new WebChromeClient() {
+        chromeClient = new WebChromeClient() {
             @Override public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
                 if (fileCallback != null) fileCallback.onReceiveValue(null);
                 fileCallback = callback;
@@ -70,7 +71,8 @@ public class MainActivity extends Activity {
                 getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
                 if (customViewCallback != null) customViewCallback.onCustomViewHidden();
             }
-        });
+        };
+        webView.setWebChromeClient(chromeClient);
         if (savedInstanceState == null) webView.loadUrl(HOME); else webView.restoreState(savedInstanceState);
     }
 
@@ -83,7 +85,7 @@ public class MainActivity extends Activity {
     }
     @Override protected void onSaveInstanceState(Bundle outState) { super.onSaveInstanceState(outState); webView.saveState(outState); }
     @Override public void onBackPressed() {
-        if (customView != null) { if (webView.getWebChromeClient() != null) ((WebChromeClient)webView.getWebChromeClient()).onHideCustomView(); }
+        if (customView != null) { if (chromeClient != null) chromeClient.onHideCustomView(); }
         else if (webView != null && webView.canGoBack()) webView.goBack();
         else super.onBackPressed();
     }

@@ -18,7 +18,7 @@
       const registration=await navigator.serviceWorker.register('./sw.js');
       const subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:decodeKey(VAPID_PUBLIC_KEY)});
       const json=subscription.toJSON();
-      const {error}=await client.from('push_subscriptions').upsert({endpoint:json.endpoint,p256dh:json.keys.p256dh,auth:json.keys.auth},{onConflict:'endpoint'});
+      const {error}=await client.rpc('register_push_subscription',{p_endpoint:json.endpoint,p_p256dh:json.keys.p256dh,p_auth:json.keys.auth});
       if(error)throw error;
       button.textContent='Уведомления включены';say('Готово! Будем сообщать о новых историях и обновлениях.');
     }catch(error){console.error(error);say('Не удалось включить уведомления: '+(error.message||'попробуй позже.'));}

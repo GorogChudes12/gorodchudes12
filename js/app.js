@@ -184,6 +184,9 @@
     if(!stories.length)return;
     activeStoryIndex=(index+stories.length)%stories.length;
     const story=stories[activeStoryIndex],viewer=$('storyViewer');
+    const singleStory=stories.length<=1;
+    if($('storyPrev'))$('storyPrev').hidden=singleStory;
+    if($('storyNext'))$('storyNext').hidden=singleStory;
     const image=$('storyViewerImage'),video=$('storyViewerVideo');
     if(video){video.pause();video.removeAttribute('src');video.load();video.hidden=true;}
     if(story.media_type==='video'&&video){

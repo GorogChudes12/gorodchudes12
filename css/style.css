@@ -435,7 +435,7 @@ body.story-open{overflow:hidden}
 .faq-page .update-item time{display:inline-block;padding:6px 10px;border-radius:99px;background:rgba(225,193,101,.16);color:#97751d;font-size:9px}
 .faq-page .update-item h3{font-size:16px;letter-spacing:-.025em;color:#38352c;margin:13px 0 7px}
 .faq-page .update-item p{font-size:12px;line-height:1.75;color:#777365}
-.faq-page .mobile-dock{background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(255,255,255,.50));border:1px solid rgba(255,255,255,.9);box-shadow:0 12px 38px rgba(66,56,31,.13),inset 0 1px 0 #fff;backdrop-filter:blur(34px) saturate(190%);-webkit-backdrop-filter:blur(34px) saturate(190%)}
+
 .faq-page .site-footer{color:#8a826f}
 @media(max-width:700px){
  .faq-page .site-header{width:calc(100% - 22px);margin-top:10px;padding:9px 12px;border-radius:19px}
@@ -790,4 +790,25 @@ body:has(.hero-section) .story-viewer-overlay{display:none!important}
     font-weight:800;
     white-space:nowrap;
   }
+}
+
+
+/* FAQ: плавная анимация раскрытия и единый стиль нижней навигации */
+.faq-page .faq-hero{animation:faq-rise .65s cubic-bezier(.2,.75,.25,1) both}
+.faq-page .faq-group-heading{animation:faq-rise .55s .08s cubic-bezier(.2,.75,.25,1) both}
+.faq-page .faq-item,.faq-page .update-item{animation:faq-rise .48s cubic-bezier(.2,.75,.25,1) both}
+.faq-page .faq-item:nth-child(2){animation-delay:.05s}
+.faq-page .faq-item:nth-child(3){animation-delay:.1s}
+.faq-page .faq-item:nth-child(4){animation-delay:.15s}
+.faq-page .faq-item:nth-child(5){animation-delay:.2s}
+.faq-page .faq-item summary{cursor:pointer;transition:color .2s ease}
+.faq-page .faq-item summary:after{transition:transform .28s ease,background .28s ease,box-shadow .28s ease}
+.faq-page .faq-item[open] summary:after{transform:translateY(-52%) rotate(45deg);background:rgba(226,194,103,.32);box-shadow:0 3px 10px rgba(151,117,29,.10)}
+.faq-page .faq-item[open]>p,.faq-page .faq-item[open]>ol{animation:faq-answer-in .34s cubic-bezier(.2,.75,.25,1) both}
+.faq-page .faq-item[open]{border-color:rgba(218,184,83,.52);box-shadow:0 15px 34px rgba(77,67,39,.09),inset 0 1px 0 #fff}
+@keyframes faq-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes faq-answer-in{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){
+ .faq-page .faq-hero,.faq-page .faq-group-heading,.faq-page .faq-item,.faq-page .update-item,.faq-page .faq-item[open]>p,.faq-page .faq-item[open]>ol{animation:none!important}
+ .faq-page .faq-item,.faq-page .faq-item summary,.faq-page .faq-item summary:after{transition:none!important}
 }

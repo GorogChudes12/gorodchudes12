@@ -763,3 +763,31 @@ body:has(.hero-section) .story-like-button span:first-child{font-size:17px}
 body:has(.hero-section) .story-like-button span:last-child{font-size:11px;font-weight:800;font-variant-numeric:tabular-nums}
 body:has(.hero-section) .story-like-button.is-liked{color:#e84e68;background:#fff0f2;border-color:#f4bdc7}
 body:has(.hero-section) .story-viewer-overlay{display:none!important}
+
+
+/* Мобильная шапка кабинета: отдельная заметная ссылка на главную */
+@media(max-width:700px){
+  .admin-page .site-header{
+    display:flex!important;
+    grid-template-columns:none;
+    justify-content:space-between;
+    gap:10px;
+    min-height:66px;
+    padding:9px 12px;
+  }
+  .admin-page .site-header .brand{flex:1;min-width:0}
+  .admin-page .site-header .admin-back{
+    display:inline-flex;
+    flex:0 0 auto;
+    align-items:center;
+    justify-content:center;
+    padding:10px 12px;
+    border:1px solid rgba(164,132,55,.24);
+    border-radius:999px;
+    background:#fff8df;
+    color:#735b1e!important;
+    font-size:10px;
+    font-weight:800;
+    white-space:nowrap;
+  }
+}

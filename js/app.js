@@ -258,6 +258,43 @@
       document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b===button));
       document.querySelectorAll('.admin-tab').forEach(panel=>panel.hidden=panel.id!=='tab-'+button.dataset.tab);
     }));
+    const pushBroadcastForm=$('pushBroadcastForm');
+    if(pushBroadcastForm)pushBroadcastForm.addEventListener('submit',async event=>{
+      event.preventDefault();
+      const title=val('pushBroadcastTitle');
+      const message=val('pushBroadcastMessage');
+      const rawUrl=val('pushBroadcastUrl')||'./';
+      const result=$('pushBroadcastResult');
+      const button=$('pushBroadcastButton');
+      if(!title||!message){if(result)result.textContent='Заполните заголовок и текст уведомления.';return;}
+      let targetUrl;
+      try{
+        const parsed=new URL(rawUrl,window.location.href);
+        if(!['http:','https:'].includes(parsed.protocol))throw new Error();
+        targetUrl=parsed.href;
+      }catch{if(result)result.textContent='Укажите корректную ссылку, начинающуюся с https:// или относительный адрес.';return;}
+      if(!confirm('Отправить это уведомление всем подписчикам?\\n\\n'+title+'\\n'+message))return;
+      if(!supabase){if(result)result.textContent='Supabase не подключён.';return;}
+      button.disabled=true;
+      button.textContent='Отправляем…';
+      if(result)result.textContent='Выполняется рассылка…';
+      try{
+        const {data:response,error}=await supabase.functions.invoke('send-notifications',{body:{title,message,url:targetUrl}});
+        if(error)throw error;
+        if(!response||typeof response.sent!=='number')throw new Error(response?.error||response?.message||'Сервер вернул неожиданный ответ.');
+        const summary='Успешно отправлено: '+response.sent+'. Ошибок: '+(response.failed||0)+'. Удалено недействительных подписок: '+(response.removed||0)+'.';
+        if(result)result.textContent=response.sent===0&&!response.failed?'Подписчиков пока нет. '+summary:summary;
+        notify(response.sent>0?'Рассылка завершена. '+summary:'Рассылка обработана. '+summary);
+        if(response.failed>0)console.warn('Some push notifications failed:',response);
+      }catch(error){
+        console.error('Manual push broadcast failed:',error);
+        if(result)result.textContent='Не удалось отправить уведомление: '+(error.message||'ошибка сервера');
+        notify('Не удалось отправить уведомление. Проверьте соединение и логи send-notifications.');
+      }finally{
+        button.disabled=false;
+        button.textContent='Отправить всем';
+      }
+    });
     const makeId=prefix=>prefix+'-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);
     const val=id=>$(id).value.trim();
     async function compressImage(file, callback) {

@@ -812,3 +812,42 @@ body:has(.hero-section) .story-viewer-overlay{display:none!important}
  .faq-page .faq-hero,.faq-page .faq-group-heading,.faq-page .faq-item,.faq-page .update-item,.faq-page .faq-item[open]>p,.faq-page .faq-item[open]>ol{animation:none!important}
  .faq-page .faq-item,.faq-page .faq-item summary,.faq-page .faq-item summary:after{transition:none!important}
 }
+
+
+/* Общие плавные анимации сайта */
+@keyframes site-fade-up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes site-soft-in{from{opacity:0;filter:blur(5px)}to{opacity:1;filter:blur(0)}}
+@keyframes story-backdrop-in{from{opacity:0}to{opacity:1}}
+@keyframes story-card-pop{0%{opacity:0;transform:translateY(22px) scale(.94);filter:blur(5px)}65%{opacity:1;transform:translateY(-3px) scale(1.01);filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes story-ring-glow{0%,100%{box-shadow:0 4px 13px rgba(102,77,0,.13),0 0 0 3px rgba(255,255,255,.22)}50%{box-shadow:0 5px 18px rgba(102,77,0,.22),0 0 0 5px rgba(255,255,255,.28)}}
+.hero-section{animation:site-soft-in .75s ease both}
+.hero-copy>.eyebrow,.hero-copy h1,.hero-copy>p,.hero-copy .hero-actions{animation:site-fade-up .65s cubic-bezier(.2,.75,.25,1) both}
+.hero-copy h1{animation-delay:.08s}.hero-copy>p{animation-delay:.16s}.hero-copy .hero-actions{animation-delay:.23s}
+.section-shell,.page-intro,.team-banner-large{animation:site-fade-up .7s cubic-bezier(.2,.75,.25,1) both}
+.feature-card,.committee-card,.person-card,.project-card,.gallery-item,.motto{transition:transform .32s cubic-bezier(.2,.75,.25,1),box-shadow .32s ease,border-color .32s ease}
+.feature-card:hover,.committee-card:hover,.person-card:hover,.project-card:hover,.gallery-item:hover{transform:translateY(-6px);box-shadow:0 18px 42px rgba(55,46,22,.11)}
+.gallery-item img{transition:transform .55s cubic-bezier(.2,.75,.25,1),filter .4s ease}
+.gallery-item:hover img{transform:scale(1.035);filter:saturate(1.06)}
+.primary-button,.soft-button,.hero-primary,.story-like-button,.dock-link,.story-close,.story-arrow{transition:transform .22s ease,box-shadow .22s ease,background .22s ease,color .22s ease}
+.primary-button:hover,.soft-button:hover,.hero-primary:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(80,63,20,.14)}
+.primary-button:active,.soft-button:active,.hero-primary:active{transform:scale(.97)}
+.main-nav a{position:relative}
+.main-nav a:after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:#d0aa35;transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.main-nav a:hover:after,.main-nav a.active:after{transform:scaleX(1)}
+body:has(.hero-section) .story-bubble{transition:transform .28s cubic-bezier(.2,.75,.25,1)}
+body:has(.hero-section) .story-bubble:hover{transform:translateY(-5px) scale(1.04)}
+body:has(.hero-section) .story-ring{transition:box-shadow .3s ease,transform .3s ease}
+body:has(.hero-section) .story-bubble:hover .story-ring{transform:scale(1.06);animation:story-ring-glow 1.2s ease-in-out infinite}
+.story-viewer.story-enter{animation:story-backdrop-in .28s ease both}
+.story-viewer.story-enter .story-viewer-card{animation:story-card-pop .52s cubic-bezier(.2,.8,.2,1) both}
+.story-viewer.story-enter .story-close,.story-viewer.story-enter .story-arrow{animation:site-fade-up .4s .12s ease both}
+.story-progress span{transition:background .25s ease,transform .25s ease}
+.story-like-button:active{transform:scale(.9)}
+.mobile-dock{transition:transform .35s cubic-bezier(.2,.75,.25,1),box-shadow .3s ease}
+.dock-link:active{transform:scale(.92)}
+.dock-link.is-active .dock-icon{animation:site-fade-up .28s ease both}
+.site-footer a{transition:color .2s ease}.site-footer a:hover{color:#a87900}
+@media(hover:none){.feature-card:hover,.committee-card:hover,.person-card:hover,.project-card:hover,.gallery-item:hover{transform:none;box-shadow:var(--shadow)}}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}

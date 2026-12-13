@@ -187,7 +187,7 @@
     const image=$('storyViewerImage'),video=$('storyViewerVideo');
     if(video){video.pause();video.removeAttribute('src');video.load();video.hidden=true;}
     if(story.media_type==='video'&&video){
-      image.hidden=true;video.src=story.media_url||story.image_url;video.hidden=false;video.muted=true;
+      image.hidden=true;video.src=story.media_url||story.image_url;video.hidden=false;video.muted=false;
       video.currentTime=0;video.play().catch(()=>{});
     }else{
       if(video){video.hidden=true;video.pause();}
@@ -198,12 +198,12 @@
     const overlay=$('storyViewerOverlay'),overlayData=story.overlay||{};
     if(overlay){
       overlay.textContent=overlayData.text||'';
-      overlay.style.color=overlayData.color||'#fff';
-      overlay.style.fontSize=(Number(overlayData.size)||30)+'px';
-      overlay.style.top=overlayData.position==='top'?'14%':overlayData.position==='center'?'50%':'auto';
-      overlay.style.bottom=overlayData.position==='bottom'?'18%':'auto';
-      overlay.style.transform=overlayData.position==='center'?'translateY(-50%)':'none';
-      overlay.hidden=!overlayData.text;
+      overlay.hidden=true;
+    }
+    const description=$('storyViewerDescription');
+    if(description){
+      description.textContent=overlayData.text||'';
+      description.hidden=!overlayData.text;
     }
     $('storyProgress').innerHTML=stories.map((s,i)=>`<span class="${i===activeStoryIndex?'is-active':''}"></span>`).join('');
     updateStoryLikeUI();

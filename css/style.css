@@ -574,3 +574,108 @@ body:has(.hero-section) .hero-section{
   background:linear-gradient(112deg,#E7CC7B 0%,#F0DFAE 52%,#FBF5E5 100%)!important;
   background-image:linear-gradient(112deg,#E7CC7B 0%,#F0DFAE 52%,#FBF5E5 100%)!important;
 }
+
+
+/* Главная: истории — отдельные круглые кнопки над подписью корпуса */
+body:has(.hero-section) .hero-section{gap:22px}
+body:has(.hero-section) .hero-copy{display:flex;flex-direction:column;align-items:flex-start}
+body:has(.hero-section) .stories-section{
+  display:block;
+  width:100%;
+  margin:0 0 17px;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent!important;
+  background-image:none!important;
+  box-shadow:none;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
+body:has(.hero-section) .stories-section[hidden]{display:none}
+body:has(.hero-section) .stories-rail{
+  display:flex;
+  align-items:flex-start;
+  justify-content:flex-start;
+  gap:15px;
+  width:100%;
+  max-width:100%;
+  margin:0;
+  padding:3px 2px 7px;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+body:has(.hero-section) .stories-rail::-webkit-scrollbar{display:none}
+body:has(.hero-section) .story-bubble{
+  flex:0 0 66px;
+  gap:6px;
+  padding:0;
+  background:transparent;
+}
+body:has(.hero-section) .story-ring{
+  width:58px;
+  height:58px;
+  padding:2.5px;
+  border-radius:50%;
+  background:linear-gradient(145deg,#fff 0%,#d4ad3e 48%,#fff0b2 100%);
+  box-shadow:0 4px 13px rgba(102,77,0,.13),0 0 0 3px rgba(255,255,255,.22);
+}
+body:has(.hero-section) .story-ring img{
+  width:100%;
+  height:100%;
+  border:2px solid #fffdf5;
+  border-radius:50%;
+  object-fit:cover;
+}
+body:has(.hero-section) .story-bubble b{
+  max-width:66px;
+  color:#514523;
+  font-size:9px;
+  line-height:1.25;
+  font-weight:700;
+}
+body:has(.hero-section) .hero-copy>.eyebrow{margin-top:0}
+body:has(.hero-section) .hero-actions{margin-top:24px}
+body:has(.hero-section) .story-viewer-card{
+  width:min(420px,calc(100vw - 36px));
+  height:min(780px,calc(100dvh - 36px));
+  aspect-ratio:9/16;
+  border-radius:25px;
+  box-shadow:0 28px 90px rgba(0,0,0,.48);
+}
+body:has(.hero-section) .story-like-row{
+  left:auto;
+  right:14px;
+  bottom:14px;
+  width:max-content;
+  max-width:calc(100% - 28px);
+  padding:5px 9px 5px 7px;
+  gap:7px;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:999px;
+  background:rgba(20,20,20,.58);
+  -webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(16px);
+}
+body:has(.hero-section) .story-like-button{
+  width:34px;
+  height:34px;
+  font-size:23px;
+  border-color:rgba(255,255,255,.28);
+}
+body:has(.hero-section) .story-viewer-caption{bottom:57px;padding-bottom:24px}
+@media(max-width:700px){
+  body:has(.hero-section) .hero-section{gap:17px}
+  body:has(.hero-section) .stories-section{margin-bottom:13px;padding:0}
+  body:has(.hero-section) .stories-rail{gap:12px;padding:2px 1px 5px}
+  body:has(.hero-section) .story-bubble{flex-basis:61px}
+  body:has(.hero-section) .story-ring{width:54px;height:54px}
+  body:has(.hero-section) .story-bubble b{max-width:61px;font-size:8px}
+  body:has(.hero-section) .story-viewer{padding:12px}
+  body:has(.hero-section) .story-viewer-card{
+    width:min(420px,calc(100vw - 24px));
+    height:min(780px,calc(100dvh - 24px));
+    border-radius:23px;
+  }
+  body:has(.hero-section) .story-close{top:18px;right:18px}
+}

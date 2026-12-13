@@ -485,3 +485,66 @@ body:has(.hero-section) .hero-section:after{
   .hero-social-links{margin-top:24px;gap:9px}
   .hero-social-links a{padding:10px 14px;font-size:10px}
 }
+
+
+/* Обновлённая композиция главной: компактные истории над заголовком */
+body:has(.hero-section) .hero-section{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:30px;
+  min-height:0;
+  padding-top:34px;
+  padding-bottom:76px;
+}
+body:has(.hero-section) .stories-section{
+  width:min(1220px,100%);
+  margin:0 auto;
+  padding:15px 20px 13px;
+  border-radius:28px;
+  background:linear-gradient(135deg,rgba(255,255,255,.30),rgba(255,255,255,.13) 55%,rgba(255,255,255,.25))!important;
+  border:1px solid rgba(255,255,255,.48);
+  box-shadow:0 12px 32px rgba(104,78,0,.09),inset 0 1px 0 rgba(255,255,255,.58);
+  backdrop-filter:blur(18px) saturate(145%);
+  -webkit-backdrop-filter:blur(18px) saturate(145%);
+}
+body:has(.hero-section) .stories-rail{
+  max-width:none;
+  gap:15px;
+  padding:2px 3px 4px;
+}
+body:has(.hero-section) .story-bubble{flex-basis:68px;gap:6px}
+body:has(.hero-section) .story-ring{
+  width:60px;height:60px;padding:2.5px;
+  background:linear-gradient(145deg,#fff,#b88b13 58%,#fff0b0);
+  box-shadow:0 4px 13px rgba(102,77,0,.15),0 0 0 3px rgba(255,255,255,.18);
+}
+body:has(.hero-section) .story-ring img{border:2px solid rgba(255,255,255,.96)}
+body:has(.hero-section) .story-bubble b{max-width:68px;font-size:9px;color:#514523}
+body:has(.hero-section) .hero-copy{max-width:850px}
+body:has(.hero-section) .hero-actions{
+  display:flex;flex-direction:column;align-items:flex-start;gap:12px;
+}
+body:has(.hero-section) .hero-social-links{
+  margin:0;gap:8px;align-items:center;
+}
+body:has(.hero-section) .hero-social-links a{
+  width:32px;height:32px;padding:5px;justify-content:center;
+  border-radius:50%;background:rgba(255,255,255,.48);
+  border:1px solid rgba(255,255,255,.78);
+  box-shadow:0 3px 10px rgba(80,61,0,.08);
+}
+body:has(.hero-section) .hero-social-links a:hover{transform:translateY(-2px);background:rgba(255,255,255,.72)}
+body:has(.hero-section) .hero-social-links img{width:18px;height:18px}
+@media(max-width:700px){
+  body:has(.hero-section) .hero-section{padding:18px 16px 42px;gap:17px}
+  body:has(.hero-section) .stories-section{padding:12px 11px 10px;border-radius:22px}
+  body:has(.hero-section) .stories-rail{gap:11px}
+  body:has(.hero-section) .story-bubble{flex-basis:61px}
+  body:has(.hero-section) .story-ring{width:53px;height:53px}
+  body:has(.hero-section) .story-bubble b{max-width:61px;font-size:8px}
+  body:has(.hero-section) .hero-copy .eyebrow{font-size:9px}
+  body:has(.hero-section) .hero-actions{gap:10px;margin-top:22px}
+  body:has(.hero-section) .hero-social-links a{width:29px;height:29px}
+  body:has(.hero-section) .hero-social-links img{width:16px;height:16px}
+}

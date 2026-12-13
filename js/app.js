@@ -126,6 +126,7 @@
   }
 
   let activeStoryIndex=0;
+  let storyAutoCloseTimer=null;
   let storyLikes={};
   let storyVisitorId='';
   function getStoryVisitorId(){
@@ -180,6 +181,7 @@
     loadStoryLikes();
   }
   function openStory(index){
+    clearTimeout(storyAutoCloseTimer);storyAutoCloseTimer=null;
     const stories=sortedStories();
     if(!stories.length)return;
     activeStoryIndex=(index+stories.length)%stories.length;
@@ -191,9 +193,10 @@
     if(video){video.pause();video.removeAttribute('src');video.load();video.hidden=true;}
     if(story.media_type==='video'&&video){
       image.hidden=true;video.src=story.media_url||story.image_url;video.hidden=false;video.muted=false;
+      video.onended=()=>closeStory();
       video.currentTime=0;video.play().catch(()=>{});
     }else{
-      if(video){video.hidden=true;video.pause();}
+      if(video){video.hidden=true;video.pause();video.onended=null;}
       image.hidden=false;image.src=story.image_url;
     }
     $('storyViewerTitle').textContent=story.title;
@@ -211,9 +214,10 @@
     $('storyProgress').innerHTML=stories.map((s,i)=>`<span class="${i===activeStoryIndex?'is-active':''}"></span>`).join('');
     updateStoryLikeUI();
     viewer.hidden=false;document.body.classList.add('story-open');
+    if(story.media_type!=='video')storyAutoCloseTimer=setTimeout(closeStory,5000);
   }
   if($('storyLikeButton'))$('storyLikeButton').addEventListener('click',toggleStoryLike);
-  function closeStory(){const viewer=$('storyViewer');if(viewer){viewer.hidden=true;const video=$('storyViewerVideo');if(video){video.pause();video.removeAttribute('src');video.load();}document.body.classList.remove('story-open');}}
+  function closeStory(){clearTimeout(storyAutoCloseTimer);storyAutoCloseTimer=null;const viewer=$('storyViewer');if(viewer){viewer.hidden=true;const video=$('storyViewerVideo');if(video){video.pause();video.onended=null;video.removeAttribute('src');video.load();}document.body.classList.remove('story-open');}}
   function moveStory(step){const count=(data.stories||[]).length;if(count)openStory(activeStoryIndex+step);}
   if($('storyClose'))$('storyClose').addEventListener('click',closeStory);
   if($('storyPrev'))$('storyPrev').addEventListener('click',()=>moveStory(-1));

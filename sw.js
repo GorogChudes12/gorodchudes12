@@ -1,5 +1,5 @@
-const CACHE_NAME='gorod-chudes-pwa-v5';
-const APP_SHELL=['./','./index.html','./offline.html','./css/style.css?v=21','./js/supabase.js','./js/default-data.js','./js/app.js?v=22','./js/push-notifications.js?v=5','./manifest.webmanifest?v=3','./images/logo-no-fon.png?v=3'];
+const CACHE_NAME='gorod-chudes-pwa-v6';
+const APP_SHELL=['./','./index.html','./offline.html','./css/style.css?v=21','./js/supabase.js','./js/default-data.js','./js/app.js?v=23','./js/push-notifications.js?v=5','./manifest.webmanifest?v=3','./images/logo-no-fon.png?v=3'];
 
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
@@ -35,6 +35,23 @@ self.addEventListener('fetch',event=>{
     return;
   }
   if(/\.(?:mp4|webm|mov)$/i.test(url.pathname))return;
+  // JavaScript всегда сначала проверяем в сети: не оставляем посетителям
+  // устаревший скрипт, который может показывать пустые разделы.
+  if(/\.js$/i.test(url.pathname)){
+    event.respondWith((async()=>{
+      try{
+        const response=await fetch(request,{cache:'no-store'});
+        if(response.ok&&response.type==='basic'){
+          const cache=await caches.open(CACHE_NAME);
+          cache.put(request,response.clone());
+        }
+        return response;
+      }catch(error){
+        return await caches.match(request)||Response.error();
+      }
+    })());
+    return;
+  }
   event.respondWith((async()=>{
     const cached=await caches.match(request);
     if(cached)return cached;

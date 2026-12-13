@@ -195,6 +195,16 @@
     }
     $('storyViewerTitle').textContent=story.title;
     $('storyViewerDate').textContent=story.created_at?new Date(story.created_at).toLocaleDateString('ru-RU'):'';
+    const overlay=$('storyViewerOverlay'),overlayData=story.overlay||{};
+    if(overlay){
+      overlay.textContent=overlayData.text||'';
+      overlay.style.color=overlayData.color||'#fff';
+      overlay.style.fontSize=(Number(overlayData.size)||30)+'px';
+      overlay.style.top=overlayData.position==='top'?'14%':overlayData.position==='center'?'50%':'auto';
+      overlay.style.bottom=overlayData.position==='bottom'?'18%':'auto';
+      overlay.style.transform=overlayData.position==='center'?'translateY(-50%)':'none';
+      overlay.hidden=!overlayData.text;
+    }
     $('storyProgress').innerHTML=stories.map((s,i)=>`<span class="${i===activeStoryIndex?'is-active':''}"></span>`).join('');
     updateStoryLikeUI();
     viewer.hidden=false;document.body.classList.add('story-open');
@@ -513,7 +523,7 @@
         if(!publicData?.publicUrl)throw new Error('Supabase не вернул публичную ссылку на файл.');
         const previousStories=[...(data.stories||[])];
         data.stories=data.stories||[];
-        data.stories.unshift({id:makeId('story'),title:val('storyTitle'),media_type:isVideo?'video':'image',media_url:publicData.publicUrl,image_url:isVideo?'':publicData.publicUrl,created_at:new Date().toISOString()});
+        data.stories.unshift({id:makeId('story'),title:val('storyTitle'),media_type:isVideo?'video':'image',media_url:publicData.publicUrl,image_url:isVideo?'':publicData.publicUrl,overlay:isVideo?{text:$('storyOverlayText')?.value?.trim()||'',color:$('storyTextColor')?.value||'#ffffff',size:Number($('storyTextSize')?.value||30),position:$('storyTextPosition')?.value||'bottom'}:null,created_at:new Date().toISOString()});
         const saved=await save('История опубликована.');
         if(!saved){data.stories=previousStories;localStorage.setItem(KEY,JSON.stringify(data));return;}
         form.reset();

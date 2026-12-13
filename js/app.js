@@ -467,8 +467,10 @@
     if(storyFile)storyFile.addEventListener('change',e=>{
       const file=e.target.files[0];if(!file)return;
       const imagePreview=$('storyPreview'),videoPreview=$('storyVideoPreview');
-      if(file.type.startsWith('video/')){
-        if(!['video/mp4','video/webm'].includes(file.type)){notify('Для видеоисторий выбери MP4 или WebM.');storyFile.value='';return;}
+      const fileExt=(file.name.split('.').pop()||'').toLowerCase();
+      const videoMime=file.type|| (fileExt==='mp4'?'video/mp4':fileExt==='webm'?'video/webm':'');
+      if(file.type.startsWith('video/')||['mp4','webm'].includes(fileExt)){
+        if(!['video/mp4','video/webm'].includes(videoMime)){notify('Для видеоисторий выбери файл MP4 или WebM.');storyFile.value='';return;}
         if(file.size>50*1024*1024){notify('Видео должно быть не больше 50 МБ.');storyFile.value='';return;}
         if(imagePreview)imagePreview.hidden=true;
         if(videoPreview){videoPreview.src=URL.createObjectURL(file);videoPreview.hidden=false;videoPreview.load();}
@@ -506,16 +508,18 @@
       e.preventDefault();
       if(!val('storyTitle')){notify('Сначала введи заголовок истории.');$('storyTitle').focus();return;}
       if(!storyFile?.files?.[0]){notify('Сначала выбери фотографию или видео.');storyFile?.focus();return;}
-      const selectedFile=storyFile.files[0],isVideo=selectedFile.type.startsWith('video/');
-      if(isVideo&&(!['video/mp4','video/webm'].includes(selectedFile.type)||selectedFile.size>50*1024*1024)){notify('Поддерживаются MP4 и WebM размером до 50 МБ.');return;}
+      const selectedFile=storyFile.files[0],selectedExt=(selectedFile.name.split('.').pop()||'').toLowerCase();
+      const isVideo=selectedFile.type.startsWith('video/')||['mp4','webm'].includes(selectedExt);
+      const videoMime=selectedFile.type|| (selectedExt==='mp4'?'video/mp4':selectedExt==='webm'?'video/webm':'');
+      if(isVideo&&(!['video/mp4','video/webm'].includes(videoMime)||selectedFile.size>50*1024*1024)){notify('Поддерживаются MP4 и WebM размером до 50 МБ.');return;}
       const form=$('storyForm'),submit=$('publishStoryButton');
       if(submit)submit.disabled=true;
       notify(isVideo?'Загружаем видеоисторию…':'Обрабатываем и загружаем фотоисторию…');
       try{
         if(!supabase)throw new Error('Нет подключения к Supabase. Обнови страницу и войди в кабинет заново.');
         const edited=isVideo?selectedFile:await makeStoryImage(selectedFile);
-        const extension=isVideo?(selectedFile.type==='video/webm'?'webm':'mp4'):'jpg';
-        const contentType=isVideo?selectedFile.type:'image/jpeg';
+        const extension=isVideo?(selectedExt==='webm'?'webm':'mp4'):'jpg';
+        const contentType=isVideo?videoMime:'image/jpeg';
         const path='uploads/'+Date.now()+'-'+Math.random().toString(36).slice(2,9)+'.'+extension;
         const {error:uploadError}=await supabase.storage.from('site-images').upload(path,edited,{contentType,upsert:false});
         if(uploadError)throw new Error('Ошибка загрузки '+(isVideo?'видео':'фотографии')+': '+uploadError.message);

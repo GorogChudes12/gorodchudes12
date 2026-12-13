@@ -32,10 +32,8 @@
     for (const key of collectionKeys) {
       const before = Array.isArray(previous?.[key]) ? previous[key] : [];
       const after = Array.isArray(next?.[key]) ? next[key] : [];
-      const beforeById = new Map(before.map((item, index) => [String(item?.id ?? item?.created_at ?? index), item]));
-      const afterById = new Map(after.map((item, index) => [String(item?.id ?? item?.created_at ?? index), item]));
-      for (const [id, item] of afterById) {
-        if (!beforeById.has(id) || JSON.stringify(beforeById.get(id)) !== JSON.stringify(item)) return true;
+      for (const item of after) {
+        if (!before.some(old => JSON.stringify(old) === JSON.stringify(item))) return true;
       }
     }
     return JSON.stringify(previous?.settings || {}) !== JSON.stringify(next?.settings || {});

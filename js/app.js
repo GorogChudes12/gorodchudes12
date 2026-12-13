@@ -24,8 +24,28 @@
     } catch { return clone(defaults); }
   }
   let data = readData();
+  let lastSavedData = clone(data);
   function notify(message) { const el=$('adminNotice'); if(el){el.textContent=message;el.hidden=false;} }
+  function hasNonDeletionChanges(previous, next) {
+    if (JSON.stringify(previous) === JSON.stringify(next)) return false;
+    const collectionKeys = ['members','committees','projects','gallery','stories'];
+    for (const key of collectionKeys) {
+      const before = Array.isArray(previous?.[key]) ? previous[key] : [];
+      const after = Array.isArray(next?.[key]) ? next[key] : [];
+      const beforeById = new Map(before.map((item, index) => [String(item?.id ?? item?.created_at ?? index), item]));
+      const afterById = new Map(after.map((item, index) => [String(item?.id ?? item?.created_at ?? index), item]));
+      for (const [id, item] of afterById) {
+        if (!beforeById.has(id) || JSON.stringify(beforeById.get(id)) !== JSON.stringify(item)) return true;
+      }
+    }
+    return JSON.stringify(previous?.settings || {}) !== JSON.stringify(next?.settings || {});
+  }
   async function save(message='Изменения сохранены.') {
+    const previousData = clone(lastSavedData);
+    const shouldNotifySubscribers = hasNonDeletionChanges(previousData, data);
+    const previousStories = Array.isArray(previousData.stories) ? previousData.stories : [];
+    const currentStories = Array.isArray(data.stories) ? data.stories : [];
+    const isNewStory = currentStories.some(story => !previousStories.some(old => old.id === story.id));
     try {
       localStorage.setItem(KEY, JSON.stringify(data));
       document.dispatchEvent(new Event('gorod-data-changed'));
@@ -43,11 +63,12 @@
       return false;
     }
     notify(message + ' Изменения опубликованы для всех посетителей.');
+    lastSavedData = clone(data);
     // Push delivery is optional until the Edge Function and VAPID secrets are configured.
     try {
       const sessionResult=await supabase.auth.getSession();
-      if(sessionResult.data.session){
-        const isStory=/история опубликована/i.test(message);
+      if(sessionResult.data.session && shouldNotifySubscribers){
+        const isStory=isNewStory || /история опубликована/i.test(message);
         const {error:pushError}=await supabase.functions.invoke('send-notifications',{body:{
           title:isStory?'Новая история в «Городе ЧУДЕС»':'Обновление сайта «Город ЧУДЕС»',
           message:isStory?'Загляни посмотреть новую историю!':'На сайте появились новости и обновления.',
@@ -64,6 +85,7 @@
     if (error) { console.warn('Не удалось загрузить данные Supabase:', error.message); return; }
     if (row && row.data) {
       data = normalizeData(row.data);
+      lastSavedData = clone(data);
       try { localStorage.setItem(KEY, JSON.stringify(data)); } catch {}
     }
   }
@@ -73,6 +95,7 @@
       .on('postgres_changes', { event: '*', schema: 'public', table: 'site_content', filter: 'id=eq.1' }, payload => {
         if (payload.new && payload.new.data) {
           data = normalizeData(payload.new.data);
+          lastSavedData = clone(data);
           try { localStorage.setItem(KEY, JSON.stringify(data)); } catch {}
           document.dispatchEvent(new Event('gorod-data-changed'));
         }

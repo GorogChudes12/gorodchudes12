@@ -548,3 +548,22 @@ body:has(.hero-section) .hero-social-links img{width:18px;height:18px}
   body:has(.hero-section) .hero-social-links a{width:29px;height:29px}
   body:has(.hero-section) .hero-social-links img{width:16px;height:16px}
 }
+
+
+/* Соцсети в hero: только маленькие логотипы-кнопки */
+body:has(.hero-section) .hero-social-links{gap:10px;margin:0}
+body:has(.hero-section) .hero-social-links a{
+  width:27px;height:27px;padding:2px;
+  display:grid;place-items:center;
+  border:0;background:transparent;box-shadow:none;
+  border-radius:7px;backdrop-filter:none;-webkit-backdrop-filter:none;
+  transition:transform .18s,opacity .18s;
+}
+body:has(.hero-section) .hero-social-links a:hover{
+  transform:scale(1.12);background:transparent;opacity:.78;
+}
+body:has(.hero-section) .hero-social-links img{width:23px;height:23px;object-fit:contain}
+@media(max-width:700px){
+  body:has(.hero-section) .hero-social-links a{width:25px;height:25px;padding:1px}
+  body:has(.hero-section) .hero-social-links img{width:22px;height:22px}
+}

@@ -2444,3 +2444,15 @@ html body .site-header{
 @media(prefers-reduced-motion:reduce){
   html body nav.mobile-dock.glass-panel::before{transition:none!important}
 }
+
+
+/* Seamless continuation of the warm hero color below the stories/hero block */
+html body:has(.hero-section){
+  background:linear-gradient(180deg,#ffe89a 0,#fff4d2 760px,#fffdf7 1320px,#fffdf7 100%)!important;
+}
+html body:has(.hero-section) main#home{
+  background:transparent!important;
+}
+html body:has(.hero-section) main#home>.section-shell{
+  background:transparent!important;
+}

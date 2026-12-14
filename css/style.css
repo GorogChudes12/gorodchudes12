@@ -2346,7 +2346,9 @@ html body.ideas-page,
 html body.faq-page{padding-bottom:110px!important}
 
 
-/* Global navigation anchoring: keep the header and mobile dock fixed while scrolling */
+
+
+/* Navigation stays anchored while the page scrolls */
 html body{
   padding-top:100px!important;
 }
@@ -2355,6 +2357,7 @@ html body .site-header{
   top:10px!important;
   left:50%!important;
   right:auto!important;
+  bottom:auto!important;
   transform:translateX(-50%)!important;
   width:min(1440px,calc(100% - 34px))!important;
   margin:0!important;
@@ -2370,10 +2373,25 @@ html body .site-header{
     position:fixed!important;
     left:12px!important;
     right:12px!important;
-    bottom:max(10px,env(safe-area-inset-bottom))!important;
     top:auto!important;
+    bottom:max(10px,env(safe-area-inset-bottom))!important;
     z-index:1600!important;
     display:flex!important;
     transform:none!important;
   }
+}
+@media(min-width:701px) and (max-width:1100px){
+  html body.ideas-page nav.mobile-dock,
+  html body.faq-page nav.mobile-dock{
+    position:fixed!important;
+    left:12px!important;
+    right:12px!important;
+    top:auto!important;
+    bottom:10px!important;
+    z-index:1600!important;
+    display:flex!important;
+    transform:none!important;
+  }
+  html body.ideas-page,
+  html body.faq-page{padding-bottom:110px!important}
 }

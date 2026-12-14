@@ -3,7 +3,7 @@
   const button=document.getElementById('enablePush');
   const status=document.getElementById('pushStatus');
   const invite=document.getElementById('pushInvite');
-  const dismissButtons=document.querySelectorAll('#dismissPushInvite');
+  const dismissButton=document.getElementById('dismissPushInvite');
   if(!button||!invite)return;
   const VAPID_PUBLIC_KEY='BJUkZ3qO_GhUMalfWw8D8FQ5yL9APtk_QaVrE0d3iDWuLRXNxTqV3RFx-VCrYIJY__YIJYwU4f0fOCNMoYh55i0';
   const client=window.gorodSupabase;
@@ -29,7 +29,7 @@
     // Приглашение появляется только на главной странице при первом посещении.
     window.setTimeout(()=>{if(!document.hidden)invite.hidden=false;},1100);
   }
-  dismissButtons.forEach(item=>item.addEventListener('click',()=>hide(true)));
+  dismissButton?.addEventListener('click',()=>hide(true));
   button.addEventListener('click',async()=>{
     if(!('serviceWorker'in navigator)||!('PushManager'in window)||!('Notification'in window)){say('Этот браузер не поддерживает push-уведомления.');return;}
     if(!client){say('Не удалось подключиться к сервису уведомлений.');return;}

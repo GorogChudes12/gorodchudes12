@@ -1893,7 +1893,7 @@ html body .story-viewer .story-viewer-card .story-pause-toggle svg{width:23px!im
   max-height:82dvh!important;
  }
  html body .story-viewer .story-viewer-card .story-topbar{
-  top:calc(50% - min(760px,82dvh)/2 - 60px)!important;
+  top:calc(50% - min(760px,82dvh)/2 - 34px)!important;
   width:min(430px,calc(100vw - 80px))!important;
  }
 }

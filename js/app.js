@@ -97,6 +97,7 @@
           try { localStorage.setItem(KEY, JSON.stringify(data)); } catch {}
           document.dispatchEvent(new Event('gorod-data-changed'));
         }
+        loadBroadcastHistory();
       })
       .subscribe();
   }
@@ -412,6 +413,10 @@
     });
     renderNotificationCenter();
     loadBroadcastHistory();
+    window.addEventListener('online', loadBroadcastHistory);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) loadBroadcastHistory();
+    });
   }
   function prepareImageSkeletons(){
     document.querySelectorAll('.gallery-item img,.project-image,.story-ring img').forEach(img=>{

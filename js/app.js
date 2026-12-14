@@ -760,40 +760,38 @@
 })();
 
 
-// Liquid Glass dock: the moving glass lens follows the selected navigation item.
+// Mobile dock: synchronize the moving highlight with taps and the visible page section.
 (()=>{
   const initGlassDock=()=>{
     document.querySelectorAll('.mobile-dock').forEach(dock=>{
       const links=[...dock.querySelectorAll('.dock-link')];
       if(!links.length)return;
       dock.style.setProperty('--dock-count',String(links.length));
-      const setActive=(link,animate=true)=>{
+      const setActive=link=>{
         const index=links.indexOf(link);
         if(index<0)return;
         dock.style.setProperty('--dock-index',String(index));
         links.forEach(item=>item.classList.toggle('is-active',item===link));
-        if(!animate)dock.style.setProperty('--dock-no-motion','1');
       };
-      const initial=links.find(link=>link.classList.contains('is-active'))||links[0];
-      setActive(initial,false);
-      links.forEach(link=>link.addEventListener('click',()=>{
-        setActive(link,true);
-      }));
-      if(links.some(link=>link.getAttribute('href')?.startsWith('#'))){
-        const sections=links.map(link=>{
-          const href=link.getAttribute('href')||'';
-          if(!href.startsWith('#'))return null;
-          return document.querySelector(href);
-        }).filter(Boolean);
-        if('IntersectionObserver' in window&&sections.length){
-          const observer=new IntersectionObserver(entries=>{
-            const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
-            if(!visible)return;
-            const link=links.find(item=>item.getAttribute('href')==='#'+visible.target.id);
-            if(link)setActive(link,true);
-          },{rootMargin:'-25% 0px -55% 0px',threshold:[0,.15,.35,.6]});
-          sections.forEach(section=>observer.observe(section));
-        }
+      setActive(links.find(link=>link.classList.contains('is-active'))||links[0]);
+      requestAnimationFrame(()=>dock.classList.add('dock-ready'));
+      links.forEach(link=>link.addEventListener('click',()=>setActive(link)));
+      const sectionForLink=link=>{
+        const href=link.getAttribute('href')||'';
+        if(href==='#home')return document.querySelector('.hero-section')||document.querySelector('#home');
+        if(!href.startsWith('#'))return null;
+        try{return document.querySelector(href)}catch{return null}
+      };
+      const observed=links.map(link=>({link,section:sectionForLink(link)})).filter(item=>item.section);
+      if('IntersectionObserver' in window&&observed.length){
+        const observer=new IntersectionObserver(entries=>{
+          const visible=entries.filter(entry=>entry.isIntersecting);
+          if(!visible.length)return;
+          visible.sort((a,b)=>b.intersectionRatio-a.intersectionRatio);
+          const current=observed.find(item=>item.section===visible[0].target);
+          if(current)setActive(current.link);
+        },{rootMargin:'-32% 0px -52% 0px',threshold:[0,.1,.25,.45,.65]});
+        observed.forEach(item=>observer.observe(item.section));
       }
     });
   };

@@ -144,6 +144,8 @@
     const likes=storyLikes[story.id]||[];
     const liked=likes.includes(getStoryVisitorId());
     button.classList.toggle('is-liked',liked);
+    const heart=button.querySelector('span[aria-hidden="true"]');
+    if(heart)heart.textContent=liked?'♥':'♡';
     button.setAttribute('aria-pressed',String(liked));
     count.textContent=String(likes.length);
     button.disabled=!supabase;
@@ -170,6 +172,7 @@
     if(result.error){console.error('Story like error:',result.error);if(button)button.disabled=false;return;}
     storyLikes[story.id]=alreadyLiked?likes.filter(id=>id!==visitor):[...likes,visitor];
     updateStoryLikeUI();
+    if(!alreadyLiked&&button){button.classList.remove('like-pop');void button.offsetWidth;button.classList.add('like-pop');}
   }
   function renderStories(){
     const rail=$('storiesRail'); if(!rail)return;

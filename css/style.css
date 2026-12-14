@@ -1950,3 +1950,194 @@ html body .notification-trigger i:not([hidden]){border:2px solid rgba(255,255,25
 @keyframes notification-badge-in{from{transform:scale(0)}to{transform:scale(1)}}
 @media(max-width:700px){html body .notification-overlay{padding:76px 10px 12px!important;place-items:start center!important}html body .notification-center{width:calc(100vw - 20px)!important;max-height:calc(100dvh - 92px)!important;padding:19px!important;border-radius:25px!important}html body .notification-center-actions{margin:16px -19px -19px!important;padding:12px 19px 16px!important}html body .notification-entry{padding:13px 12px!important;border-radius:17px!important}}
 @media(prefers-reduced-motion:reduce){html body .notification-center,html body .notification-trigger i:not([hidden]),html body .notification-entry.is-unread .notification-entry-dot{animation:none!important}}
+
+
+/* Liquid Glass refresh — translucent material, bright refraction and soft depth */
+:root{
+ --liquid-edge:rgba(255,255,255,.88);
+ --liquid-shadow:0 18px 48px rgba(67,56,25,.105),0 4px 14px rgba(67,56,25,.045),inset 0 1.5px 0 rgba(255,255,255,.96),inset 0 -1px 0 rgba(255,255,255,.34);
+ --liquid-blur:26px;
+}
+html body{
+ background:
+  radial-gradient(ellipse at 8% 12%,rgba(255,224,112,.17),transparent 32%),
+  radial-gradient(ellipse at 92% 38%,rgba(255,255,255,.78),transparent 36%),
+  linear-gradient(145deg,#fff 0%,#fbfaf5 52%,#f4f0e2 100%);
+}
+html body .glass-panel:not(.notification-center):not(.story-viewer-card){
+ position:relative;
+ isolation:isolate;
+ background:
+  radial-gradient(ellipse at 14% 0%,rgba(255,255,255,.78),transparent 42%),
+  linear-gradient(135deg,rgba(255,255,255,.58) 0%,rgba(255,255,255,.29) 48%,rgba(255,255,255,.43) 100%)!important;
+ border:1px solid var(--liquid-edge)!important;
+ box-shadow:var(--liquid-shadow)!important;
+ -webkit-backdrop-filter:blur(var(--liquid-blur)) saturate(205%) contrast(1.025)!important;
+ backdrop-filter:blur(var(--liquid-blur)) saturate(205%) contrast(1.025)!important;
+}
+html body .site-header.glass-panel{
+ background:
+  radial-gradient(ellipse at 16% 0%,rgba(255,255,255,.94),transparent 46%),
+  linear-gradient(120deg,rgba(255,255,255,.68),rgba(255,255,255,.36) 58%,rgba(255,246,210,.43))!important;
+ box-shadow:0 14px 38px rgba(61,52,29,.10),inset 0 1.5px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.5)!important;
+}
+html body .feature-card.glass-panel,
+html body .committee-card.glass-panel,
+html body .person-card.glass-panel,
+html body .project-card.glass-panel,
+html body .gallery-item.glass-panel,
+html body .idea-form.glass-panel,
+html body .admin-login-card.glass-panel,
+html body .faq-item.glass-panel,
+html body .update-item.glass-panel{
+ background:
+  radial-gradient(ellipse at 12% 0%,rgba(255,255,255,.8),transparent 44%),
+  linear-gradient(145deg,rgba(255,255,255,.61),rgba(255,255,255,.31) 62%,rgba(255,249,226,.36))!important;
+ transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease,background .28s ease;
+}
+html body .feature-card.glass-panel:hover,
+html body .committee-card.glass-panel:hover,
+html body .project-card.glass-panel:hover,
+html body .gallery-item.glass-panel:hover{
+ border-color:rgba(255,255,255,.98)!important;
+ box-shadow:0 22px 54px rgba(67,56,25,.13),inset 0 1.5px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.42)!important;
+}
+html body .admin-card{
+ background:
+  radial-gradient(ellipse at 12% 0%,rgba(255,255,255,.86),transparent 45%),
+  linear-gradient(145deg,rgba(255,255,255,.65),rgba(255,255,255,.34) 65%,rgba(255,248,222,.34))!important;
+ border:1px solid rgba(255,255,255,.9)!important;
+ box-shadow:0 18px 46px rgba(54,48,29,.09),inset 0 1.5px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.4)!important;
+ -webkit-backdrop-filter:blur(25px) saturate(195%)!important;
+ backdrop-filter:blur(25px) saturate(195%)!important;
+}
+html body .admin-tabs{
+ background:rgba(255,255,255,.38)!important;
+ border:1px solid rgba(255,255,255,.72);
+ border-radius:20px;
+ padding:8px;
+ -webkit-backdrop-filter:blur(22px) saturate(190%)!important;
+ backdrop-filter:blur(22px) saturate(190%)!important;
+ box-shadow:0 10px 28px rgba(55,48,29,.07),inset 0 1px 0 rgba(255,255,255,.9);
+}
+html body .admin-tabs button,
+html body .menu-toggle,
+html body .primary-button,
+html body .soft-button,
+html body .danger-button{
+ border:1px solid rgba(255,255,255,.84)!important;
+ box-shadow:0 7px 20px rgba(54,47,26,.09),inset 0 1px 0 rgba(255,255,255,.92)!important;
+ -webkit-backdrop-filter:blur(16px) saturate(185%)!important;
+ backdrop-filter:blur(16px) saturate(185%)!important;
+ transition:transform .22s ease,box-shadow .22s ease,background .22s ease;
+}
+html body .primary-button{
+ background:linear-gradient(145deg,rgba(48,47,40,.94),rgba(28,29,25,.88))!important;
+ border-color:rgba(255,255,255,.3)!important;
+ box-shadow:0 9px 22px rgba(32,32,25,.18),inset 0 1px 0 rgba(255,255,255,.24)!important;
+}
+html body .soft-button{
+ background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(255,246,211,.48))!important;
+ color:#665016!important;
+}
+html body .danger-button{
+ background:linear-gradient(145deg,rgba(255,255,255,.74),rgba(255,226,218,.65))!important;
+}
+html body .admin-tabs button:not(.active){
+ background:linear-gradient(145deg,rgba(255,255,255,.7),rgba(255,255,255,.34))!important;
+}
+html body .admin-tabs button.active{
+ background:linear-gradient(145deg,rgba(52,51,44,.96),rgba(29,30,26,.92))!important;
+ border-color:rgba(255,255,255,.3)!important;
+ box-shadow:0 8px 20px rgba(32,32,25,.18),inset 0 1px 0 rgba(255,255,255,.22)!important;
+}
+html body .primary-button:hover,
+html body .soft-button:hover,
+html body .danger-button:hover,
+html body .admin-tabs button:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(54,47,26,.13),inset 0 1px 0 #fff!important}
+html body .admin-card input:not([type=file]),
+html body .admin-card textarea,
+html body .admin-card select,
+html body .site-search-field input{
+ background:rgba(255,255,255,.48)!important;
+ border:1px solid rgba(255,255,255,.88)!important;
+ box-shadow:inset 0 1px 3px rgba(74,62,31,.055),0 3px 12px rgba(74,62,31,.035)!important;
+ -webkit-backdrop-filter:blur(14px) saturate(170%)!important;
+ backdrop-filter:blur(14px) saturate(170%)!important;
+}
+html body .mobile-dock.glass-panel{
+ background:linear-gradient(135deg,rgba(255,255,255,.57),rgba(255,255,255,.25) 60%,rgba(255,248,220,.38))!important;
+ border-color:rgba(255,255,255,.94)!important;
+ box-shadow:0 15px 40px rgba(47,42,27,.16),inset 0 1.5px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.45)!important;
+ -webkit-backdrop-filter:blur(30px) saturate(220%)!important;
+ backdrop-filter:blur(30px) saturate(220%)!important;
+}
+
+/* The permission invitation is a floating piece of real Liquid Glass */
+html body #pushInvite.push-invite{
+ top:calc(16px + env(safe-area-inset-top))!important;
+ bottom:auto!important;
+ left:50%!important;
+ width:min(470px,calc(100% - 28px))!important;
+ min-height:unset!important;
+ padding:17px 18px 16px 16px!important;
+ grid-template-columns:54px minmax(0,1fr)!important;
+ gap:11px 14px!important;
+ border-radius:25px!important;
+ border:1px solid rgba(255,255,255,.94)!important;
+ background:
+  radial-gradient(ellipse at 8% 0%,rgba(255,255,255,.96),transparent 46%),
+  radial-gradient(ellipse at 100% 100%,rgba(255,224,125,.23),transparent 48%),
+  linear-gradient(135deg,rgba(255,255,255,.69),rgba(255,255,255,.34) 52%,rgba(255,248,222,.43))!important;
+ box-shadow:0 24px 70px rgba(53,45,24,.19),0 5px 18px rgba(53,45,24,.08),inset 0 1.5px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.48)!important;
+ -webkit-backdrop-filter:blur(34px) saturate(225%) contrast(1.04)!important;
+ backdrop-filter:blur(34px) saturate(225%) contrast(1.04)!important;
+ animation:push-liquid-drop .62s cubic-bezier(.16,1,.3,1) both!important;
+}
+html body #pushInvite .push-invite-icon{
+ width:54px!important;height:54px!important;border-radius:19px!important;
+ color:#71530a!important;
+ background:
+  radial-gradient(circle at 28% 18%,rgba(255,255,255,.98),transparent 46%),
+  linear-gradient(145deg,rgba(255,255,255,.74),rgba(255,222,116,.42))!important;
+ border:1px solid rgba(255,255,255,.92)!important;
+ box-shadow:0 8px 22px rgba(157,119,24,.12),inset 0 1.5px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.5)!important;
+ -webkit-backdrop-filter:blur(18px) saturate(210%)!important;
+ backdrop-filter:blur(18px) saturate(210%)!important;
+}
+html body #pushInvite .push-invite-icon svg{width:30px!important;height:30px!important;filter:drop-shadow(0 2px 3px rgba(255,255,255,.9))}
+html body #pushInvite .push-invite-copy b{font-size:16px!important;letter-spacing:-.025em!important;color:#302817!important}
+html body #pushInvite .push-invite-copy p{margin:5px 0 0!important;font-size:12px!important;line-height:1.5!important;color:#62583f!important}
+html body #pushInvite .push-invite-copy small{color:#80651f!important}
+html body #pushInvite .push-invite-actions{grid-column:2!important;margin-top:1px!important}
+html body #pushInvite .push-invite-actions #enablePush{
+ min-height:40px!important;padding:0 20px!important;border-radius:14px!important;
+ border:1px solid rgba(255,255,255,.96)!important;
+ color:#5f4910!important;font-size:12px!important;font-weight:800!important;
+ background:linear-gradient(145deg,rgba(255,255,255,.86),rgba(255,238,177,.58))!important;
+ box-shadow:0 7px 18px rgba(117,87,17,.12),inset 0 1.5px 0 #fff!important;
+ -webkit-backdrop-filter:blur(18px) saturate(210%)!important;
+ backdrop-filter:blur(18px) saturate(210%)!important;
+}
+html body #pushInvite .push-invite-actions #enablePush:hover{transform:translateY(-2px);box-shadow:0 11px 24px rgba(117,87,17,.17),inset 0 1.5px 0 #fff!important}
+html body #pushInvite .push-invite-close{
+ top:7px!important;right:8px!important;width:29px!important;height:29px!important;
+ display:grid!important;place-items:center!important;border-radius:50%!important;
+ border:1px solid rgba(255,255,255,.9)!important;
+ background:linear-gradient(145deg,rgba(255,255,255,.76),rgba(255,255,255,.3))!important;
+ box-shadow:0 4px 12px rgba(63,52,24,.08),inset 0 1px 0 #fff!important;
+ color:#675a3d!important;font-size:20px!important;
+ -webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important;
+}
+@keyframes push-liquid-drop{
+ from{opacity:0;transform:translate(-50%,-24px) scale(.96);filter:blur(9px)}
+ to{opacity:1;transform:translate(-50%,0) scale(1);filter:blur(0)}
+}
+@media(max-width:700px){
+ html body #pushInvite.push-invite{top:calc(8px + env(safe-area-inset-top))!important;width:calc(100% - 20px)!important;padding:14px!important;border-radius:21px!important;grid-template-columns:48px minmax(0,1fr)!important;gap:9px 11px!important}
+ html body #pushInvite .push-invite-icon{width:48px!important;height:48px!important;border-radius:16px!important}
+ html body #pushInvite .push-invite-copy b{font-size:14px!important}
+ html body #pushInvite .push-invite-copy p{font-size:11px!important}
+ html body #pushInvite .push-invite-actions #enablePush{min-height:38px!important}
+}
+@media(prefers-reduced-motion:reduce){html body #pushInvite.push-invite{animation:none!important}}

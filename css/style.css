@@ -1503,3 +1503,38 @@ body:has(.hero-section) .story-arrow{background:transparent!important;border:0!i
  body:has(.hero-section) .story-next{right:calc(50% - 255px)}
  body:has(.hero-section) .story-prev[hidden],body:has(.hero-section) .story-next[hidden]{display:none}
 }
+
+/* Story controls: correct placement, no glass surfaces, animated filled heart */
+@media(min-width:701px){
+ body:has(.hero-section) .story-topbar{left:8px;right:0;top:-66px;height:40px;z-index:18}
+ body:has(.hero-section) .story-sound-toggle{
+  position:absolute!important;top:0!important;right:-43px!important;
+  left:auto!important;z-index:25!important;width:36px;height:36px;
+  display:grid;place-items:center;
+ }
+ body:has(.hero-section) .story-close{
+  position:absolute!important;top:0!important;right:-91px!important;
+  left:auto!important;z-index:30!important;width:36px;height:36px;
+  background:transparent!important;border:0!important;border-radius:0!important;
+  color:#fff!important;font-size:32px!important;line-height:1;
+ }
+}
+body:has(.hero-section) .story-sound-toggle,
+body:has(.hero-section) .story-close,
+body:has(.hero-section) .story-arrow,
+body:has(.hero-section) .story-like-button{
+ background:transparent!important;background-image:none!important;
+ border:0!important;box-shadow:none!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+body:has(.hero-section) .story-sound-toggle{padding:0!important;color:#fff}
+body:has(.hero-section) .story-sound-toggle svg{width:25px;height:25px;display:block}
+body:has(.hero-section) .story-like-button{gap:7px;transition:transform .18s ease,color .18s ease}
+body:has(.hero-section) .story-like-button span[aria-hidden="true"]{
+ display:inline-block;color:#fff;font-size:27px;line-height:1;
+ transform-origin:center;transition:color .18s ease,transform .22s cubic-bezier(.2,1.5,.4,1);
+}
+body:has(.hero-section) .story-like-button.is-liked span[aria-hidden="true"]{color:#ff365f}
+body:has(.hero-section) .story-like-button.like-pop span[aria-hidden="true"]{animation:story-heart-pop .42s cubic-bezier(.2,1.6,.4,1)}
+@keyframes story-heart-pop{0%{transform:scale(1)}35%{transform:scale(1.55)}68%{transform:scale(.88)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){body:has(.hero-section) .story-like-button span[aria-hidden="true"]{transition:none}body:has(.hero-section) .story-like-button.like-pop span[aria-hidden="true"]{animation:none}}

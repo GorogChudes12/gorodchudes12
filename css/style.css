@@ -2884,3 +2884,68 @@ nav.mobile-dock.glass-panel>.dock-lens{z-index:0}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
+
+
+/* USER LIQUID GLASS MATERIAL — applied across the preview */
+.glass,
+.glass-panel{
+  position:relative;
+  isolation:isolate;
+  background:rgba(255,255,255,.15)!important;
+  -webkit-backdrop-filter:blur(2px) saturate(180%)!important;
+  backdrop-filter:blur(2px) saturate(180%)!important;
+  border:1px solid rgba(255,255,255,.8)!important;
+  border-radius:2rem;
+  box-shadow:
+    0 8px 32px rgba(31,135,216,.2),
+    inset 0 4px 20px rgba(255,255,255,.3)!important;
+}
+.glass::before,
+.glass-panel::before{
+  content:"";
+  position:absolute;
+  inset:1px;
+  z-index:-1;
+  pointer-events:none;
+  border-radius:inherit;
+  background:
+    linear-gradient(132deg,rgba(255,255,255,.48) 0%,rgba(255,255,255,.12) 24%,transparent 48%,rgba(255,255,255,.08) 72%,rgba(255,255,255,.28) 100%);
+}
+.glass::after,
+.glass-panel::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  border-radius:inherit;
+  background:linear-gradient(112deg,rgba(255,255,255,.22),transparent 30%,transparent 72%,rgba(255,255,255,.12));
+  opacity:.75;
+}
+.site-header.glass-panel,
+.mobile-dock.glass-panel,
+.admin-toolbar.glass-panel,
+.notification-center.glass-panel,
+.site-search-dialog.glass-panel,
+.push-optin.glass-panel,
+.feature-card.glass-panel,
+.committee-card.glass-panel,
+.person-card.glass-panel,
+.project-card.glass-panel,
+.gallery-item.glass-panel,
+.idea-form.glass-panel,
+.admin-login-card.glass-panel,
+.faq-item.glass-panel,
+.update-item.glass-panel,
+.admin-card,
+.analytics-card{
+  background:rgba(255,255,255,.15)!important;
+  -webkit-backdrop-filter:blur(2px) saturate(180%)!important;
+  backdrop-filter:blur(2px) saturate(180%)!important;
+  border:1px solid rgba(255,255,255,.8)!important;
+  box-shadow:0 8px 32px rgba(31,135,216,.2),inset 0 4px 20px rgba(255,255,255,.3)!important;
+}
+.soft-button,.admin-tabs button,.menu-toggle,.header-tool-button,.admin-back,
+.danger-button,.primary-button,.hero-primary{
+  -webkit-backdrop-filter:blur(2px) saturate(180%)!important;
+  backdrop-filter:blur(2px) saturate(180%)!important;
+}

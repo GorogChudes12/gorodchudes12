@@ -1883,3 +1883,17 @@ html body .story-viewer .story-viewer-card .story-pause-toggle svg{width:23px!im
  html body .mobile-dock.glass-panel .dock-link.is-active .dock-icon{transform:scale(1.13)!important;filter:drop-shadow(0 2px 4px rgba(255,255,255,.95))!important}
 }
 @media(prefers-reduced-motion:reduce){html body .mobile-dock.glass-panel::before{transition:none!important}html body .mobile-dock.glass-panel .dock-link .dock-icon{transition:none!important}}
+
+
+/* Slightly larger story viewer on desktop; mobile dimensions remain unchanged */
+@media(min-width:701px){
+ html body .story-viewer .story-viewer-card{
+  width:min(430px,calc(100vw - 80px))!important;
+  height:min(760px,82dvh)!important;
+  max-height:82dvh!important;
+ }
+ html body .story-viewer .story-viewer-card .story-topbar{
+  top:calc(50% - min(760px,82dvh)/2 - 60px)!important;
+  width:min(430px,calc(100vw - 80px))!important;
+ }
+}

@@ -1630,3 +1630,15 @@ html body .story-viewer .story-close,
 html body .story-viewer .story-sound-toggle{
   border:0!important;border-radius:0!important;
 }
+
+/* Story controls: move further left and add a flat pause control */
+body:has(.hero-section) .story-pause-toggle{width:38px;height:38px;flex:0 0 38px;padding:0;display:grid;place-items:center;color:#fff;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;text-shadow:0 1px 5px rgba(0,0,0,.4);cursor:pointer}
+body:has(.hero-section) .story-pause-toggle svg{width:24px;height:24px;display:block}
+body:has(.hero-section) .story-pause-toggle[hidden]{display:none!important}
+@media(min-width:701px){
+ body:has(.hero-section) .story-sound-toggle{right:-45px!important}
+ body:has(.hero-section) .story-pause-toggle{position:absolute!important;top:0!important;right:-87px!important;z-index:27!important}
+ body:has(.hero-section) .story-close{right:-129px!important}
+}
+html body .story-viewer .story-pause-toggle{background:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html body .story-viewer .story-pause-toggle::before,html body .story-viewer .story-pause-toggle::after{content:none!important;display:none!important}

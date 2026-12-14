@@ -1642,3 +1642,23 @@ body:has(.hero-section) .story-pause-toggle[hidden]{display:none!important}
 }
 html body .story-viewer .story-pause-toggle{background:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 html body .story-viewer .story-pause-toggle::before,html body .story-viewer .story-pause-toggle::after{content:none!important;display:none!important}
+
+/* Story controls: keep the complete control group visible beside the author */
+@media(min-width:701px){
+ body:has(.hero-section) .story-topbar{left:8px!important;right:8px!important;top:-66px!important;height:40px!important;display:flex!important;align-items:center!important;gap:8px!important}
+ body:has(.hero-section) .story-author{flex:1 1 auto!important;min-width:0!important}
+ body:has(.hero-section) .story-sound-toggle,
+ body:has(.hero-section) .story-pause-toggle,
+ body:has(.hero-section) .story-close{
+  position:relative!important;inset:auto!important;flex:0 0 34px!important;
+  width:34px!important;height:38px!important;margin:0!important;
+  display:grid!important;place-items:center!important;
+ }
+ body:has(.hero-section) .story-sound-toggle[hidden],
+ body:has(.hero-section) .story-pause-toggle[hidden]{display:none!important}
+ body:has(.hero-section) .story-close{font-size:32px!important}
+}
+body:has(.hero-section) .story-viewer.story-holding .story-progress span.is-active:before,
+body:has(.hero-section) .story-viewer.story-holding .story-progress span.is-active:after{
+ animation-play-state:paused!important;
+}

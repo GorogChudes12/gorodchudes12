@@ -497,10 +497,14 @@
         }).join('') + '</div>';
       const pageCounts = new Map();
       rows.forEach(row => pageCounts.set(row.page_path, (pageCounts.get(row.page_path) || 0) + 1));
-      const pageNames = { '/':'Главная', '/index.html':'Главная', '/ideas.html':'Предложить идею', '/projects.html':'Проекты', '/team.html':'Команда', '/faq.html':'FAQ' };
+      const pageNames = { 'index.html':'Главная', 'ideas.html':'Предложить идею', 'projects.html':'Проекты', 'team.html':'Команда', 'faq.html':'FAQ' };
+      const pageLabel = path => {
+        const leaf = path.split('/').filter(Boolean).pop() || 'index.html';
+        return pageNames[leaf] || path.replace(/[<>&"]/g,'');
+      };
       const sortedPages = [...pageCounts.entries()].sort((a,b) => b[1]-a[1]).slice(0,6);
       pages.innerHTML = '<h3>Популярные страницы · 30 дней</h3>' +
-        (sortedPages.length ? sortedPages.map(([path,count]) => '<div class="analytics-page-row"><span>' + (pageNames[path] || path.replace(/[<>&"]/g,'')) + '</span><b>' + count + '</b></div>').join('') : '<p class="admin-help">Пока нет посещений.</p>');
+        (sortedPages.length ? sortedPages.map(([path,count]) => '<div class="analytics-page-row"><span>' + pageLabel(path) + '</span><b>' + count + '</b></div>').join('') : '<p class="admin-help">Пока нет посещений.</p>');
       if (status) status.textContent = rows.length >= 5000 ? 'Показаны последние 5 000 посещений за 30 дней; счётчики просмотров учитывают все записи.' : 'Обновлено: ' + new Date().toLocaleString('ru-RU') + '. Уникальные посетители считаются по анонимным сессиям браузера.';
     } catch (error) {
       console.error('Analytics load error:', error);

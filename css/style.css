@@ -2158,3 +2158,110 @@ body:has(.hero-section) .story-arrow{
  body:has(.hero-section) .story-bottom-bar{bottom:-39px!important}
  body:has(.hero-section) .story-arrow{top:calc(50% - 19px)!important}
 }
+
+
+/* Mobile stories: controls and progress are outside the media frame */
+@media(max-width:700px){
+ html body .story-viewer{
+  position:fixed!important;inset:0!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;
+  gap:5px!important;
+  padding:calc(8px + env(safe-area-inset-top)) 0 calc(8px + env(safe-area-inset-bottom))!important;
+  overflow:hidden!important;box-sizing:border-box!important;
+  background:rgba(20,18,14,.84)!important;
+  -webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important;
+ }
+ html body .story-viewer .story-topbar{
+  position:relative!important;inset:auto!important;transform:none!important;
+  order:0!important;flex:0 0 38px!important;
+  width:min(440px,calc(100vw - 24px))!important;height:38px!important;
+  margin:0!important;padding:0 5px!important;box-sizing:border-box!important;
+  display:flex!important;align-items:center!important;gap:7px!important;
+  z-index:1202!important;
+ }
+ html body .story-viewer .story-topbar .story-author{flex:1 1 auto!important;min-width:0!important}
+ html body .story-viewer .story-topbar .story-sound-toggle,
+ html body .story-viewer .story-topbar .story-pause-toggle,
+ html body .story-viewer .story-topbar .story-close{
+  position:relative!important;inset:auto!important;
+  flex:0 0 38px!important;width:38px!important;min-width:38px!important;height:38px!important;
+  margin:0!important;padding:0!important;display:grid!important;place-items:center!important;
+  color:#fff!important;background:transparent!important;border:0!important;
+  border-radius:0!important;box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+ }
+ html body .story-viewer .story-topbar .story-sound-toggle[hidden],
+ html body .story-viewer .story-topbar .story-pause-toggle[hidden]{display:none!important}
+ html body .story-viewer .story-topbar .story-close{font-size:32px!important;line-height:1!important}
+ html body .story-viewer .story-topbar .story-sound-toggle svg,
+ html body .story-viewer .story-topbar .story-pause-toggle svg{width:25px!important;height:25px!important}
+ html body .story-viewer .story-progress{
+  position:relative!important;inset:auto!important;transform:none!important;
+  order:1!important;flex:0 0 4px!important;
+  width:min(440px,calc(100vw - 24px))!important;height:4px!important;
+  margin:0!important;z-index:1202!important;display:flex!important;gap:4px!important;
+ }
+ html body .story-viewer .story-progress span{height:4px!important;border-radius:8px!important;overflow:hidden!important}
+ html body .story-viewer .story-viewer-card{
+  position:relative!important;order:2!important;
+  flex:0 1 auto!important;
+  width:min(440px,calc(100vw - 24px))!important;
+  height:min(650px,calc(100dvh - 160px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))!important;
+  min-height:220px!important;max-height:calc(100dvh - 160px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;
+  margin:0!important;padding:0!important;overflow:hidden!important;
+  border:0!important;border-radius:16px!important;background:#090909!important;
+  box-shadow:0 14px 42px rgba(0,0,0,.32)!important;
+ }
+ html body .story-viewer .story-viewer-card>img,
+ html body .story-viewer .story-viewer-card>video{
+  position:absolute!important;inset:0!important;
+  width:100%!important;height:100%!important;max-height:none!important;
+  object-fit:cover!important;object-position:center!important;
+  background:transparent!important;border:0!important;border-radius:16px!important;
+ }
+ html body .story-viewer .story-viewer-card .story-viewer-caption{display:none!important}
+ html body .story-viewer .story-bottom-bar{
+  position:relative!important;inset:auto!important;transform:none!important;
+  order:3!important;flex:0 0 52px!important;
+  width:min(440px,calc(100vw - 24px))!important;height:52px!important;
+  margin:0!important;padding:0!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  background:transparent!important;z-index:1202!important;
+ }
+ html body .story-viewer .story-bottom-bar .story-like-row{
+  position:static!important;inset:auto!important;transform:none!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:max-content!important;margin:0 auto!important;padding:0!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+ }
+ html body .story-viewer .story-bottom-bar .story-like-button{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  gap:9px!important;min-width:64px!important;height:48px!important;padding:0 12px!important;
+  color:#fff!important;font-size:32px!important;line-height:1!important;
+  background:transparent!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+ }
+ html body .story-viewer .story-bottom-bar .story-like-button span[aria-hidden="true"]{font-size:34px!important}
+ html body .story-viewer .story-bottom-bar .story-like-button span:last-child{font-size:15px!important;font-weight:700!important}
+ html body .story-viewer .story-prev,html body .story-viewer .story-next{display:none!important}
+}
+/* Desktop: keep the external controls aligned with the centered media */
+@media(min-width:701px){
+ html body .story-viewer .story-topbar{
+  position:absolute!important;top:calc(50% - min(760px,82dvh)/2 - 76px)!important;
+  left:50%!important;right:auto!important;transform:translateX(-50%)!important;
+  width:min(430px,calc(100vw - 80px))!important;height:38px!important;
+  display:flex!important;align-items:center!important;gap:5px!important;z-index:1100!important;
+ }
+ html body .story-viewer .story-progress{
+  position:absolute!important;top:calc(50% - min(760px,82dvh)/2 - 15px)!important;
+  left:50%!important;right:auto!important;transform:translateX(-50%)!important;
+  width:min(430px,calc(100vw - 80px))!important;height:4px!important;z-index:1100!important;
+ }
+ html body .story-viewer .story-bottom-bar{
+  position:absolute!important;top:calc(50% + min(760px,82dvh)/2 + 5px)!important;
+  bottom:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;
+  width:min(430px,calc(100vw - 80px))!important;height:48px!important;
+ }
+}

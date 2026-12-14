@@ -5,7 +5,7 @@
  const mobile=window.matchMedia('(max-width: 700px)');
  const targets=()=>desktop.matches
   ? [...document.querySelectorAll('.site-header.glass-panel')]
-  : mobile.matches?[...document.querySelectorAll('nav.mobile-dock.glass-panel')]:[];
+  : mobile.matches?[...document.querySelectorAll('nav.mobile-dock.glass-panel,.site-header .main-nav.open')]:[];
  const vertex=`
  attribute vec2 a_position;
  varying vec2 v_uv;
@@ -20,27 +20,41 @@
  uniform vec2 u_docSize;
  uniform vec4 u_rect;
  uniform float u_time;
+ uniform vec2 u_pointer;
+ uniform float u_press;
  void main(){
   vec2 local=vec2(v_uv.x,1.0-v_uv.y);
   vec2 docPx=u_rect.xy+local*u_rect.zw;
   vec2 baseUV=vec2(docPx.x/u_docSize.x,1.0-docPx.y/u_docSize.y);
-  float waveA=sin(local.y*8.0+u_time*0.42);
-  float waveB=cos(local.x*7.0-u_time*0.31);
+  float waveA=sin(local.y*8.0+u_time*0.22);
+  float waveB=cos(local.x*7.0-u_time*0.17);
   float dome=sin(local.x*3.14159)*sin(local.y*3.14159);
-  vec2 bendPx=vec2(
-    (local.x-0.5)*5.2+waveA*2.7,
-    (local.y-0.5)*4.2+waveB*2.5
-  )*(0.55+0.45*dome);
-  vec2 offset=vec2(bendPx.x/u_docSize.x,-bendPx.y/u_docSize.y);
-  vec3 scene=texture2D(u_scene,clamp(baseUV+offset,vec2(0.001),vec2(0.999))).rgb;
-  vec3 tint=vec3(0.91,0.95,1.0);
+  vec2 pointerDelta=local-u_pointer;
+  float pointerFalloff=exp(-dot(pointerDelta,pointerDelta)*13.0);
+  vec2 normal=(local-0.5)*2.0;
   float edge=min(min(local.x,1.0-local.x),min(local.y,1.0-local.y));
-  float rim=1.0-smoothstep(0.0,0.055,edge);
-  float sweep=pow(max(0.0,1.0-abs(local.x-(fract(u_time*0.055)*1.55-0.25))),22.0);
-  float sheen=pow(max(0.0,1.0-abs(local.y-0.12)),8.0);
-  vec3 color=mix(scene,tint,0.16+rim*0.13);
-  color+=vec3(1.0)* (rim*0.075+sweep*0.12+sheen*0.035);
-  color+=vec3(0.12,0.16,0.22)*(1.0-rim)*0.025;
+  float rim=1.0-smoothstep(0.0,0.075,edge);
+  vec2 bendPx=normal*(7.0+rim*3.0)+vec2(waveA*2.1,waveB*1.9);
+  bendPx+=vec2(pointerDelta.x,-pointerDelta.y)*pointerFalloff*(3.5+u_press*5.0);
+  bendPx*=0.52+0.48*dome;
+  vec2 offset=vec2(bendPx.x/u_docSize.x,-bendPx.y/u_docSize.y);
+  vec2 refractUV=clamp(baseUV+offset,vec2(0.001),vec2(0.999));
+  vec3 scene=texture2D(u_scene,refractUV).rgb;
+  vec3 dispersion=vec3(
+   texture2D(u_scene,clamp(refractUV+offset*0.24,vec2(0.001),vec2(0.999))).r,
+   scene.g,
+   texture2D(u_scene,clamp(refractUV-offset*0.24,vec2(0.001),vec2(0.999))).b
+  );
+  float fresnel=pow(1.0-clamp(edge*13.0,0.0,1.0),2.0);
+  float sweep=pow(max(0.0,1.0-abs(local.x-(fract(u_time*0.035)*1.65-0.32))),28.0);
+  float sheen=pow(max(0.0,1.0-abs(local.y-0.105)),10.0);
+  float movingGlint=pow(max(0.0,1.0-abs(dot(normalize(vec2(0.8,0.35)),normal)-sin(u_time*0.24)*0.72)),34.0);
+  vec3 milk=vec3(0.94,0.965,1.0);
+  vec3 color=mix(dispersion,milk,0.12+rim*0.12);
+  color+=vec3(1.0)*(fresnel*0.12+rim*0.055+sweep*0.10+sheen*0.045+movingGlint*0.025);
+  color+=vec3(0.78,0.85,1.0)*pointerFalloff*0.035;
+  color*=1.0+0.018*dome;
+  color+=vec3(0.12,0.16,0.22)*(1.0-rim)*0.018;
   gl_FragColor=vec4(color,1.0);
  }`;
  const compile=(gl,type,source)=>{
@@ -73,13 +87,22 @@
     scene:gl.getUniformLocation(program,'u_scene'),
     docSize:gl.getUniformLocation(program,'u_docSize'),
     rect:gl.getUniformLocation(program,'u_rect'),
-    time:gl.getUniformLocation(program,'u_time')
+    time:gl.getUniformLocation(program,'u_time'),
+    pointer:gl.getUniformLocation(program,'u_pointer'),
+    press:gl.getUniformLocation(program,'u_press')
    };
    gl.uniform1i(uniforms.scene,0);
    target.insertBefore(canvas,target.firstChild);
    target.classList.add('liquid-shader-ready');
+   const point=e=>{const r=target.getBoundingClientRect();this.pointer={x:Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y:Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))};};
+   target.addEventListener('pointermove',point,{passive:true});
+   target.addEventListener('pointerdown',e=>{point(e);this.press=1;},{passive:true});
+   const release=()=>{this.press=0;};
+   target.addEventListener('pointerup',release,{passive:true});
+   target.addEventListener('pointercancel',release,{passive:true});
+   target.addEventListener('pointerleave',release,{passive:true});
    return {
-    target,canvas,gl,texture,uniforms,snapshot:null,rect:null,
+    target,canvas,gl,texture,uniforms,snapshot:null,rect:null,pointer:{x:.5,y:.5},press:0,
     update(snapshot){
      this.snapshot=snapshot;
      gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);
@@ -89,7 +112,7 @@
     draw(time){
      if(!this.snapshot||!target.isConnected)return;
      const r=target.getBoundingClientRect();
-     const dpr=Math.min(window.devicePixelRatio||1,1.5);
+     const dpr=Math.min(window.devicePixelRatio||1,1.35);
      const w=Math.max(1,Math.round(r.width*dpr)),h=Math.max(1,Math.round(r.height*dpr));
      if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
      canvas.style.width=r.width+'px';canvas.style.height=r.height+'px';
@@ -97,6 +120,8 @@
      gl.uniform2f(uniforms.docSize,document.documentElement.scrollWidth,document.documentElement.scrollHeight);
      gl.uniform4f(uniforms.rect,r.left+window.scrollX,r.top+window.scrollY,r.width,r.height);
      gl.uniform1f(uniforms.time,time);
+     gl.uniform2f(uniforms.pointer,this.pointer.x,this.pointer.y);
+     gl.uniform1f(uniforms.press,this.press);
      gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
     }
    };
@@ -112,7 +137,7 @@
   active.forEach(x=>x.target.classList.add('liquid-shader-capturing'));
   try{
    const shot=await window.html2canvas(document.documentElement,{
-    backgroundColor:null,scale:0.65,useCORS:true,allowTaint:false,logging:false,
+    backgroundColor:null,scale:0.55,useCORS:true,allowTaint:false,logging:false,
     windowWidth:window.innerWidth,windowHeight:window.innerHeight,scrollX:0,scrollY:0
    });
    active.forEach(x=>x.update(shot));

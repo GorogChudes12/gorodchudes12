@@ -70,8 +70,9 @@ self.addEventListener('push',event=>{
     body:payload.body,
     icon:'./images/logo-no-fon.png',
     badge:'./images/logo-no-fon.png',
-    data:{url:payload.url||'./'},
-    tag:'gorod-chudes-update'
+    data:{url:payload.url||'./',id:payload.id||null},
+    renotify:true,
+    tag:'gorod-chudes-'+String(payload.id||Date.now())
   }));
 });
 

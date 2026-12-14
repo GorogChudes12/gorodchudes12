@@ -334,10 +334,14 @@
     const badge=$('notificationBadge');
     if(badge){badge.hidden=unread===0;badge.textContent=unread>9?'9+':String(unread);}
     root.innerHTML=items.length?items.map(item=>'<article class="notification-entry '+(seen.includes(item.key)?'is-read':'is-unread')+'" data-notification-key="'+esc(item.key)+'"><span class="notification-entry-dot"></span><span class="notification-entry-copy"><b>'+esc(item.title)+'</b><small>'+esc(item.description)+'</small><small class="notification-entry-meta">'+(item.date?new Date(item.date).toLocaleString('ru-RU'):'')+(item.sent?' · доставлено: '+item.sent:'')+'</small></span><a class="notification-entry-arrow" href="'+esc(item.target)+'" aria-label="Открыть ссылку">↗</a></article>').join(''):'<div class="site-search-empty">Пока не было отправленных рассылок. Загляни позже!</div>';
+    root.querySelectorAll('.notification-entry-arrow').forEach(link=>link.addEventListener('click',()=>{
+      const key=link.closest('[data-notification-key]')?.dataset.notificationKey;
+      if(key)saveSeenNotifications([...readSeenNotifications(),key]);
+    }));
   }
   function openNotificationCenter(){
     const overlay=$('notificationOverlay');if(!overlay)return;
-    renderNotificationCenter();overlay.hidden=false;document.body.classList.add('site-tools-open');
+    renderNotificationCenter();loadBroadcastHistory();overlay.hidden=false;document.body.classList.add('site-tools-open');
   }
   function closeNotificationCenter(){
     const overlay=$('notificationOverlay');if(overlay)overlay.hidden=true;

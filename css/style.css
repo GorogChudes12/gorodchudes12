@@ -2265,3 +2265,26 @@ body:has(.hero-section) .story-arrow{
   width:min(430px,calc(100vw - 80px))!important;height:48px!important;
  }
 }
+
+
+/* Keep the mobile navigation visible on the standalone Ideas and FAQ pages */
+@media(max-width:700px){
+ html body.ideas-page nav.mobile-dock.glass-panel,
+ html body.faq-page nav.mobile-dock.glass-panel{
+  display:flex!important;
+  position:fixed!important;
+  left:12px!important;right:12px!important;
+  bottom:max(10px,env(safe-area-inset-bottom))!important;
+  z-index:2000!important;
+  min-height:68px!important;
+  visibility:visible!important;
+  opacity:1!important;
+  pointer-events:auto!important;
+  transform:translate3d(0,0,0)!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:stretch!important;
+ }
+ html body.ideas-page,
+ html body.faq-page{padding-bottom:104px!important}
+}

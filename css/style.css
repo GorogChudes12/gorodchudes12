@@ -2964,3 +2964,137 @@ body .glass-panel {
     0 8px 32px rgba(31, 135, 216, 0.2),
     inset 0 4px 20px rgba(255, 255, 255, 0.3) !important;
 }
+
+
+/* =========================================================
+   LIQUID GLASS — unified material for the whole website
+   ========================================================= */
+:root {
+  --liquid-glass-fill: rgba(255, 255, 255, .15);
+  --liquid-glass-edge: rgba(255, 255, 255, .8);
+  --liquid-glass-blue: rgba(31, 135, 216, .2);
+  --liquid-glass-shine: rgba(255, 255, 255, .3);
+}
+
+/* Soft color and light behind the glass make transparency visible. */
+body {
+  background:
+    radial-gradient(ellipse at 8% 12%, rgba(116, 190, 255, .16), transparent 34%),
+    radial-gradient(ellipse at 92% 24%, rgba(255, 220, 125, .19), transparent 32%),
+    radial-gradient(ellipse at 50% 88%, rgba(144, 202, 255, .12), transparent 38%),
+    linear-gradient(145deg, #fff 0%, #fbfaf5 50%, #f7f5eb 100%) !important;
+  background-attachment: fixed;
+}
+
+/* The exact glass material requested, shared by every glass surface. */
+body .glass,
+body .glass-panel,
+body .admin-card,
+body .analytics-card {
+  position: relative !important;
+  isolation: isolate;
+  background: var(--liquid-glass-fill) !important;
+  -webkit-backdrop-filter: blur(2px) saturate(180%) !important;
+  backdrop-filter: blur(2px) saturate(180%) !important;
+  border: 1px solid var(--liquid-glass-edge) !important;
+  border-radius: 2rem !important;
+  box-shadow:
+    0 8px 32px var(--liquid-glass-blue),
+    inset 0 4px 20px var(--liquid-glass-shine) !important;
+  overflow: clip;
+}
+
+/* Curved reflection and bright glass rim. */
+body .glass::before,
+body .glass-panel::before,
+body .admin-card::before,
+body .analytics-card::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(132deg,
+      rgba(255,255,255,.62) 0%,
+      rgba(255,255,255,.18) 18%,
+      transparent 42%,
+      rgba(255,255,255,.06) 68%,
+      rgba(255,255,255,.26) 100%);
+}
+
+/* Moving specular highlight: gives the surface a more liquid feel. */
+body .glass::after,
+body .glass-panel::after,
+body .admin-card::after,
+body .analytics-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: .58;
+  background:
+    linear-gradient(115deg,
+      transparent 0%,
+      rgba(255,255,255,.20) 22%,
+      transparent 38%,
+      transparent 72%,
+      rgba(255,255,255,.12) 100%);
+  background-size: 220% 100%;
+  background-position: 0% 50%;
+  transition: background-position .8s ease, opacity .35s ease;
+}
+
+body .glass:hover::after,
+body .glass-panel:hover::after,
+body .admin-card:hover::after,
+body .analytics-card:hover::after {
+  background-position: 100% 50%;
+  opacity: .82;
+}
+
+/* Apply the same material to controls that are not glass-panel elements. */
+body .soft-button,
+body .admin-tabs button,
+body .menu-toggle,
+body .header-tool-button,
+body .admin-back,
+body .danger-button,
+body .primary-button,
+body .hero-primary,
+body .site-tools-close,
+body .dock-link,
+body .story-like-button,
+body .story-close,
+body .story-arrow,
+body .story-sound-toggle,
+body .story-pause-toggle {
+  position: relative;
+  -webkit-backdrop-filter: blur(2px) saturate(180%);
+  backdrop-filter: blur(2px) saturate(180%);
+  border-color: rgba(255,255,255,.72);
+  box-shadow:
+    0 5px 22px rgba(31,135,216,.12),
+    inset 0 2px 12px rgba(255,255,255,.24);
+}
+
+/* Keep form fields translucent without reducing text readability. */
+body input,
+body textarea,
+body select {
+  -webkit-backdrop-filter: blur(2px) saturate(180%);
+  backdrop-filter: blur(2px) saturate(180%);
+}
+
+/* Respect reduced-motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+  body .glass::after,
+  body .glass-panel::after,
+  body .admin-card::after,
+  body .analytics-card::after {
+    transition: none;
+  }
+}

@@ -2648,3 +2648,20 @@ html body:has(.hero-section) main#home>.section-shell{
  }
  html body .story-viewer .story-progress,html body .story-viewer .story-topbar,html body .story-viewer .story-bottom-bar{width:min(430px,calc(100vw - 80px))!important}
 }
+
+
+/* Performance fix v67: animate the dock lens on the compositor, not by changing layout coordinates. */
+@media(max-width:1100px){
+ html body nav.mobile-dock.glass-panel>.dock-lens{
+  left:0!important;top:0!important;
+  transform:translate3d(var(--lens-x,50%),var(--lens-y,50%),0) translate3d(-50%,-50%,0)!important;
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .12s ease!important;
+  will-change:transform;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  box-shadow:0 4px 12px rgba(58,45,17,.09),0 0 8px rgba(255,255,255,.22),inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 2px rgba(167,133,52,.12)!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ html body nav.mobile-dock.glass-panel>.dock-lens{transition:none!important}
+}

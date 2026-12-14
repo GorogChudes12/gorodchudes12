@@ -2728,3 +2728,6 @@ html body .story-viewer.story-video-progress .story-progress span.is-active:afte
  transform:scaleX(var(--story-video-remaining,1))!important;
  transform-origin:left center!important;
 }
+
+/* Story video remaining-time indicator: drain from left to right. */
+html body .story-viewer.story-video-progress .story-progress span.is-active:after{transform-origin:right center!important}

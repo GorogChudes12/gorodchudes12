@@ -305,12 +305,24 @@
     const overlay=$('siteSearchOverlay');if(overlay)overlay.hidden=true;
     document.body.classList.remove('site-tools-open');
   }
+  let broadcastHistory=[];
+  async function loadBroadcastHistory(){
+    if(!supabase)return;
+    const {data:row,error}=await supabase.from('site_content').select('broadcasts').eq('id',1).maybeSingle();
+    if(error){console.warn('Не удалось загрузить историю рассылок:',error.message);return;}
+    broadcastHistory=Array.isArray(row?.broadcasts)?row.broadcasts:[];
+    renderNotificationCenter();
+  }
   function notificationItems(){
-    const items=[];
-    (data.stories||[]).forEach((s,i)=>items.push({key:'story:'+String(s.id||s.title),type:'story',title:s.title||'Новая история',description:'Новая фотоистория',date:s.created_at||'',target:'#stories',storyIndex:sortedStories().findIndex(x=>x===s)}));
-    (data.projects||[]).forEach(p=>items.push({key:'project:'+String(p.id||p.title),type:'project',title:p.title||'Событие',description:p.description||'Обновление в проектах и событиях',date:p.date||'',target:'#projects'}));
-    (data.gallery||[]).forEach(g=>items.push({key:'gallery:'+String(g.id||g.caption||g.image_url),type:'gallery',title:g.caption||'Новая фотография',description:'Добавлено в галерею',date:g.created_at||'',target:'#gallery'}));
-    return items.sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,20);
+    return broadcastHistory.map(item=>({
+      key:'broadcast:'+String(item.id||item.created_at||item.title),
+      type:'broadcast',
+      title:item.title||'Уведомление «Город ЧУДЕС»',
+      description:item.message||'',
+      date:item.created_at||'',
+      target:item.url||'./',
+      sent:Number(item.sent)||0
+    })).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   }
   function readSeenNotifications(){try{return JSON.parse(localStorage.getItem(NOTIFICATION_SEEN_KEY)||'[]');}catch{return [];}}
   function initializeNotificationBaseline(){try{if(localStorage.getItem(NOTIFICATION_SEEN_KEY)===null)saveSeenNotifications(notificationItems().map(item=>item.key));}catch{}}
@@ -321,12 +333,7 @@
     const unread=items.filter(item=>!seen.includes(item.key)).length;
     const badge=$('notificationBadge');
     if(badge){badge.hidden=unread===0;badge.textContent=unread>9?'9+':String(unread);}
-    root.innerHTML=items.length?items.map(item=>'<button type="button" class="notification-entry '+(seen.includes(item.key)?'is-read':'is-unread')+'" data-notification-key="'+esc(item.key)+'" data-notification-type="'+item.type+'" data-notification-story="'+(item.storyIndex??-1)+'" data-notification-target="'+item.target+'"><span class="notification-entry-dot"></span><span class="notification-entry-copy"><b>'+esc(item.title)+'</b><small>'+esc(item.description)+'</small></span><span class="notification-entry-arrow">↗</span></button>').join(''):'<div class="site-search-empty">Пока здесь нет публикаций. Загляни позже!</div>';
-    root.querySelectorAll('[data-notification-key]').forEach(button=>button.addEventListener('click',()=>{
-      const key=button.dataset.notificationKey;saveSeenNotifications([...readSeenNotifications(),key]);renderNotificationCenter();closeNotificationCenter();
-      if(button.dataset.notificationType==='story'&&Number(button.dataset.notificationStory)>=0)openStory(Number(button.dataset.notificationStory));
-      else document.querySelector(button.dataset.notificationTarget)?.scrollIntoView({behavior:'smooth',block:'start'});
-    }));
+    root.innerHTML=items.length?items.map(item=>'<article class="notification-entry '+(seen.includes(item.key)?'is-read':'is-unread')+'" data-notification-key="'+esc(item.key)+'"><span class="notification-entry-dot"></span><span class="notification-entry-copy"><b>'+esc(item.title)+'</b><small>'+esc(item.description)+'</small><small class="notification-entry-meta">'+(item.date?new Date(item.date).toLocaleString('ru-RU'):'')+(item.sent?' · доставлено: '+item.sent:'')+'</small></span><a class="notification-entry-arrow" href="'+esc(item.target)+'" aria-label="Открыть ссылку">↗</a></article>').join(''):'<div class="site-search-empty">Пока не было отправленных рассылок. Загляни позже!</div>';
   }
   function openNotificationCenter(){
     const overlay=$('notificationOverlay');if(!overlay)return;
@@ -344,12 +351,19 @@
     $('openNotificationCenter')?.addEventListener('click',openNotificationCenter);
     $('closeNotificationCenter')?.addEventListener('click',closeNotificationCenter);
     $('notificationOverlay')?.addEventListener('click',e=>{if(e.target.id==='notificationOverlay')closeNotificationCenter();});
-    $('markNotificationsRead')?.addEventListener('click',()=>{saveSeenNotifications(notificationItems().map(item=>item.key));renderNotificationCenter();});
+    $('markNotificationsRead')?.addEventListener('click',()=>{
+      const root=$('notificationCenterList'),items=root?.querySelectorAll('.notification-entry.is-unread')||[];
+      if(!items.length)return;
+      items.forEach((item,index)=>{item.style.setProperty('--read-delay',(index*35)+'ms');item.classList.add('is-marking-read');});
+      const finish=()=>{saveSeenNotifications(notificationItems().map(item=>item.key));renderNotificationCenter();};
+      window.setTimeout(finish,480);
+    });
     document.addEventListener('keydown',e=>{
       if(e.key==='Escape'){closeSiteSearch();closeNotificationCenter();}
       if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSiteSearch();}
     });
     renderNotificationCenter();
+    loadBroadcastHistory();
   }
   function prepareImageSkeletons(){
     document.querySelectorAll('.gallery-item img,.project-image,.story-ring img').forEach(img=>{
@@ -384,7 +398,7 @@
     watchRemoteData();
     if ($('adminNotice')) initAdminGate();
     loadRemoteData()
-      .then(() => { initializeNotificationBaseline(); render(); })
+      .then(() => { render(); loadBroadcastHistory(); })
       .catch(error => console.warn('Не удалось обновить данные сайта:', error));
   }
   boot();

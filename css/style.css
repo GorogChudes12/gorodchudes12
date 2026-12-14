@@ -2865,3 +2865,67 @@ html body .join-card{background:#fff!important;border:1px solid rgba(35,38,34,.1
   backdrop-filter:url("#liquid-glass-distortion") blur(7px) saturate(175%)!important;
  }
 }
+
+
+/* FINAL GLASS CLEANUP: only the desktop header and mobile bottom dock remain glass. */
+/* Cards: use solid, calm surfaces instead of translucent/reflective glass. */
+html body .glass-panel:not(.site-header):not(.mobile-dock),
+html body .feature-card,
+html body .person-card,
+html body .committee-card,
+html body .project-card,
+html body .gallery-item,
+html body .faq-item,
+html body .update-item,
+html body .faq-hero,
+html body .notification-center,
+html body .site-search-dialog,
+html body .push-optin,
+html body .admin-login-card,
+html body .join-card{
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  background:#fff!important;
+  background-image:none!important;
+  border-color:rgba(35,38,34,.11)!important;
+  box-shadow:0 7px 22px rgba(37,39,34,.055)!important;
+}
+html body .glass-panel:not(.site-header):not(.mobile-dock)::before,
+html body .glass-panel:not(.site-header):not(.mobile-dock)::after,
+html body .feature-card::before,html body .feature-card::after,
+html body .person-card::before,html body .person-card::after,
+html body .committee-card::before,html body .committee-card::after,
+html body .project-card::before,html body .project-card::after,
+html body .gallery-item::before,html body .gallery-item::after{
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+/* Buttons: keep their existing solid brand colors, remove glass blur, shine and inset reflections. */
+html body button,
+html body input[type="button"],
+html body input[type="submit"],
+html body .hero-primary,
+html body .primary-button,
+html body .soft-button,
+html body .danger-button,
+html body .admin-back,
+html body .idea-admin-actions button,
+html body .admin-tabs button{
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
+}
+html body button::before,html body button::after,
+html body .hero-primary::before,html body .hero-primary::after,
+html body .primary-button::before,html body .primary-button::after,
+html body .soft-button::before,html body .soft-button::after,
+html body .danger-button::before,html body .danger-button::after{
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}

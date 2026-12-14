@@ -697,3 +697,45 @@
     loadIdeas();
   }
 })();
+
+
+// Liquid Glass dock: the moving glass lens follows the selected navigation item.
+(()=>{
+  const initGlassDock=()=>{
+    document.querySelectorAll('.mobile-dock').forEach(dock=>{
+      const links=[...dock.querySelectorAll('.dock-link')];
+      if(!links.length)return;
+      dock.style.setProperty('--dock-count',String(links.length));
+      const setActive=(link,animate=true)=>{
+        const index=links.indexOf(link);
+        if(index<0)return;
+        dock.style.setProperty('--dock-index',String(index));
+        links.forEach(item=>item.classList.toggle('is-active',item===link));
+        if(!animate)dock.style.setProperty('--dock-no-motion','1');
+      };
+      const initial=links.find(link=>link.classList.contains('is-active'))||links[0];
+      setActive(initial,false);
+      links.forEach(link=>link.addEventListener('click',()=>{
+        setActive(link,true);
+      }));
+      if(links.some(link=>link.getAttribute('href')?.startsWith('#'))){
+        const sections=links.map(link=>{
+          const href=link.getAttribute('href')||'';
+          if(!href.startsWith('#'))return null;
+          return document.querySelector(href);
+        }).filter(Boolean);
+        if('IntersectionObserver' in window&&sections.length){
+          const observer=new IntersectionObserver(entries=>{
+            const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+            if(!visible)return;
+            const link=links.find(item=>item.getAttribute('href')==='#'+visible.target.id);
+            if(link)setActive(link,true);
+          },{rootMargin:'-25% 0px -55% 0px',threshold:[0,.15,.35,.6]});
+          sections.forEach(section=>observer.observe(section));
+        }
+      }
+    });
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initGlassDock,{once:true});
+  else initGlassDock();
+})();

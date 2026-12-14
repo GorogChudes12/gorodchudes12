@@ -1576,3 +1576,57 @@ body:has(.hero-section) .story-sound-toggle{
 }
 body:has(.hero-section) .story-like-row{background:transparent!important;box-shadow:none!important;border:0!important}
 body:has(.hero-section) .story-like-button.is-liked{background:transparent!important;border:0!important;color:#ff365f!important}
+
+/* HARD RESET: no glass/backplates anywhere in Stories UI */
+html body .stories-section .story-bubble,
+html body .stories-section .story-bubble *,
+html body .story-viewer .story-topbar,
+html body .story-viewer .story-topbar *,
+html body .story-viewer .story-bottom-bar,
+html body .story-viewer .story-bottom-bar *,
+html body .story-viewer .story-like-row,
+html body .story-viewer .story-like-button,
+html body .story-viewer .story-arrow,
+html body .story-viewer .story-close,
+html body .story-viewer .story-sound-toggle,
+html body .story-viewer-card .story-topbar,
+html body .story-viewer-card .story-bottom-bar{
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  box-shadow:none!important;
+  background-color:transparent!important;
+  background-image:none!important;
+}
+html body .stories-section .story-bubble{
+  border:0!important;
+  padding:0!important;
+  outline-offset:4px!important;
+}
+html body .stories-section .story-bubble::before,
+html body .stories-section .story-bubble::after,
+html body .story-viewer .story-topbar::before,
+html body .story-viewer .story-topbar::after,
+html body .story-viewer .story-bottom-bar::before,
+html body .story-viewer .story-bottom-bar::after,
+html body .story-viewer .story-like-button::before,
+html body .story-viewer .story-like-button::after,
+html body .story-viewer .story-arrow::before,
+html body .story-viewer .story-arrow::after,
+html body .story-viewer .story-close::before,
+html body .story-viewer .story-close::after,
+html body .story-viewer .story-sound-toggle::before,
+html body .story-viewer .story-sound-toggle::after{
+  content:none!important;display:none!important;
+}
+html body .stories-section .story-ring{
+  background:transparent!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+html body .story-viewer .story-like-row,
+html body .story-viewer .story-like-button,
+html body .story-viewer .story-arrow,
+html body .story-viewer .story-close,
+html body .story-viewer .story-sound-toggle{
+  border:0!important;border-radius:0!important;
+}

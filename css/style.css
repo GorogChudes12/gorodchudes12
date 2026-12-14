@@ -1508,12 +1508,12 @@ body:has(.hero-section) .story-arrow{background:transparent!important;border:0!i
 @media(min-width:701px){
  body:has(.hero-section) .story-topbar{left:8px;right:0;top:-66px;height:40px;z-index:18}
  body:has(.hero-section) .story-sound-toggle{
-  position:absolute!important;top:0!important;right:-43px!important;
+  position:absolute!important;top:0!important;right:-27px!important;
   left:auto!important;z-index:25!important;width:36px;height:36px;
   display:grid;place-items:center;
  }
  body:has(.hero-section) .story-close{
-  position:absolute!important;top:0!important;right:-91px!important;
+  position:absolute!important;top:0!important;right:-75px!important;
   left:auto!important;z-index:30!important;width:36px;height:36px;
   background:transparent!important;border:0!important;border-radius:0!important;
   color:#fff!important;font-size:32px!important;line-height:1;

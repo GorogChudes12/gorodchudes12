@@ -271,11 +271,112 @@
     }).join('');
     if($('projectEmpty'))$('projectEmpty').hidden=data.projects.length>0;
   }
-  function render() { syncImages(); renderHome(); renderTeam(); renderProjects(); }
+
+  // Поиск по содержимому сайта и локальный центр новых публикаций.
+  const NOTIFICATION_SEEN_KEY='gorod-chudes-notifications-seen-v1';
+  let revealObserver=null;
+  function siteSearchItems(){
+    const items=[];
+    (data.members||[]).forEach(m=>items.push({type:'team',title:m.name,description:[m.role,m.schoolClass,m.committee].filter(Boolean).join(' · '),target:'#team',label:'Команда'}));
+    (data.committees||[]).forEach(c=>items.push({type:'committee',title:c.name,description:[c.description,c.chair].filter(Boolean).join(' · '),target:'#committeesSection',label:'Комитет'}));
+    (data.projects||[]).forEach(p=>items.push({type:'project',title:p.title,description:[p.description,p.status,p.date].filter(Boolean).join(' · '),target:'#projects',label:'Проект или событие'}));
+    (data.gallery||[]).forEach(g=>items.push({type:'gallery',title:g.caption||'Фотография',description:'Фотография из галереи',target:'#gallery',label:'Галерея'}));
+    sortedStories().forEach((s,i)=>items.push({type:'story',title:s.title,description:s.overlay?.text||'Фотоистория',target:'#stories',label:'История',storyIndex:i}));
+    return items;
+  }
+  function renderSearchResults(query=''){
+    const root=$('siteSearchResults');if(!root)return;
+    const q=String(query||'').trim().toLocaleLowerCase('ru');
+    if(!q){root.innerHTML='<div class="site-search-empty">Введите запрос — найдём людей, комитеты, события и публикации.</div>';return;}
+    const matches=siteSearchItems().filter(item=>(item.title+' '+item.description+' '+item.label).toLocaleLowerCase('ru').includes(q)).slice(0,12);
+    root.innerHTML=matches.length?matches.map((item,i)=>'<button type="button" class="site-search-result" data-search-index="'+i+'"><span class="search-result-type">'+esc(item.label)+'</span><span class="search-result-title">'+esc(item.title)+'</span><small>'+esc(item.description)+'</small><span class="search-result-arrow">↗</span></button>').join(''):'<div class="site-search-empty">Ничего не найдено. Попробуй другое слово.</div>';
+    root.querySelectorAll('[data-search-index]').forEach((button,i)=>button.addEventListener('click',()=>{
+      const item=matches[i];closeSiteSearch();
+      if(item.type==='story')openStory(item.storyIndex);
+      else if(item.target)document.querySelector(item.target)?.scrollIntoView({behavior:'smooth',block:'start'});
+    }));
+  }
+  function openSiteSearch(){
+    const overlay=$('siteSearchOverlay');if(!overlay)return;
+    overlay.hidden=false;document.body.classList.add('site-tools-open');
+    renderSearchResults('');setTimeout(()=>$('siteSearchInput')?.focus(),40);
+  }
+  function closeSiteSearch(){
+    const overlay=$('siteSearchOverlay');if(overlay)overlay.hidden=true;
+    document.body.classList.remove('site-tools-open');
+  }
+  function notificationItems(){
+    const items=[];
+    (data.stories||[]).forEach((s,i)=>items.push({key:'story:'+String(s.id||s.title),type:'story',title:s.title||'Новая история',description:'Новая фотоистория',date:s.created_at||'',target:'#stories',storyIndex:sortedStories().findIndex(x=>x===s)}));
+    (data.projects||[]).forEach(p=>items.push({key:'project:'+String(p.id||p.title),type:'project',title:p.title||'Событие',description:p.description||'Обновление в проектах и событиях',date:p.date||'',target:'#projects'}));
+    (data.gallery||[]).forEach(g=>items.push({key:'gallery:'+String(g.id||g.caption||g.image_url),type:'gallery',title:g.caption||'Новая фотография',description:'Добавлено в галерею',date:g.created_at||'',target:'#gallery'}));
+    return items.sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,20);
+  }
+  function readSeenNotifications(){try{return JSON.parse(localStorage.getItem(NOTIFICATION_SEEN_KEY)||'[]');}catch{return [];}}
+  function saveSeenNotifications(keys){try{localStorage.setItem(NOTIFICATION_SEEN_KEY,JSON.stringify([...new Set(keys)]));}catch{}}
+  function renderNotificationCenter(){
+    const root=$('notificationCenterList');if(!root)return;
+    const items=notificationItems(),seen=readSeenNotifications();
+    const unread=items.filter(item=>!seen.includes(item.key)).length;
+    const badge=$('notificationBadge');
+    if(badge){badge.hidden=unread===0;badge.textContent=unread>9?'9+':String(unread);}
+    root.innerHTML=items.length?items.map(item=>'<button type="button" class="notification-entry '+(seen.includes(item.key)?'is-read':'is-unread')+'" data-notification-key="'+esc(item.key)+'" data-notification-type="'+item.type+'" data-notification-story="'+(item.storyIndex??-1)+'" data-notification-target="'+item.target+'"><span class="notification-entry-dot"></span><span class="notification-entry-copy"><b>'+esc(item.title)+'</b><small>'+esc(item.description)+'</small></span><span class="notification-entry-arrow">↗</span></button>').join(''):'<div class="site-search-empty">Пока здесь нет публикаций. Загляни позже!</div>';
+    root.querySelectorAll('[data-notification-key]').forEach(button=>button.addEventListener('click',()=>{
+      const key=button.dataset.notificationKey;saveSeenNotifications([...readSeenNotifications(),key]);renderNotificationCenter();closeNotificationCenter();
+      if(button.dataset.notificationType==='story'&&Number(button.dataset.notificationStory)>=0)openStory(Number(button.dataset.notificationStory));
+      else document.querySelector(button.dataset.notificationTarget)?.scrollIntoView({behavior:'smooth',block:'start'});
+    }));
+  }
+  function openNotificationCenter(){
+    const overlay=$('notificationOverlay');if(!overlay)return;
+    renderNotificationCenter();overlay.hidden=false;document.body.classList.add('site-tools-open');
+  }
+  function closeNotificationCenter(){
+    const overlay=$('notificationOverlay');if(overlay)overlay.hidden=true;
+    document.body.classList.remove('site-tools-open');
+  }
+  function initSiteTools(){
+    $('openSiteSearch')?.addEventListener('click',openSiteSearch);
+    $('closeSiteSearch')?.addEventListener('click',closeSiteSearch);
+    $('siteSearchInput')?.addEventListener('input',e=>renderSearchResults(e.target.value));
+    $('siteSearchOverlay')?.addEventListener('click',e=>{if(e.target.id==='siteSearchOverlay')closeSiteSearch();});
+    $('openNotificationCenter')?.addEventListener('click',openNotificationCenter);
+    $('closeNotificationCenter')?.addEventListener('click',closeNotificationCenter);
+    $('notificationOverlay')?.addEventListener('click',e=>{if(e.target.id==='notificationOverlay')closeNotificationCenter();});
+    $('markNotificationsRead')?.addEventListener('click',()=>{saveSeenNotifications(notificationItems().map(item=>item.key));renderNotificationCenter();});
+    document.addEventListener('keydown',e=>{
+      if(e.key==='Escape'){closeSiteSearch();closeNotificationCenter();}
+      if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSiteSearch();}
+    });
+    renderNotificationCenter();
+  }
+  function prepareImageSkeletons(){
+    document.querySelectorAll('.gallery-item img,.project-image,.story-ring img').forEach(img=>{
+      if(img.dataset.skeletonReady)return;
+      img.dataset.skeletonReady='1';img.classList.add('media-loading');
+      const finish=()=>{img.classList.remove('media-loading');img.classList.toggle('media-failed',!img.naturalWidth);};
+      if(img.complete)finish();else{img.addEventListener('load',finish,{once:true});img.addEventListener('error',finish,{once:true});}
+    });
+  }
+  function prepareRevealTransitions(){
+    if(!('IntersectionObserver'in window))return;
+    if(!revealObserver){
+      revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+        if(entry.isIntersecting){entry.target.classList.add('is-revealed');revealObserver.unobserve(entry.target);}
+      }),{threshold:.08,rootMargin:'0px 0px -35px 0px'});
+    }
+    document.querySelectorAll('.section-shell,.feature-card,.committee-card,.person-card,.project-card,.gallery-item').forEach(el=>{
+      if(el.dataset.revealReady)return;
+      el.dataset.revealReady='1';el.classList.add('reveal-on-scroll');revealObserver.observe(el);
+    });
+  }
+
+  function render() { syncImages(); renderHome(); renderTeam(); renderProjects(); prepareImageSkeletons(); prepareRevealTransitions(); renderNotificationCenter(); }
   document.addEventListener('gorod-data-changed',()=>{data=readData();syncImages();renderHome();renderTeam();renderProjects();});
   if($('menuToggle')) { $('menuToggle').addEventListener('click',()=>{const open=$('mainNav').classList.toggle('open');$('menuToggle').classList.toggle('is-open',open);$('menuToggle').setAttribute('aria-expanded',String(open));$('menuToggle').setAttribute('aria-label',open?'Закрыть меню':'Открыть меню');}); document.querySelectorAll('#mainNav a').forEach(a=>a.addEventListener('click',()=>{$('mainNav').classList.remove('open');$('menuToggle').classList.remove('is-open');$('menuToggle').setAttribute('aria-expanded','false');})); }
   if($('year'))$('year').textContent=new Date().getFullYear();
   function boot() {
+    initSiteTools();
     // Сначала показываем содержимое из локальной копии/встроенных данных.
     // Запрос к Supabase не должен блокировать отрисовку всей страницы.
     render();

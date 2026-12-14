@@ -194,6 +194,7 @@
     if($('storyNext'))$('storyNext').hidden=singleStory;
     const image=$('storyViewerImage'),video=$('storyViewerVideo');
     if(video){video.pause();video.removeAttribute('src');video.load();video.hidden=true;}
+    const pauseButton=$('storyPauseToggle');if(pauseButton){pauseButton.hidden=story.media_type!=='video';pauseButton.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';pauseButton.setAttribute('aria-label','Пауза');pauseButton.title='Пауза';}
     if(story.media_type==='video'&&video){
       image.hidden=true;video.src=story.media_url||story.image_url;video.hidden=false;video.muted=false;
       video.onended=()=>closeStory();
@@ -216,6 +217,11 @@
     viewer.hidden=false;viewer.classList.remove('story-enter');void viewer.offsetWidth;viewer.classList.add('story-enter');document.body.classList.add('story-open');
     if(story.media_type!=='video')storyAutoCloseTimer=setTimeout(closeStory,5000);
   }
+  if($('storyPauseToggle'))$('storyPauseToggle').addEventListener('click',()=>{
+    const video=$('storyViewerVideo'),button=$('storyPauseToggle');if(!video||video.hidden)return;
+    if(video.paused){video.play().catch(()=>{});button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';button.setAttribute('aria-label','Пауза');button.title='Пауза';}
+    else{video.pause();button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z" fill="currentColor" stroke="none"/></svg>';button.setAttribute('aria-label','Продолжить');button.title='Продолжить';}
+  });
   if($('storyLikeButton'))$('storyLikeButton').addEventListener('click',toggleStoryLike);
   if($('storySoundToggle'))$('storySoundToggle').addEventListener('click',()=>{
     const video=$('storyViewerVideo');if(!video)return;

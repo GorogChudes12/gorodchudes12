@@ -28,8 +28,8 @@
   float waveB=cos(local.x*7.0-u_time*0.31);
   float dome=sin(local.x*3.14159)*sin(local.y*3.14159);
   vec2 bendPx=vec2(
-    (local.x-0.5)*3.2+waveA*1.65,
-    (local.y-0.5)*2.5+waveB*1.45
+    (local.x-0.5)*5.2+waveA*2.7,
+    (local.y-0.5)*4.2+waveB*2.5
   )*(0.55+0.45*dome);
   vec2 offset=vec2(bendPx.x/u_docSize.x,-bendPx.y/u_docSize.y);
   vec3 scene=texture2D(u_scene,clamp(baseUV+offset,vec2(0.001),vec2(0.999))).rgb;
@@ -117,7 +117,11 @@
    });
    active.forEach(x=>x.update(shot));
    lastCapture=Date.now();
-  }catch(e){console.warn('Liquid Glass backdrop capture failed:',e);}
+  }catch(e){
+   console.warn('Liquid Glass backdrop capture failed; restoring CSS/SVG fallback:',e);
+   active.forEach(x=>{x.target.classList.remove('liquid-shader-ready');x.canvas.remove();});
+   renderers=renderers.filter(x=>!active.includes(x));
+  }
   finally{
    active.forEach(x=>x.target.classList.remove('liquid-shader-capturing'));
    capturing=false;
@@ -134,7 +138,7 @@
  };
  const scheduleCapture=(()=>{
   let timer=0;
-  return()=>{clearTimeout(timer);timer=setTimeout(capture,280);};
+  return()=>{clearTimeout(timer);timer=setTimeout(capture,520);};
  })();
  const init=()=>{
   const els=targets();
@@ -147,7 +151,7 @@
   window.addEventListener('resize',scheduleCapture,{passive:true});
   window.addEventListener('orientationchange',scheduleCapture,{passive:true});
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')capture();});
-  setInterval(()=>{if(document.visibilityState==='visible'&&Date.now()-lastCapture>2400)capture();},2500);
+  setInterval(()=>{if(document.visibilityState==='visible'&&Date.now()-lastCapture>5800)capture();},6000);
  };
  if(document.readyState==='complete')init();else window.addEventListener('load',init,{once:true});
 })();

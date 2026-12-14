@@ -64,6 +64,7 @@
  };
  function makeRenderer(target){
   const canvas=document.createElement('canvas');
+  const pointer={x:.5,y:.5};let press=0;
   canvas.className='liquid-shader-canvas';canvas.setAttribute('aria-hidden','true');
   const gl=canvas.getContext('webgl',{alpha:false,antialias:true,premultipliedAlpha:false,preserveDrawingBuffer:false})
    ||canvas.getContext('experimental-webgl');
@@ -94,10 +95,10 @@
    gl.uniform1i(uniforms.scene,0);
    target.insertBefore(canvas,target.firstChild);
    target.classList.add('liquid-shader-ready');
-   const point=e=>{const r=target.getBoundingClientRect();this.pointer={x:Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y:Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))};};
+   const point=e=>{const r=target.getBoundingClientRect();pointer.x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));pointer.y=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));};
    target.addEventListener('pointermove',point,{passive:true});
-   target.addEventListener('pointerdown',e=>{point(e);this.press=1;},{passive:true});
-   const release=()=>{this.press=0;};
+   target.addEventListener('pointerdown',e=>{point(e);press=1;},{passive:true});
+   const release=()=>{press=0;};
    target.addEventListener('pointerup',release,{passive:true});
    target.addEventListener('pointercancel',release,{passive:true});
    target.addEventListener('pointerleave',release,{passive:true});
@@ -120,8 +121,8 @@
      gl.uniform2f(uniforms.docSize,document.documentElement.scrollWidth,document.documentElement.scrollHeight);
      gl.uniform4f(uniforms.rect,r.left+window.scrollX,r.top+window.scrollY,r.width,r.height);
      gl.uniform1f(uniforms.time,time);
-     gl.uniform2f(uniforms.pointer,this.pointer.x,this.pointer.y);
-     gl.uniform1f(uniforms.press,this.press);
+     gl.uniform2f(uniforms.pointer,pointer.x,pointer.y);
+     gl.uniform1f(uniforms.press,press);
      gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
     }
    };

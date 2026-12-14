@@ -1538,3 +1538,14 @@ body:has(.hero-section) .story-like-button.is-liked span[aria-hidden="true"]{col
 body:has(.hero-section) .story-like-button.like-pop span[aria-hidden="true"]{animation:story-heart-pop .42s cubic-bezier(.2,1.6,.4,1)}
 @keyframes story-heart-pop{0%{transform:scale(1)}35%{transform:scale(1.55)}68%{transform:scale(.88)}100%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){body:has(.hero-section) .story-like-button span[aria-hidden="true"]{transition:none}body:has(.hero-section) .story-like-button.like-pop span[aria-hidden="true"]{animation:none}}
+
+/* Minimal buttons: remove glass surfaces and blur */
+body button,body .primary-button,body .soft-button,body .danger-button,body .hero-primary,
+body .story-arrow,body .story-close,body .story-sound-toggle,body .story-like-button{
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;
+}
+body button::before,body button::after,body .primary-button::before,body .primary-button::after,
+body .soft-button::before,body .soft-button::after,body .hero-primary::before,body .hero-primary::after{
+ content:none!important;display:none!important;
+}
+body button:not(.primary-button):not(.danger-button):not(.hero-primary){background-image:none}

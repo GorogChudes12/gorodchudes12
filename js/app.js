@@ -217,13 +217,16 @@
     if($('storyNext'))$('storyNext').hidden=singleStory;
     const image=$('storyViewerImage'),video=$('storyViewerVideo');
     if(video){video.pause();video.removeAttribute('src');video.load();video.hidden=true;}
-    const pauseButton=$('storyPauseToggle');if(pauseButton){pauseButton.hidden=story.media_type!=='video';pauseButton.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';pauseButton.setAttribute('aria-label','Пауза');pauseButton.title='Пауза';}
+    const pauseButton=$('storyPauseToggle');if(pauseButton){pauseButton.hidden=story.media_type!=='video'||window.matchMedia('(max-width: 700px)').matches;pauseButton.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';pauseButton.setAttribute('aria-label','Пауза');pauseButton.title='Пауза';}
     if(story.media_type==='video'&&video){
+      viewer.classList.add('story-video-progress');
       image.hidden=true;video.src=story.media_url||story.image_url;video.hidden=false;video.muted=false;
       video.onended=()=>closeStory();
-      video.currentTime=0;video.play().catch(()=>{});
+      video.ontimeupdate=()=>{const duration=video.duration;if(Number.isFinite(duration)&&duration>0)viewer.style.setProperty('--story-video-remaining',String(Math.max(0,1-video.currentTime/duration)));};
+      video.currentTime=0;viewer.style.setProperty('--story-video-remaining','1');video.play().catch(()=>{});
     }else{
-      if(video){video.hidden=true;video.pause();video.onended=null;}
+      viewer.classList.remove('story-video-progress');viewer.style.removeProperty('--story-video-remaining');
+      if(video){video.hidden=true;video.pause();video.onended=null;video.ontimeupdate=null;}
       image.hidden=false;image.src=story.image_url;
     }
     $('storyViewerTitle').textContent=story.title||'История';
@@ -273,7 +276,7 @@
     if(video?.hidden&&storyAutoCloseRemaining>0)startStoryAutoClose(storyAutoCloseRemaining);
     storyHoldWasPlaying=false;
   }
-  function closeStory(){clearTimeout(storyAutoCloseTimer);storyAutoCloseTimer=null;const viewer=$('storyViewer');if(viewer){viewer.hidden=true;viewer.classList.remove('story-enter');const video=$('storyViewerVideo');if(video){video.pause();video.onended=null;video.removeAttribute('src');video.load();}document.body.classList.remove('story-open');}setStoryDockHidden(false);}
+  function closeStory(){clearTimeout(storyAutoCloseTimer);storyAutoCloseTimer=null;const viewer=$('storyViewer');if(viewer){viewer.hidden=true;viewer.classList.remove('story-enter');const video=$('storyViewerVideo');if(video){video.pause();video.onended=null;video.ontimeupdate=null;video.removeAttribute('src');video.load();}viewer.classList.remove('story-video-progress');viewer.style.removeProperty('--story-video-remaining');document.body.classList.remove('story-open');}setStoryDockHidden(false);}
   function moveStory(step){const count=(data.stories||[]).length;if(count)openStory(activeStoryIndex+step);}
   const storyCard=$('storyViewer')?.querySelector('.story-viewer-card');
   if(storyCard){

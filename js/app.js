@@ -849,22 +849,44 @@
 })();
 
 
-// Mobile dock: synchronize the moving highlight with taps and the visible page section.
+// Mobile dock: position a lightweight glass lens precisely under the active icon.
 (()=>{
   const initGlassDock=()=>{
     document.querySelectorAll('.mobile-dock').forEach(dock=>{
+      if(dock.dataset.glassDockInit==='1')return;
+      dock.dataset.glassDockInit='1';
       const links=[...dock.querySelectorAll('.dock-link')];
       if(!links.length)return;
-      dock.style.setProperty('--dock-count',String(links.length));
+      let activeLink=null;
+      let resizeFrame=0;
+      const placeLens=()=>{
+        if(!activeLink)return;
+        const dockRect=dock.getBoundingClientRect();
+        const linkRect=activeLink.getBoundingClientRect();
+        const lensWidth=Math.min(54,Math.max(46,linkRect.width-8));
+        const center=linkRect.left-dockRect.left+linkRect.width/2;
+        dock.style.setProperty('--dock-x',Math.round(center-lensWidth/2)+'px');
+        dock.style.setProperty('--dock-lens-width',lensWidth+'px');
+      };
       const setActive=link=>{
-        const index=links.indexOf(link);
-        if(index<0)return;
-        dock.style.setProperty('--dock-index',String(index));
+        if(!links.includes(link))return;
+        activeLink=link;
         links.forEach(item=>item.classList.toggle('is-active',item===link));
+        placeLens();
       };
       setActive(links.find(link=>link.classList.contains('is-active'))||links[0]);
-      requestAnimationFrame(()=>dock.classList.add('dock-ready'));
-      links.forEach(link=>link.addEventListener('click',()=>setActive(link)));
+      requestAnimationFrame(()=>{
+        placeLens();
+        dock.classList.add('dock-ready');
+      });
+      links.forEach(link=>link.addEventListener('click',()=>setActive(link),{passive:true}));
+      window.addEventListener('resize',()=>{
+        if(resizeFrame)return;
+        resizeFrame=requestAnimationFrame(()=>{
+          resizeFrame=0;
+          placeLens();
+        });
+      },{passive:true});
       const sectionForLink=link=>{
         const href=link.getAttribute('href')||'';
         if(href==='#home')return document.querySelector('.hero-section')||document.querySelector('#home');
@@ -874,12 +896,15 @@
       const observed=links.map(link=>({link,section:sectionForLink(link)})).filter(item=>item.section);
       if('IntersectionObserver' in window&&observed.length){
         const observer=new IntersectionObserver(entries=>{
-          const visible=entries.filter(entry=>entry.isIntersecting);
-          if(!visible.length)return;
-          visible.sort((a,b)=>b.intersectionRatio-a.intersectionRatio);
-          const current=observed.find(item=>item.section===visible[0].target);
-          if(current)setActive(current.link);
-        },{rootMargin:'-32% 0px -52% 0px',threshold:[0,.1,.25,.45,.65]});
+          let best=null;
+          for(const entry of entries){
+            if(!entry.isIntersecting)continue;
+            if(!best||entry.intersectionRatio>best.intersectionRatio)best=entry;
+          }
+          if(!best)return;
+          const current=observed.find(item=>item.section===best.target);
+          if(current&&current.link!==activeLink)setActive(current.link);
+        },{rootMargin:'-32% 0px -52% 0px',threshold:[0,.15,.35,.55]});
         observed.forEach(item=>observer.observe(item.section));
       }
     });

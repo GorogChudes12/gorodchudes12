@@ -2288,3 +2288,26 @@ body:has(.hero-section) .story-arrow{
  html body.ideas-page,
  html body.faq-page{padding-bottom:104px!important}
 }
+
+
+/* Standalone pages: keep the bottom navigation visible on phones and tablets */
+@media screen and (max-width:1100px){
+ html body.ideas-page .mobile-dock,
+ html body.faq-page .mobile-dock{
+  display:flex!important;
+  position:fixed!important;
+  inset:auto 12px max(10px,env(safe-area-inset-bottom)) 12px!important;
+  z-index:9999!important;
+  min-height:68px!important;
+  height:auto!important;
+  visibility:visible!important;
+  opacity:1!important;
+  pointer-events:auto!important;
+  transform:none!important;
+  flex-flow:row nowrap!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+ }
+ html body.ideas-page,
+ html body.faq-page{padding-bottom:110px!important}
+}

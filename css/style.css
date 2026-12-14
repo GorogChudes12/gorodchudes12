@@ -2766,22 +2766,71 @@ html body :not(nav.mobile-dock):not(nav.mobile-dock *) {
 
 
 
-/* Liquid Glass v70: localized SVG refraction on the active bottom-dock lens.
-   The ordinary CSS glass remains as a fallback on browsers without SVG backdrop filters. */
-@media(max-width:1100px){
- html body nav.mobile-dock.glass-panel{
-  -webkit-backdrop-filter:blur(5px) saturate(155%)!important;
-  backdrop-filter:blur(5px) saturate(155%)!important;
- }
- html body nav.mobile-dock.glass-panel>.dock-lens{
-  -webkit-backdrop-filter:blur(7px) saturate(175%)!important;
-  backdrop-filter:blur(7px) saturate(175%)!important;
- }
- @supports (backdrop-filter:url("#liquid-glass-distortion")){
-  html body nav.mobile-dock.glass-panel>.dock-lens{
-   -webkit-backdrop-filter:url("#liquid-glass-distortion") blur(7px) saturate(175%)!important;
-   backdrop-filter:url("#liquid-glass-distortion") blur(7px) saturate(175%)!important;
-  }
- }
+
+/* GLASS SCOPE: keep Liquid Glass only on the desktop header and phone bottom dock. */
+html body *,
+html body *::before,
+html body *::after{
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
 }
-.liquid-glass-defs{position:absolute!important;width:0!important;height:0!important;overflow:hidden!important;pointer-events:none!important}
+html body .glass-panel:not(.site-header):not(.mobile-dock){
+  background:#fff!important;
+  background-image:none!important;
+  border:1px solid rgba(35,38,34,.10)!important;
+  box-shadow:0 8px 24px rgba(37,39,34,.055)!important;
+}
+html body .notification-center,
+html body .notification-entry,
+html body .notification-entry-arrow,
+html body .notification-center-actions,
+html body .notification-center-actions button,
+html body .faq-hero,
+html body .faq-hero-meta span,
+html body .hero-image-note,
+html body .join-card,
+html body .join-status{
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  background-image:none!important;
+  box-shadow:0 8px 24px rgba(37,39,34,.055)!important;
+}
+html body .notification-center{background:#fff!important;border:1px solid rgba(35,38,34,.12)!important}
+html body .notification-entry,
+html body .notification-entry-arrow,
+html body .notification-center-actions,
+html body .notification-center-actions button,
+html body .faq-hero-meta span,
+html body .hero-image-note,
+html body .join-status{background:#fff!important}
+html body .faq-hero,
+html body .join-card{background:#fff!important;border:1px solid rgba(35,38,34,.10)!important}
+@media(min-width:701px){
+  html body .site-header.glass-panel{
+    background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(255,255,255,.42) 58%,rgba(255,248,220,.48))!important;
+    background-image:linear-gradient(135deg,rgba(255,255,255,.78),rgba(255,255,255,.42) 58%,rgba(255,248,220,.48))!important;
+    border:1px solid rgba(255,255,255,.92)!important;
+    box-shadow:0 12px 35px rgba(90,76,37,.09),inset 0 1px 0 rgba(255,255,255,.95)!important;
+    -webkit-backdrop-filter:blur(22px) saturate(175%)!important;
+    backdrop-filter:blur(22px) saturate(175%)!important;
+  }
+}
+@media(max-width:700px){
+  html body .site-header.glass-panel{
+    background:#fff!important;background-image:none!important;
+    border:1px solid rgba(35,38,34,.10)!important;
+    box-shadow:0 5px 16px rgba(37,39,34,.06)!important;
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  }
+  html body nav.mobile-dock.glass-panel{
+    background:linear-gradient(140deg,rgba(255,255,255,.62),rgba(255,255,255,.30) 55%,rgba(255,248,220,.42))!important;
+    background-image:linear-gradient(140deg,rgba(255,255,255,.62),rgba(255,255,255,.30) 55%,rgba(255,248,220,.42))!important;
+    border:1px solid rgba(255,255,255,.92)!important;
+    box-shadow:0 10px 26px rgba(58,45,17,.11),inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(255,255,255,.35)!important;
+    -webkit-backdrop-filter:blur(9px) saturate(165%)!important;
+    backdrop-filter:blur(9px) saturate(165%)!important;
+  }
+  html body nav.mobile-dock.glass-panel>.dock-lens{
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  }
+}

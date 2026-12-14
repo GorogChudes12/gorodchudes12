@@ -1,82 +1,57 @@
-/* One shared, lightweight dock lens. Coordinates are measured from the real icon box. */
+/* Shared dock lens: track the actual icon center; no scroll polling or competing transforms. */
 (()=>{
  const init=()=>{
   document.querySelectorAll('nav.mobile-dock').forEach(dock=>{
-   if(dock.dataset.liquidDockReady==='3')return;
-   dock.dataset.liquidDockReady='3';
-   const links=Array.from(dock.querySelectorAll(':scope > .dock-link'));
+   if(dock.dataset.liquidDockReady==='4')return;
+   dock.dataset.liquidDockReady='4';
+   const links=[...dock.querySelectorAll(':scope > .dock-link')];
    if(!links.length)return;
    const lens=document.createElement('span');
-   lens.className='dock-lens';
-   lens.setAttribute('aria-hidden','true');
+   lens.className='dock-lens';lens.setAttribute('aria-hidden','true');
    dock.insertBefore(lens,links[0]);
-   let active=links.find(link=>link.classList.contains('is-active'))||links[0];
-   let raf=0;
-   let ready=false;
-   const position=()=>{
-    raf=0;
-    if(!dock.isConnected||!active)return;
+   let active=links.find(a=>a.classList.contains('is-active'))||links[0],raf=0,shown=false;
+   const place=()=>{
+    raf=0;if(!dock.isConnected||!active)return;
     const icon=active.querySelector('.dock-icon')||active;
-    const dr=dock.getBoundingClientRect();
-    const ir=icon.getBoundingClientRect();
-    if(!dr.width||!dr.height||!ir.width||!ir.height)return;
-    const x=ir.left-dr.left-dock.clientLeft+ir.width/2;
-    const y=ir.top-dr.top-dock.clientTop+ir.height/2;
-    lens.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%)';
-    if(!ready){
-     requestAnimationFrame(()=>{lens.classList.add('is-positioned');dock.classList.add('dock-ready');ready=true;});
-    }
+    const d=dock.getBoundingClientRect(),r=icon.getBoundingClientRect();
+    if(!d.width||!r.width)return;
+    const x=r.left-d.left-dock.clientLeft+r.width/2;
+    const y=r.top-d.top-dock.clientTop+r.height/2;
+    lens.style.setProperty('--lens-x',x+'px');
+    lens.style.setProperty('--lens-y',y+'px');
+    if(!shown){lens.classList.add('is-positioned');dock.classList.add('dock-ready');shown=true;}
    };
-   const schedule=()=>{if(!raf)raf=requestAnimationFrame(position);};
+   const schedule=()=>{if(!raf)raf=requestAnimationFrame(place);};
    const activate=link=>{
     if(!links.includes(link))return;
-    active=link;
-    links.forEach(item=>item.classList.toggle('is-active',item===link));
-    schedule();
+    active=link;links.forEach(a=>a.classList.toggle('is-active',a===link));schedule();
    };
-   links.forEach(link=>{
-    link.addEventListener('pointerdown',()=>activate(link),{passive:true});
-    link.addEventListener('click',()=>activate(link));
-   });
+   links.forEach(a=>{a.addEventListener('pointerdown',()=>activate(a),{passive:true});a.addEventListener('click',()=>activate(a));});
    const sections=links.map(link=>{
     const href=link.getAttribute('href')||'';
     if(!href.startsWith('#'))return null;
-    let section=null;
-    try{section=href==='#home'?(document.querySelector('.hero-section')||document.querySelector('#home')):document.querySelector(href);}catch{}
+    let section=null;try{section=href==='#home'?(document.querySelector('.hero-section')||document.querySelector('#home')):document.querySelector(href);}catch{}
     return section?{link,section}:null;
    }).filter(Boolean);
    if('IntersectionObserver'in window&&sections.length){
-    let observerRaf=0;
+    let queued=false;
     const observer=new IntersectionObserver(()=>{
-     if(observerRaf)return;
-     observerRaf=requestAnimationFrame(()=>{
-      observerRaf=0;
-      const marker=innerHeight*.38;
-      let nearest=null,best=Infinity;
-      for(const item of sections){
-       const rect=item.section.getBoundingClientRect();
-       if(rect.bottom<=0||rect.top>=innerHeight)continue;
-       const distance=Math.abs((rect.top+rect.bottom)/2-marker);
-       if(distance<best){best=distance;nearest=item;}
-      }
+     if(queued)return;queued=true;
+     requestAnimationFrame(()=>{
+      queued=false;const marker=innerHeight*.38;let nearest=null,min=Infinity;
+      sections.forEach(item=>{const r=item.section.getBoundingClientRect();if(r.bottom<=0||r.top>=innerHeight)return;const dist=Math.abs((r.top+r.bottom)/2-marker);if(dist<min){min=dist;nearest=item;}});
       if(nearest)activate(nearest.link);
      });
     },{rootMargin:'-25% 0px -45% 0px',threshold:[0,.2,.5]});
     sections.forEach(item=>observer.observe(item.section));
    }
-   if('ResizeObserver'in window){
-    const ro=new ResizeObserver(schedule);
-    ro.observe(dock);
-    links.forEach(link=>{const icon=link.querySelector('.dock-icon');if(icon)ro.observe(icon);});
-   }
+   if('ResizeObserver'in window){const ro=new ResizeObserver(schedule);ro.observe(dock);links.forEach(a=>{const i=a.querySelector('.dock-icon');if(i)ro.observe(i);});}
    window.addEventListener('resize',schedule,{passive:true});
    window.addEventListener('orientationchange',schedule,{passive:true});
    window.addEventListener('pageshow',schedule,{passive:true});
    if(document.fonts?.ready)document.fonts.ready.then(schedule);
-   window.addEventListener('load',schedule,{once:true});
-   schedule();
+   requestAnimationFrame(schedule);
   });
  };
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
- else init();
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();

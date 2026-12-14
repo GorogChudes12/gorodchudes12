@@ -12,13 +12,14 @@
    let active=links.find(a=>a.classList.contains('is-active'))||links[0],raf=0,shown=false;
    const place=()=>{
     raf=0;if(!dock.isConnected||!active)return;
-    const icon=active.querySelector('.dock-icon')||active;
-    const d=dock.getBoundingClientRect(),r=icon.getBoundingClientRect();
-    if(!d.width||!r.width)return;
+    const d=dock.getBoundingClientRect(),r=active.getBoundingClientRect();
+    if(!d.width||!r.width||!r.height)return;
     const x=r.left-d.left-dock.clientLeft+r.width/2;
     const y=r.top-d.top-dock.clientTop+r.height/2;
     lens.style.setProperty('--lens-x',x+'px');
     lens.style.setProperty('--lens-y',y+'px');
+    lens.style.setProperty('--lens-width',Math.max(0,r.width-8)+'px');
+    lens.style.setProperty('--lens-height',Math.max(0,r.height-8)+'px');
     if(!shown){lens.classList.add('is-positioned');dock.classList.add('dock-ready');shown=true;}
    };
    const schedule=()=>{if(!raf)raf=requestAnimationFrame(place);};

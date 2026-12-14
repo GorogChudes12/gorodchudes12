@@ -1378,3 +1378,35 @@ body:has(.hero-section) .story-arrow{background:transparent!important;border:0!i
 @media(max-width:700px){
  body:has(.hero-section) .story-bottom-bar{left:18px;right:18px;bottom:max(22px,env(safe-area-inset-bottom))}
 }
+
+/* Push invite: top notification toast, clear and easy to read */
+.push-invite{
+ top:calc(12px + env(safe-area-inset-top));bottom:auto;
+ left:50%;transform:translateX(-50%);
+ width:min(440px,calc(100% - 24px));
+ padding:17px 18px 16px 16px;
+ grid-template-columns:48px minmax(0,1fr);
+ gap:10px 13px;
+ border-radius:18px;
+ background:#fffdf6;
+ border:1px solid rgba(112,87,20,.14);
+ box-shadow:0 12px 34px rgba(24,22,14,.2);
+ backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+ animation:push-invite-drop .48s cubic-bezier(.2,.85,.25,1.15) both;
+}
+@keyframes push-invite-drop{
+ from{opacity:0;transform:translate(-50%,-28px)}
+ to{opacity:1;transform:translate(-50%,0)}
+}
+.push-invite-copy{padding-right:18px}
+.push-invite-copy b{display:block;font-size:16px;line-height:1.25;font-weight:800;color:#292313}
+.push-invite-copy p{margin:5px 0 0;font-size:13px;line-height:1.4;color:#51472f}
+.push-invite-copy small{display:block;margin-top:6px;font-size:11px;line-height:1.35;color:#67551f}
+.push-invite-actions{grid-column:2;display:flex;align-items:center;margin-top:2px}
+.push-invite-actions #enablePush{flex:0 0 auto;min-height:38px;padding:0 20px;border-radius:11px;font-size:13px;font-weight:700}
+.push-invite-icon{width:44px;height:44px;border-radius:13px}
+.push-invite-icon svg{width:26px;height:26px}
+.push-invite-close{top:7px;right:7px;width:26px;height:26px;color:#625a49;font-size:20px}
+@media(min-width:701px){.push-invite{top:24px;bottom:auto}}
+@media(max-width:700px){.push-invite{top:calc(8px + env(safe-area-inset-top));bottom:auto;padding:15px;border-radius:16px}}
+@media(prefers-reduced-motion:reduce){.push-invite{animation:none}}

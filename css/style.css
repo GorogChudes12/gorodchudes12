@@ -2949,3 +2949,18 @@ nav.mobile-dock.glass-panel>.dock-lens{z-index:0}
   -webkit-backdrop-filter:blur(2px) saturate(180%)!important;
   backdrop-filter:blur(2px) saturate(180%)!important;
 }
+
+
+/* LIQUID GLASS — основной материал интерфейса */
+body .glass,
+body .glass-panel {
+  position: relative !important;
+  background: rgba(255, 255, 255, 0.15) !important;
+  -webkit-backdrop-filter: blur(2px) saturate(180%) !important;
+  backdrop-filter: blur(2px) saturate(180%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.8) !important;
+  border-radius: 2rem !important;
+  box-shadow:
+    0 8px 32px rgba(31, 135, 216, 0.2),
+    inset 0 4px 20px rgba(255, 255, 255, 0.3) !important;
+}

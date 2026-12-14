@@ -1692,3 +1692,22 @@ html body .story-viewer .story-viewer-card .story-pause-toggle[hidden]{display:n
 html body .story-viewer .story-viewer-card .story-close{font-size:30px!important;line-height:1!important}
 html body .story-viewer .story-viewer-card .story-sound-toggle svg,
 html body .story-viewer .story-viewer-card .story-pause-toggle svg{width:23px!important;height:23px!important}
+
+
+/* Restore the gold outline around story bubbles */
+html body .stories-section .story-ring{
+ padding:3px!important;
+ border:0!important;
+ border-radius:50%!important;
+ background:linear-gradient(145deg,#fff3bd 0%,#d6a928 28%,#9a6b08 58%,#ffe9a0 82%,#b78312 100%)!important;
+ box-shadow:0 0 0 1px rgba(183,131,18,.28),0 4px 14px rgba(102,77,0,.18)!important;
+}
+html body .stories-section .story-ring img,
+html body .stories-section .story-ring video{
+ border-radius:50%!important;
+}
+
+/* Shift the story control cluster left, keeping it fully within the frame */
+html body .story-viewer .story-viewer-card .story-topbar{
+ left:12px!important;right:48px!important;
+}

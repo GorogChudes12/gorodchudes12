@@ -862,11 +862,16 @@
       const placeLens=()=>{
         if(!activeLink)return;
         const dockRect=dock.getBoundingClientRect();
-        const linkRect=activeLink.getBoundingClientRect();
-        const lensWidth=Math.min(54,Math.max(46,linkRect.width-8));
-        const center=linkRect.left-dockRect.left+linkRect.width/2;
-        dock.style.setProperty('--dock-x',Math.round(center-lensWidth/2)+'px');
-        dock.style.setProperty('--dock-lens-width',lensWidth+'px');
+        const icon=activeLink.querySelector('.dock-icon')||activeLink;
+        const iconRect=icon.getBoundingClientRect();
+        const lensWidth=Math.max(46,Math.min(60,iconRect.width+16));
+        const lensHeight=Math.max(42,Math.min(54,iconRect.height+16));
+        const centerX=iconRect.left-dockRect.left+iconRect.width/2;
+        const centerY=iconRect.top-dockRect.top+iconRect.height/2;
+        dock.style.setProperty('--dock-x',Math.round(centerX-lensWidth/2)+'px');
+        dock.style.setProperty('--dock-y',Math.round(centerY-lensHeight/2)+'px');
+        dock.style.setProperty('--dock-lens-width',Math.round(lensWidth)+'px');
+        dock.style.setProperty('--dock-lens-height',Math.round(lensHeight)+'px');
       };
       const setActive=link=>{
         if(!links.includes(link))return;

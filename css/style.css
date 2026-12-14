@@ -918,3 +918,60 @@ body.site-tools-open{overflow:hidden}
 }
 @media(max-width:380px){.site-header{grid-template-columns:minmax(0,1fr) 72px 38px 56px}.header-tool-button{width:31px;height:31px}.social-links a{width:24px;height:24px}}
 @media(prefers-reduced-motion:reduce){.media-loading{animation:none}.reveal-on-scroll{opacity:1;transform:none}.site-search-overlay,.notification-overlay,.site-search-dialog,.notification-center{animation:none}}
+
+
+/* Усиленный Liquid Glass для нижней навигации */
+@media(max-width:700px){
+  .mobile-dock.glass-panel{
+    isolation:isolate;
+    overflow:hidden;
+    background:linear-gradient(135deg,rgba(255,255,255,.42),rgba(255,255,255,.16) 48%,rgba(255,255,255,.30))!important;
+    border:1px solid rgba(255,255,255,.82)!important;
+    box-shadow:0 16px 42px rgba(48,43,27,.16),0 4px 12px rgba(48,43,27,.07),inset 0 1.5px 0 rgba(255,255,255,.96),inset 0 -1px 0 rgba(255,255,255,.34)!important;
+    -webkit-backdrop-filter:blur(32px) saturate(200%) contrast(1.04);
+    backdrop-filter:blur(32px) saturate(200%) contrast(1.04);
+  }
+  .mobile-dock.glass-panel::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    border-radius:inherit;
+    background:
+      radial-gradient(ellipse at 18% 0%,rgba(255,255,255,.82),transparent 48%),
+      linear-gradient(115deg,rgba(255,255,255,.28),transparent 42%,rgba(255,255,255,.20));
+    opacity:.9;
+  }
+  .mobile-dock.glass-panel::after{
+    content:"";
+    position:absolute;
+    left:9%;
+    right:9%;
+    top:1px;
+    height:1px;
+    z-index:2;
+    pointer-events:none;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.98),transparent);
+    box-shadow:0 1px 9px rgba(255,255,255,.72);
+  }
+  .mobile-dock.glass-panel .dock-link{
+    position:relative;
+    z-index:1;
+    border:1px solid transparent;
+    -webkit-tap-highlight-color:transparent;
+    transition:background .25s ease,border-color .25s ease,color .25s ease,transform .25s cubic-bezier(.2,.8,.2,1);
+  }
+  .mobile-dock.glass-panel .dock-link.is-active{
+    color:#705716;
+    background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,255,255,.28));
+    border-color:rgba(255,255,255,.78);
+    box-shadow:0 4px 13px rgba(88,69,20,.09),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.30);
+  }
+  .mobile-dock.glass-panel .dock-link:active{transform:scale(.94)}
+  .mobile-dock.glass-panel .dock-link .dock-icon{filter:drop-shadow(0 1px 1px rgba(255,255,255,.8))}
+  .mobile-dock.glass-panel .dock-link small{text-shadow:0 1px 2px rgba(255,255,255,.75)}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  @media(max-width:700px){.mobile-dock.glass-panel{background:rgba(255,255,255,.94)!important}}
+}

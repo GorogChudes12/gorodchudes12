@@ -3024,3 +3024,36 @@ html body nav.mobile-dock.glass-panel:active{transition:filter .18s ease;filter:
  html body .site-header.glass-panel,html body nav.mobile-dock.glass-panel,
  html body .liquid-shader-canvas,html body .site-header .main-nav.open{animation:none!important}
 }
+
+
+/* MINIMAL MATTE NAVIGATION — no WebGL, no optical/refraction effects. */
+html body .site-header.glass-panel,
+html body nav.mobile-dock.glass-panel,
+html body .site-header .main-nav.open{
+  background:rgba(255,255,255,.88)!important;
+  background-image:none!important;
+  border:1px solid rgba(42,45,38,.09)!important;
+  box-shadow:0 8px 26px rgba(35,38,30,.09)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(115%)!important;
+  backdrop-filter:blur(14px) saturate(115%)!important;
+  animation:none!important;
+}
+html body .site-header.glass-panel,
+html body nav.mobile-dock.glass-panel{
+  overflow:visible!important;
+}
+html body nav.mobile-dock.glass-panel>.dock-lens{
+  background:rgba(221,187,85,.15)!important;
+  border:1px solid rgba(190,151,47,.16)!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+html body .site-header .main-nav.open{
+  border-radius:18px!important;
+}
+@media(prefers-reduced-motion:reduce){
+  html body .site-header.glass-panel,
+  html body nav.mobile-dock.glass-panel,
+  html body .site-header .main-nav.open{transition:none!important}
+}

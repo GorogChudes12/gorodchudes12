@@ -434,6 +434,80 @@
     });
   }
 
+
+  function trackPublicPageVisit() {
+    if (!supabase || $('adminLogin') || $('adminWorkspace')) return;
+    try {
+      let visitorId = sessionStorage.getItem('gorod-chudes-visit-session');
+      if (!visitorId) {
+        visitorId = (window.crypto && crypto.randomUUID)
+          ? crypto.randomUUID()
+          : 'xxxxxxxxyxxx4xxxyxxxyxxxxxxxxxxx'.replace(/[xy]/g, ch => {
+              const r = Math.random() * 16 | 0;
+              return (ch === 'x' ? r : (r & 3 | 8)).toString(16);
+            });
+        sessionStorage.setItem('gorod-chudes-visit-session', visitorId);
+      }
+      const pagePath = (location.pathname || '/').slice(0, 200);
+      supabase.from('site_visits').insert({ visitor_id: visitorId, page_path: pagePath })
+        .then(({ error }) => { if (error) console.warn('Не удалось записать посещение:', error.message); });
+    } catch (error) {
+      console.warn('Аналитика посещаемости недоступна:', error);
+    }
+  }
+
+  async function loadSiteAnalytics() {
+    const status = $('analyticsStatus');
+    const summary = $('analyticsSummary');
+    const daily = $('analyticsDaily');
+    const pages = $('analyticsPages');
+    if (!supabase || !summary || !daily || !pages) return;
+    if (status) status.textContent = 'Загружаем статистику…';
+    try {
+      const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
+      const [allResult, recentResult] = await Promise.all([
+        supabase.from('site_visits').select('id', { count: 'exact', head: true }),
+        supabase.from('site_visits').select('visitor_id,page_path,visited_at', { count: 'exact' })
+          .gte('visited_at', since).order('visited_at', { ascending: false }).limit(5000)
+      ]);
+      if (allResult.error) throw allResult.error;
+      if (recentResult.error) throw recentResult.error;
+      const rows = recentResult.data || [];
+      const uniqueSessions = new Set(rows.map(row => row.visitor_id)).size;
+      const totalRecent = recentResult.count ?? rows.length;
+      summary.innerHTML = [
+        ['Всего просмотров', allResult.count ?? 0],
+        ['Просмотров за 30 дней', totalRecent],
+        ['Сессий за 30 дней', uniqueSessions]
+      ].map(([label, value]) => '<div class="analytics-stat"><b>' + Number(value).toLocaleString('ru-RU') + '</b><span>' + label + '</span></div>').join('');
+      const dayMap = new Map();
+      for (let offset = 6; offset >= 0; offset--) {
+        const date = new Date(); date.setHours(0,0,0,0); date.setDate(date.getDate() - offset);
+        dayMap.set(date.toISOString().slice(0,10), 0);
+      }
+      rows.forEach(row => {
+        const key = new Date(row.visited_at).toISOString().slice(0,10);
+        if (dayMap.has(key)) dayMap.set(key, dayMap.get(key) + 1);
+      });
+      const maxDay = Math.max(1, ...dayMap.values());
+      daily.innerHTML = '<h3>Посещения за 7 дней</h3><div class="analytics-bars">' +
+        [...dayMap.entries()].map(([key, value]) => {
+          const label = new Date(key + 'T12:00:00').toLocaleDateString('ru-RU', { day: '2-digit', month: 'short' });
+          return '<div class="analytics-bar-item"><span>' + value + '</span><i style="height:' + Math.max(4, value / maxDay * 100) + '%"></i><small>' + label + '</small></div>';
+        }).join('') + '</div>';
+      const pageCounts = new Map();
+      rows.forEach(row => pageCounts.set(row.page_path, (pageCounts.get(row.page_path) || 0) + 1));
+      const pageNames = { '/':'Главная', '/index.html':'Главная', '/ideas.html':'Предложить идею', '/projects.html':'Проекты', '/team.html':'Команда', '/faq.html':'FAQ' };
+      const sortedPages = [...pageCounts.entries()].sort((a,b) => b[1]-a[1]).slice(0,6);
+      pages.innerHTML = '<h3>Популярные страницы · 30 дней</h3>' +
+        (sortedPages.length ? sortedPages.map(([path,count]) => '<div class="analytics-page-row"><span>' + (pageNames[path] || path.replace(/[<>&"]/g,'')) + '</span><b>' + count + '</b></div>').join('') : '<p class="admin-help">Пока нет посещений.</p>');
+      if (status) status.textContent = rows.length >= 5000 ? 'Показаны последние 5 000 посещений за 30 дней; счётчики просмотров учитывают все записи.' : 'Обновлено: ' + new Date().toLocaleString('ru-RU') + '. Уникальные посетители считаются по анонимным сессиям браузера.';
+    } catch (error) {
+      console.error('Analytics load error:', error);
+      if (status) status.textContent = 'Не удалось загрузить аналитику: ' + (error.message || 'ошибка доступа');
+    }
+  }
+
   function render() { syncImages(); renderHome(); renderTeam(); renderProjects(); prepareImageSkeletons(); prepareRevealTransitions(); renderNotificationCenter(); }
   document.addEventListener('gorod-data-changed',()=>{data=readData();syncImages();renderHome();renderTeam();renderProjects();});
   if($('menuToggle')) { $('menuToggle').addEventListener('click',()=>{const open=$('mainNav').classList.toggle('open');$('menuToggle').classList.toggle('is-open',open);$('menuToggle').setAttribute('aria-expanded',String(open));$('menuToggle').setAttribute('aria-label',open?'Закрыть меню':'Открыть меню');}); document.querySelectorAll('#mainNav a').forEach(a=>a.addEventListener('click',()=>{$('mainNav').classList.remove('open');$('menuToggle').classList.remove('is-open');$('menuToggle').setAttribute('aria-expanded','false');})); }
@@ -443,6 +517,7 @@
     // Сначала показываем содержимое из локальной копии/встроенных данных.
     // Запрос к Supabase не должен блокировать отрисовку всей страницы.
     render();
+    trackPublicPageVisit();
     watchRemoteData();
     if ($('adminNotice')) initAdminGate();
     loadRemoteData()
@@ -520,10 +595,13 @@
   }
 
   function initAdmin() {
+    const analyticsRefresh = $('analyticsRefresh');
+    if (analyticsRefresh) analyticsRefresh.addEventListener('click', loadSiteAnalytics);
     document.querySelectorAll('[data-tab]').forEach(button=>button.addEventListener('click',()=>{
       document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b===button));
       document.querySelectorAll('.admin-tab').forEach(panel=>panel.hidden=panel.id!=='tab-'+button.dataset.tab);
       button.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+      if (button.dataset.tab === 'analytics') loadSiteAnalytics();
     }));
     const enableAdminIdeaPush=$('enableAdminIdeaPush');
     if(enableAdminIdeaPush)enableAdminIdeaPush.addEventListener('click',async()=>{

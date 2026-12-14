@@ -1,6 +1,6 @@
 document.getElementById('year').textContent=new Date().getFullYear();
 
-// Liquid Glass dock lens on the FAQ page.
+// Shared animated mobile dock behavior for standalone pages.
 (()=>{
   const setup=()=>{
     document.querySelectorAll('.mobile-dock').forEach(dock=>{
@@ -14,6 +14,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
         links.forEach(item=>item.classList.toggle('is-active',item===link));
       };
       activate(links.find(link=>link.classList.contains('is-active'))||links[0]);
+      requestAnimationFrame(()=>dock.classList.add('dock-ready'));
       links.forEach(link=>link.addEventListener('click',()=>activate(link)));
     });
   };

@@ -1067,7 +1067,7 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none;filter:none}
     -webkit-backdrop-filter:blur(34px) saturate(210%) contrast(1.05)!important;
     backdrop-filter:blur(34px) saturate(210%) contrast(1.05)!important;
   }
-  .mobile-dock::before{
+  .mobile-dock.glass-panel::before{
     content:"";
     position:absolute;
     z-index:0;
@@ -1087,7 +1087,7 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none;filter:none}
     -webkit-backdrop-filter:blur(22px) saturate(220%);
     backdrop-filter:blur(22px) saturate(220%);
   }
-  .mobile-dock::after{
+  .mobile-dock.glass-panel::after{
     content:"";
     position:absolute;
     z-index:2;
@@ -1096,7 +1096,7 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none;filter:none}
     background:linear-gradient(90deg,transparent,rgba(255,255,255,.98),transparent);
     box-shadow:0 1px 10px rgba(255,255,255,.8);
   }
-  .mobile-dock .dock-link{
+  .mobile-dock.glass-panel .dock-link{
     z-index:1;
     flex:1;
     min-width:0;
@@ -1107,14 +1107,14 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none;filter:none}
     backdrop-filter:none;
     transition:color .3s ease,transform .32s cubic-bezier(.2,.8,.2,1),filter .3s ease;
   }
-  .mobile-dock .dock-link::before{display:none}
-  .mobile-dock .dock-link.is-active{
+  .mobile-dock.glass-panel .dock-link::before{display:none}
+  .mobile-dock.glass-panel .dock-link.is-active{
     color:#4e3d12!important;
     transform:translateY(-1px) scale(1.035);
     filter:drop-shadow(0 2px 3px rgba(255,255,255,.9));
   }
-  .mobile-dock .dock-link .dock-icon{transition:transform .42s cubic-bezier(.2,.9,.3,1),filter .3s ease}
-  .mobile-dock .dock-link.is-active .dock-icon{transform:scale(1.13);filter:drop-shadow(0 2px 4px rgba(255,255,255,.95))}
-  .mobile-dock .dock-link small{transition:color .25s ease;text-shadow:0 1px 3px rgba(255,255,255,.8)}
+  .mobile-dock.glass-panel .dock-link .dock-icon{transition:transform .42s cubic-bezier(.2,.9,.3,1),filter .3s ease}
+  .mobile-dock.glass-panel .dock-link.is-active .dock-icon{transform:scale(1.13);filter:drop-shadow(0 2px 4px rgba(255,255,255,.95))}
+  .mobile-dock.glass-panel .dock-link small{transition:color .25s ease;text-shadow:0 1px 3px rgba(255,255,255,.8)}
 }
-@media(prefers-reduced-motion:reduce){.mobile-dock::before{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.mobile-dock.glass-panel::before{transition:none!important}}

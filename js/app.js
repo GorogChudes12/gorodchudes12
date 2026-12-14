@@ -127,6 +127,7 @@
 
   let activeStoryIndex=0;
   let storyAutoCloseTimer=null;
+  let storyAutoCloseRemaining=5000,storyAutoCloseStartedAt=0,storyHoldActive=false,storyHoldWasPlaying=false;
   let storyLikes={};
   let storyVisitorId='';
   function getStoryVisitorId(){
@@ -184,7 +185,7 @@
     loadStoryLikes();
   }
   function openStory(index){
-    clearTimeout(storyAutoCloseTimer);storyAutoCloseTimer=null;
+    clearTimeout(storyAutoCloseTimer);storyAutoCloseTimer=null;storyAutoCloseRemaining=5000;storyAutoCloseStartedAt=0;storyHoldActive=false;
     const stories=sortedStories();
     if(!stories.length)return;
     activeStoryIndex=(index+stories.length)%stories.length;
@@ -215,7 +216,7 @@
     $('storyProgress').innerHTML=stories.map((s,i)=>`<span class="${i<activeStoryIndex?'is-past':i===activeStoryIndex?'is-active':''}"></span>`).join('');
     updateStoryLikeUI();
     viewer.hidden=false;viewer.classList.remove('story-enter');void viewer.offsetWidth;viewer.classList.add('story-enter');document.body.classList.add('story-open');
-    if(story.media_type!=='video')storyAutoCloseTimer=setTimeout(closeStory,5000);
+    if(story.media_type!=='video')startStoryAutoClose(5000);
   }
   if($('storyPauseToggle'))$('storyPauseToggle').addEventListener('click',()=>{
     const video=$('storyViewerVideo'),button=$('storyPauseToggle');if(!video||video.hidden)return;
@@ -229,8 +230,39 @@
     const button=$('storySoundToggle');button.innerHTML=video.muted?'<svg class="sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m16 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>':'<svg class="sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 9a5 5 0 0 1 0 6M18.5 6.5a8.5 8.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
     button.setAttribute('aria-label',video.muted?'Включить звук':'Выключить звук');
   });
+  function startStoryAutoClose(delay){
+    clearTimeout(storyAutoCloseTimer);storyAutoCloseRemaining=Math.max(0,delay);
+    storyAutoCloseStartedAt=Date.now();
+    storyAutoCloseTimer=setTimeout(closeStory,storyAutoCloseRemaining);
+  }
+  function holdStory(){
+    if(storyHoldActive||$('storyViewer')?.hidden)return;
+    const video=$('storyViewerVideo');
+    storyHoldWasPlaying=!!(video&&!video.hidden&&!video.paused);
+    if(video&&!video.hidden&&storyHoldWasPlaying)video.pause();
+    if(storyAutoCloseTimer){clearTimeout(storyAutoCloseTimer);storyAutoCloseTimer=null;storyAutoCloseRemaining=Math.max(0,storyAutoCloseRemaining-(Date.now()-storyAutoCloseStartedAt));}
+    storyHoldActive=true;$('storyViewer')?.classList.add('story-holding');
+  }
+  function releaseStoryHold(){
+    if(!storyHoldActive)return;
+    storyHoldActive=false;$('storyViewer')?.classList.remove('story-holding');
+    const video=$('storyViewerVideo');
+    if(storyHoldWasPlaying&&video&&!video.hidden)video.play().catch(()=>{});
+    if(video?.hidden&&storyAutoCloseRemaining>0)startStoryAutoClose(storyAutoCloseRemaining);
+    storyHoldWasPlaying=false;
+  }
   function closeStory(){clearTimeout(storyAutoCloseTimer);storyAutoCloseTimer=null;const viewer=$('storyViewer');if(viewer){viewer.hidden=true;viewer.classList.remove('story-enter');const video=$('storyViewerVideo');if(video){video.pause();video.onended=null;video.removeAttribute('src');video.load();}document.body.classList.remove('story-open');}}
   function moveStory(step){const count=(data.stories||[]).length;if(count)openStory(activeStoryIndex+step);}
+  const storyCard=$('storyViewer')?.querySelector('.story-viewer-card');
+  if(storyCard){
+    storyCard.addEventListener('pointerdown',e=>{
+      if(e.target.closest('button')||e.target.closest('.story-bottom-bar'))return;
+      if(e.target===$('storyViewerImage')||e.target===$('storyViewerVideo')||e.target===$('storyViewerOverlay')||e.target.closest('.story-viewer-caption'))holdStory();
+    });
+    document.addEventListener('pointerup',releaseStoryHold);
+    document.addEventListener('pointercancel',releaseStoryHold);
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseStoryHold();});
+  }
   if($('storyClose'))$('storyClose').addEventListener('click',closeStory);
   if($('storyPrev'))$('storyPrev').addEventListener('click',()=>moveStory(-1));
   if($('storyNext'))$('storyNext').addEventListener('click',()=>moveStory(1));

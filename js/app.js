@@ -313,6 +313,7 @@
     return items.sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,20);
   }
   function readSeenNotifications(){try{return JSON.parse(localStorage.getItem(NOTIFICATION_SEEN_KEY)||'[]');}catch{return [];}}
+  function initializeNotificationBaseline(){try{if(localStorage.getItem(NOTIFICATION_SEEN_KEY)===null)saveSeenNotifications(notificationItems().map(item=>item.key));}catch{}}
   function saveSeenNotifications(keys){try{localStorage.setItem(NOTIFICATION_SEEN_KEY,JSON.stringify([...new Set(keys)]));}catch{}}
   function renderNotificationCenter(){
     const root=$('notificationCenterList');if(!root)return;
@@ -383,7 +384,7 @@
     watchRemoteData();
     if ($('adminNotice')) initAdminGate();
     loadRemoteData()
-      .then(() => render())
+      .then(() => { initializeNotificationBaseline(); render(); })
       .catch(error => console.warn('Не удалось обновить данные сайта:', error));
   }
   boot();

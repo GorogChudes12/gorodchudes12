@@ -1,85 +1,50 @@
-/* Real Liquid Glass: SVG displacement lens over live page content.
-   Uses @dazecoop/liquid-glass (MIT), with visible-surface activation
-   so off-screen cards do not keep expensive page copies alive. */
+/* Real Liquid Glass is intentionally limited to the bottom navigation only. */
 (() => {
   "use strict";
+  const SELECTOR = "nav.mobile-dock";
+  let lens = null;
+  let observer = null;
 
-  const SELECTOR = ".glass-panel, .glass, .admin-card, .analytics-card";
-  const active = new Map();
-  let observer;
-
-  function attachSurface(element) {
-    if (!window.LiquidGlass || active.has(element) || active.size >= 8) return;
-    if (!element.isConnected || element.closest("[hidden]")) return;
-
-    const style = getComputedStyle(element);
-    if (style.display === "none" || style.visibility === "hidden") return;
-
+  function attachDock(element) {
+    if (!window.LiquidGlass || lens || !element || !element.isConnected) return;
+    if (getComputedStyle(element).display === "none") return;
     try {
-      const lens = new LiquidGlass(document.body, {
+      lens = new LiquidGlass(document.body, {
         anchor: element,
         container: document.body,
-        throttle: 110,
-        refraction: 17,
-        frost: 1.2,
-        chroma: 0.12,
-        zoom: 1.035,
-        specular: 0.34,
-        fresnel: 0.26,
-        rim: 0.82,
-        brightness: 0.025,
-        saturation: 0.08,
-        tint: "rgba(255,255,255,0.055)"
+        throttle: 180,
+        refraction: 10,
+        frost: 0.8,
+        chroma: 0.06,
+        zoom: 1.015,
+        specular: 0.24,
+        fresnel: 0.18,
+        rim: 0.62,
+        brightness: 0.015,
+        saturation: 0.04,
+        tint: "rgba(255,255,255,0.04)"
       });
-      active.set(element, lens);
       element.dataset.realLiquidGlass = "true";
     } catch (error) {
-      console.warn("Liquid Glass could not be attached:", error);
+      console.warn("Liquid Glass dock could not be attached:", error);
     }
-  }
-
-  function detachSurface(element) {
-    const lens = active.get(element);
-    if (!lens) return;
-    try { lens.destroy(); } catch (error) {
-      console.warn("Liquid Glass cleanup failed:", error);
-    }
-    active.delete(element);
-    delete element.dataset.realLiquidGlass;
-  }
-
-  function scan(root) {
-    if (root instanceof Element && root.matches(SELECTOR)) observer.observe(root);
-    if (root.querySelectorAll) root.querySelectorAll(SELECTOR).forEach((element) => observer.observe(element));
   }
 
   function start() {
-    if (!window.LiquidGlass || !("IntersectionObserver" in window)) return;
-
-    observer = new IntersectionObserver((entries) => {
-      entries.forEach(({ target, isIntersecting }) => {
-        if (isIntersecting) attachSurface(target);
-        else detachSurface(target);
-      });
-    }, { rootMargin: "90px 0px", threshold: 0.01 });
-
-    scan(document);
-    const mutations = new MutationObserver((records) => {
-      records.forEach((record) => {
-        record.addedNodes.forEach((node) => {
-          if (node instanceof Element) scan(node);
-        });
-      });
-      // Drop detached elements and free their lens resources.
-      for (const element of active.keys()) {
-        if (!element.isConnected) detachSurface(element);
-      }
-    });
-    mutations.observe(document.body, { childList: true, subtree: true });
+    const dock = document.querySelector(SELECTOR);
+    if (!dock || !window.LiquidGlass) return;
+    if ("IntersectionObserver" in window) {
+      observer = new IntersectionObserver((entries) => {
+        if (entries.some(entry => entry.isIntersecting)) attachDock(dock);
+      }, { threshold: 0.01 });
+      observer.observe(dock);
+    } else {
+      attachDock(dock);
+    }
     window.addEventListener("pagehide", () => {
-      for (const element of [...active.keys()]) detachSurface(element);
-      observer.disconnect();
-      mutations.disconnect();
+      try { if (lens && typeof lens.destroy === "function") lens.destroy(); } catch (_) {}
+      lens = null;
+      observer?.disconnect();
     }, { once: true });
   }
 

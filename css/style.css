@@ -2452,3 +2452,23 @@ html body:has(.hero-section) main#home{
 html body:has(.hero-section) main#home>.section-shell{
   background:transparent!important;
 }
+
+
+/* Unified Liquid Glass dock lens — overrides legacy slot/highlight experiments. */
+@media(max-width:700px){
+ html body nav.mobile-dock.glass-panel{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:0!important;overflow:hidden!important;isolation:isolate!important;contain:layout paint!important}
+ html body nav.mobile-dock.glass-panel::before{
+  content:""!important;position:absolute!important;z-index:0!important;top:0!important;left:0!important;right:auto!important;bottom:auto!important;width:58px!important;height:48px!important;border-radius:999px!important;pointer-events:none!important;
+  transform:translate3d(var(--liquid-x,29px),var(--liquid-y,31px),0) translate(-50%,-50%)!important;
+  transition:transform .34s cubic-bezier(.2,.8,.2,1),width .25s ease,height .25s ease!important;
+  background:radial-gradient(ellipse at 30% 16%,rgba(255,255,255,.96),rgba(255,255,255,.55) 22%,rgba(255,255,255,.12) 58%,transparent 78%),radial-gradient(ellipse at 75% 85%,rgba(255,222,128,.25),transparent 65%),linear-gradient(145deg,rgba(255,255,255,.52),rgba(255,255,255,.18) 48%,rgba(255,255,255,.34))!important;
+  border:1px solid rgba(255,255,255,.88)!important;box-shadow:0 5px 16px rgba(89,72,29,.10),0 0 18px rgba(255,255,255,.38),inset 0 1.5px 1px rgba(255,255,255,.98),inset 0 -1px 2px rgba(183,151,76,.12)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(235%) brightness(1.06)!important;backdrop-filter:blur(18px) saturate(235%) brightness(1.06)!important;will-change:transform;
+ }
+ html body nav.mobile-dock.glass-panel:not(.dock-ready)::before{transition:none!important}
+ html body nav.mobile-dock.glass-panel .dock-link,html body nav.mobile-dock.glass-panel .dock-link.is-active{position:relative!important;z-index:1!important;flex:1 1 0!important;min-width:0!important;background:transparent!important;border-color:transparent!important;box-shadow:none!important;transform:none!important}
+ html body nav.mobile-dock.glass-panel .dock-link.is-active{color:#705313!important}
+ html body nav.mobile-dock.glass-panel .dock-link .dock-icon{transition:transform .28s ease,filter .28s ease!important}
+ html body nav.mobile-dock.glass-panel .dock-link.is-active .dock-icon{transform:scale(1.08)!important;filter:drop-shadow(0 1px 3px rgba(255,255,255,.95))!important}
+}
+@media(prefers-reduced-motion:reduce){html body nav.mobile-dock.glass-panel::before,html body nav.mobile-dock.glass-panel .dock-link .dock-icon{transition:none!important}}

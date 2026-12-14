@@ -185,7 +185,28 @@
     rail.querySelectorAll('[data-story-index]').forEach(button=>button.addEventListener('click',()=>openStory(Number(button.dataset.storyIndex))));
     loadStoryLikes();
   }
+  function setStoryDockHidden(hidden){
+    document.querySelectorAll('nav.mobile-dock').forEach(nav=>{
+      if(hidden){
+        if(nav.dataset.storyDockHidden!=='1'){
+          nav.dataset.storyDockDisplay=nav.style.getPropertyValue('display');
+          nav.dataset.storyDockPriority=nav.style.getPropertyPriority('display');
+          nav.dataset.storyDockHidden='1';
+        }
+        nav.style.setProperty('display','none','important');
+        nav.setAttribute('aria-hidden','true');
+      }else if(nav.dataset.storyDockHidden==='1'){
+        nav.style.removeProperty('display');
+        if(nav.dataset.storyDockDisplay)nav.style.setProperty('display',nav.dataset.storyDockDisplay,nav.dataset.storyDockPriority||'');
+        nav.removeAttribute('aria-hidden');
+        delete nav.dataset.storyDockHidden;
+        delete nav.dataset.storyDockDisplay;
+        delete nav.dataset.storyDockPriority;
+      }
+    });
+  }
   function openStory(index){
+    setStoryDockHidden(true);
     clearTimeout(storyAutoCloseTimer);storyAutoCloseTimer=null;storyAutoCloseRemaining=5000;storyAutoCloseStartedAt=0;storyHoldActive=false;
     const stories=sortedStories();
     if(!stories.length)return;
@@ -252,7 +273,7 @@
     if(video?.hidden&&storyAutoCloseRemaining>0)startStoryAutoClose(storyAutoCloseRemaining);
     storyHoldWasPlaying=false;
   }
-  function closeStory(){clearTimeout(storyAutoCloseTimer);storyAutoCloseTimer=null;const viewer=$('storyViewer');if(viewer){viewer.hidden=true;viewer.classList.remove('story-enter');const video=$('storyViewerVideo');if(video){video.pause();video.onended=null;video.removeAttribute('src');video.load();}document.body.classList.remove('story-open');}}
+  function closeStory(){clearTimeout(storyAutoCloseTimer);storyAutoCloseTimer=null;const viewer=$('storyViewer');if(viewer){viewer.hidden=true;viewer.classList.remove('story-enter');const video=$('storyViewerVideo');if(video){video.pause();video.onended=null;video.removeAttribute('src');video.load();}document.body.classList.remove('story-open');}setStoryDockHidden(false);}
   function moveStory(step){const count=(data.stories||[]).length;if(count)openStory(activeStoryIndex+step);}
   const storyCard=$('storyViewer')?.querySelector('.story-viewer-card');
   if(storyCard){

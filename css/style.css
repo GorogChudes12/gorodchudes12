@@ -2834,3 +2834,38 @@ html body .join-card{background:#fff!important;border:1px solid rgba(35,38,34,.1
     -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
   }
 }
+
+
+/* Restore the refraction filter only on the two intended glass surfaces. */
+@media(min-width:701px){
+ html body .site-header.glass-panel{
+  -webkit-backdrop-filter:blur(22px) saturate(175%)!important;
+  backdrop-filter:blur(22px) saturate(175%)!important;
+ }
+ @supports (backdrop-filter:url("#liquid-glass-distortion")){
+  html body .site-header.glass-panel{
+   -webkit-backdrop-filter:url("#liquid-glass-distortion") blur(22px) saturate(175%)!important;
+   backdrop-filter:url("#liquid-glass-distortion") blur(22px) saturate(175%)!important;
+  }
+ }
+}
+@media(max-width:700px){
+ html body nav.mobile-dock.glass-panel{
+  -webkit-backdrop-filter:blur(9px) saturate(165%)!important;
+  backdrop-filter:blur(9px) saturate(165%)!important;
+ }
+ html body nav.mobile-dock.glass-panel>.dock-lens{
+  -webkit-backdrop-filter:blur(7px) saturate(175%)!important;
+  backdrop-filter:blur(7px) saturate(175%)!important;
+ }
+ @supports (backdrop-filter:url("#liquid-glass-distortion")){
+  html body nav.mobile-dock.glass-panel{
+   -webkit-backdrop-filter:url("#liquid-glass-distortion") blur(9px) saturate(165%)!important;
+   backdrop-filter:url("#liquid-glass-distortion") blur(9px) saturate(165%)!important;
+  }
+  html body nav.mobile-dock.glass-panel>.dock-lens{
+   -webkit-backdrop-filter:url("#liquid-glass-distortion") blur(7px) saturate(175%)!important;
+   backdrop-filter:url("#liquid-glass-distortion") blur(7px) saturate(175%)!important;
+  }
+ }
+}

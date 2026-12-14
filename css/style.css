@@ -2344,3 +2344,36 @@ html body.faq-page nav.mobile-dock>.dock-link{
 }
 html body.ideas-page,
 html body.faq-page{padding-bottom:110px!important}
+
+
+/* Global navigation anchoring: keep the header and mobile dock fixed while scrolling */
+html body{
+  padding-top:100px!important;
+}
+html body .site-header{
+  position:fixed!important;
+  top:10px!important;
+  left:50%!important;
+  right:auto!important;
+  transform:translateX(-50%)!important;
+  width:min(1440px,calc(100% - 34px))!important;
+  margin:0!important;
+  z-index:1500!important;
+}
+@media(max-width:700px){
+  html body{padding-top:84px!important;padding-bottom:100px!important}
+  html body .site-header{
+    top:7px!important;
+    width:calc(100% - 22px)!important;
+  }
+  html body nav.mobile-dock{
+    position:fixed!important;
+    left:12px!important;
+    right:12px!important;
+    bottom:max(10px,env(safe-area-inset-bottom))!important;
+    top:auto!important;
+    z-index:1600!important;
+    display:flex!important;
+    transform:none!important;
+  }
+}

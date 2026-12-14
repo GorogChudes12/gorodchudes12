@@ -2717,3 +2717,14 @@ html body:has(.hero-section) .story-viewer{
 @media(min-width:701px){
  html body:has(.hero-section) .story-viewer{background:rgba(20,18,14,.88)!important}
 }
+
+
+/* Stories v71: hide pause on phones and let video progress show remaining duration. */
+@media(max-width:700px){
+ html body .story-viewer .story-pause-toggle{display:none!important}
+}
+html body .story-viewer.story-video-progress .story-progress span.is-active:after{
+ animation:none!important;
+ transform:scaleX(var(--story-video-remaining,1))!important;
+ transform-origin:left center!important;
+}

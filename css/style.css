@@ -1118,3 +1118,126 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none;filter:none}
   .mobile-dock.glass-panel .dock-link small{transition:color .25s ease;text-shadow:0 1px 3px rgba(255,255,255,.8)}
 }
 @media(prefers-reduced-motion:reduce){.mobile-dock.glass-panel::before{transition:none!important}}
+
+
+/* Liquid Glass refinement: clearer, more refractive, less frosted */
+body button{
+  border:1px solid rgba(255,255,255,.82)!important;
+  background:
+    linear-gradient(118deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.08) 34%,rgba(255,255,255,.20) 70%,rgba(255,255,255,.10) 100%)!important;
+  box-shadow:
+    0 8px 22px rgba(66,51,19,.10),
+    0 1px 2px rgba(255,255,255,.65),
+    inset 0 1.5px 0 rgba(255,255,255,.98),
+    inset 1px 0 0 rgba(255,255,255,.48),
+    inset -1px 0 0 rgba(255,255,255,.26),
+    inset 0 -1px 0 rgba(255,255,255,.45)!important;
+  -webkit-backdrop-filter:blur(11px) saturate(245%) brightness(1.08)!important;
+  backdrop-filter:blur(11px) saturate(245%) brightness(1.08)!important;
+}
+body button::before{
+  content:"";
+  position:absolute;
+  inset:1px;
+  z-index:0;
+  border-radius:inherit;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 18% 0%,rgba(255,255,255,.78),transparent 46%),
+    linear-gradient(112deg,rgba(255,255,255,.22),transparent 38%,rgba(255,255,255,.12) 76%,transparent);
+  opacity:.88;
+}
+body button>*{position:relative;z-index:1}
+body button:hover{
+  background:
+    linear-gradient(118deg,rgba(255,255,255,.48),rgba(255,255,255,.13) 40%,rgba(255,255,255,.26) 72%,rgba(255,255,255,.16))!important;
+  box-shadow:0 12px 28px rgba(66,51,19,.15),inset 0 1.5px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.55),0 0 16px rgba(255,255,255,.34)!important;
+}
+body button:active{
+  transform:scale(.965);
+  box-shadow:0 3px 10px rgba(66,51,19,.10),inset 0 2px 8px rgba(255,255,255,.55)!important;
+}
+body button.primary-button,body button.hero-primary,body .admin-tabs button.active{
+  background:linear-gradient(125deg,rgba(255,255,255,.56),rgba(235,211,137,.38) 48%,rgba(255,255,255,.20))!important;
+  color:#51421c!important;
+  border-color:rgba(255,255,255,.96)!important;
+}
+body button.soft-button{
+  background:linear-gradient(125deg,rgba(255,255,255,.52),rgba(246,227,169,.25) 55%,rgba(255,255,255,.16))!important;
+}
+body button.danger-button{
+  background:linear-gradient(125deg,rgba(255,255,255,.48),rgba(237,190,177,.30) 55%,rgba(255,255,255,.14))!important;
+  color:#914a3c!important;
+}
+body .mobile-dock.glass-panel{
+  background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.045) 48%,rgba(255,255,255,.13))!important;
+  border-color:rgba(255,255,255,.94)!important;
+  box-shadow:0 18px 48px rgba(40,35,23,.16),inset 0 1.5px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(255,255,255,.48)!important;
+  -webkit-backdrop-filter:blur(13px) saturate(260%) brightness(1.10)!important;
+  backdrop-filter:blur(13px) saturate(260%) brightness(1.10)!important;
+}
+@media(max-width:700px){
+  body .mobile-dock.glass-panel::before{
+    inset:5px auto 5px 5px;
+    width:calc((100% - 10px)/var(--dock-count));
+    opacity:1;
+    background:
+      radial-gradient(ellipse at 28% 0%,rgba(255,255,255,.88),transparent 54%),
+      linear-gradient(135deg,rgba(255,255,255,.42),rgba(255,255,255,.09) 48%,rgba(255,255,255,.28));
+    border:1px solid rgba(255,255,255,.96);
+    box-shadow:0 5px 18px rgba(52,43,22,.10),0 0 22px rgba(255,255,255,.42),inset 0 1.5px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.7);
+    -webkit-backdrop-filter:blur(8px) saturate(280%);
+    backdrop-filter:blur(8px) saturate(280%);
+  }
+  body .mobile-dock.glass-panel .dock-link.is-active{
+    background:transparent!important;
+    box-shadow:none!important;
+  }
+}
+
+/* Admin category switcher becomes a fixed glass dock on phones */
+@media(max-width:700px){
+  body.admin-page .admin-tabs{
+    position:fixed!important;
+    z-index:1200!important;
+    left:10px!important;
+    right:10px!important;
+    bottom:max(9px,env(safe-area-inset-bottom))!important;
+    top:auto!important;
+    width:auto!important;
+    max-width:none!important;
+    display:flex!important;
+    flex-wrap:nowrap!important;
+    gap:7px!important;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+    padding:9px!important;
+    margin:0!important;
+    border:1px solid rgba(255,255,255,.92)!important;
+    border-radius:23px!important;
+    background:linear-gradient(130deg,rgba(255,255,255,.26),rgba(255,255,255,.075) 55%,rgba(255,255,255,.18))!important;
+    box-shadow:0 16px 42px rgba(40,35,23,.17),inset 0 1.5px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(255,255,255,.45)!important;
+    -webkit-backdrop-filter:blur(14px) saturate(250%) brightness(1.08)!important;
+    backdrop-filter:blur(14px) saturate(250%) brightness(1.08)!important;
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+  }
+  body.admin-page .admin-tabs::-webkit-scrollbar{display:none}
+  body.admin-page .admin-tabs button{
+    flex:0 0 auto!important;
+    min-height:45px;
+    min-width:max-content;
+    padding:11px 15px!important;
+    border-radius:15px!important;
+    font-size:10px!important;
+    white-space:nowrap;
+    scroll-snap-align:center;
+  }
+  body.admin-page .admin-tabs button.active{
+    background:linear-gradient(135deg,rgba(255,255,255,.68),rgba(236,214,151,.32) 60%,rgba(255,255,255,.22))!important;
+    border-color:rgba(255,255,255,.98)!important;
+    box-shadow:0 5px 16px rgba(65,49,15,.10),inset 0 1.5px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.55)!important;
+  }
+  body.admin-page .admin-main{padding-bottom:100px}
+  body.admin-page #adminWorkspace .site-footer{padding-bottom:88px}
+}

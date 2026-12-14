@@ -1549,3 +1549,30 @@ body .soft-button::before,body .soft-button::after,body .hero-primary::before,bo
  content:none!important;display:none!important;
 }
 body button:not(.primary-button):not(.danger-button):not(.hero-primary){background-image:none}
+
+/* Stories: completely transparent controls and story bubbles */
+body:has(.hero-section) .story-bubble,
+body:has(.hero-section) .story-bubble:hover,
+body:has(.hero-section) .story-bubble:focus,
+body:has(.hero-section) .story-bubble:active{
+ background:transparent!important;background-color:transparent!important;
+ background-image:none!important;border:0!important;outline-offset:4px;
+ box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+body:has(.hero-section) .story-bubble::before,
+body:has(.hero-section) .story-bubble::after{display:none!important;content:none!important}
+body:has(.hero-section) .story-ring{
+ box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+body:has(.hero-section) .story-like-button,
+body:has(.hero-section) .story-like-button:hover,
+body:has(.hero-section) .story-like-button:active,
+body:has(.hero-section) .story-arrow,
+body:has(.hero-section) .story-close,
+body:has(.hero-section) .story-sound-toggle{
+ background:transparent!important;background-color:transparent!important;
+ background-image:none!important;border:0!important;outline-offset:3px;
+ box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+body:has(.hero-section) .story-like-row{background:transparent!important;box-shadow:none!important;border:0!important}
+body:has(.hero-section) .story-like-button.is-liked{background:transparent!important;border:0!important;color:#ff365f!important}

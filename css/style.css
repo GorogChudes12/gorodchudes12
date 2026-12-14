@@ -1835,3 +1835,20 @@ html body .story-viewer .story-viewer-card .story-pause-toggle svg{width:23px!im
  html body .story-viewer .story-prev,
  html body .story-viewer .story-next{display:none!important}
 }
+
+
+/* Desktop stories: place controls just above the progress strip, aligned to the actual media card height */
+@media(min-width:701px){
+ html body .story-viewer .story-viewer-card .story-topbar{
+  position:fixed!important;
+  top:calc(50% - min(690px,76dvh)/2 - 60px)!important;
+  left:50%!important;right:auto!important;
+  transform:translateX(-50%)!important;
+  width:min(390px,calc(100vw - 220px))!important;
+  height:38px!important;
+  padding:0 4px!important;
+  display:flex!important;align-items:center!important;gap:4px!important;
+  z-index:1100!important;box-sizing:border-box!important;
+ }
+ html body .story-viewer .story-viewer-card .story-author{flex:1 1 auto!important;min-width:0!important}
+}

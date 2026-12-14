@@ -461,6 +461,7 @@
     document.querySelectorAll('[data-tab]').forEach(button=>button.addEventListener('click',()=>{
       document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b===button));
       document.querySelectorAll('.admin-tab').forEach(panel=>panel.hidden=panel.id!=='tab-'+button.dataset.tab);
+      button.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
     }));
     const enableAdminIdeaPush=$('enableAdminIdeaPush');
     if(enableAdminIdeaPush)enableAdminIdeaPush.addEventListener('click',async()=>{

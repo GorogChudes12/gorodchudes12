@@ -849,68 +849,68 @@
 })();
 
 
-// Mobile dock: position a lightweight glass lens precisely under the active icon.
+// Mobile dock: keep the Liquid Glass lens centered on the active icon.
 (()=>{
   const initGlassDock=()=>{
-    document.querySelectorAll('.mobile-dock').forEach(dock=>{
-      if(dock.dataset.glassDockInit==='1')return;
-      dock.dataset.glassDockInit='1';
+    document.querySelectorAll('nav.mobile-dock').forEach(dock=>{
+      if(dock.dataset.glassDockInit==='2')return;
+      dock.dataset.glassDockInit='2';
       const links=[...dock.querySelectorAll('.dock-link')];
       if(!links.length)return;
-      let activeLink=null;
-      let resizeFrame=0;
+      let activeLink=links.find(link=>link.classList.contains('is-active'))||links[0];
+      let frame=0;
       const placeLens=()=>{
-        if(!activeLink)return;
-        const dockRect=dock.getBoundingClientRect();
+        if(!activeLink||!dock.isConnected)return;
         const icon=activeLink.querySelector('.dock-icon')||activeLink;
+        const dockRect=dock.getBoundingClientRect();
         const iconRect=icon.getBoundingClientRect();
-        const lensWidth=Math.max(46,Math.min(60,iconRect.width+16));
-        const lensHeight=Math.max(42,Math.min(54,iconRect.height+16));
-        const centerX=iconRect.left-dockRect.left+iconRect.width/2;
-        const centerY=iconRect.top-dockRect.top+iconRect.height/2;
-        dock.style.setProperty('--dock-x',Math.round(centerX-lensWidth/2)+'px');
-        dock.style.setProperty('--dock-y',Math.round(centerY-lensHeight/2)+'px');
-        dock.style.setProperty('--dock-lens-width',Math.round(lensWidth)+'px');
-        dock.style.setProperty('--dock-lens-height',Math.round(lensHeight)+'px');
+        const width=Math.max(46,Math.min(60,iconRect.width+16));
+        const height=Math.max(42,Math.min(54,iconRect.height+16));
+        const x=iconRect.left-dockRect.left+iconRect.width/2-width/2;
+        const y=iconRect.top-dockRect.top+iconRect.height/2-height/2;
+        dock.style.setProperty('--dock-x',Math.round(x)+'px');
+        dock.style.setProperty('--dock-y',Math.round(y)+'px');
+        dock.style.setProperty('--dock-lens-width',Math.round(width)+'px');
+        dock.style.setProperty('--dock-lens-height',Math.round(height)+'px');
       };
       const setActive=link=>{
-        if(!links.includes(link))return;
+        if(!link||!links.includes(link))return;
         activeLink=link;
         links.forEach(item=>item.classList.toggle('is-active',item===link));
         placeLens();
       };
-      setActive(links.find(link=>link.classList.contains('is-active'))||links[0]);
-      requestAnimationFrame(()=>{
-        placeLens();
-        dock.classList.add('dock-ready');
+      links.forEach(link=>{
+        link.addEventListener('pointerdown',()=>setActive(link),{passive:true});
+        link.addEventListener('click',()=>setActive(link),{passive:true});
       });
-      links.forEach(link=>link.addEventListener('click',()=>setActive(link),{passive:true}));
-      window.addEventListener('resize',()=>{
-        if(resizeFrame)return;
-        resizeFrame=requestAnimationFrame(()=>{
-          resizeFrame=0;
-          placeLens();
+      const updateFromScroll=()=>{
+        if(frame)return;
+        frame=requestAnimationFrame(()=>{
+          frame=0;
+          const marker=window.innerHeight*.38;
+          let best=null,bestDistance=Infinity;
+          links.forEach(link=>{
+            const href=link.getAttribute('href')||'';
+            if(!href.startsWith('#'))return;
+            let section=null;
+            try{section=href==='#home'?(document.querySelector('.hero-section')||document.querySelector('#home')):document.querySelector(href)}catch{}
+            if(!section)return;
+            const rect=section.getBoundingClientRect();
+            const distance=marker<rect.top?rect.top-marker:marker>rect.bottom?marker-rect.bottom:0;
+            if(distance<bestDistance){bestDistance=distance;best=link}
+          });
+          if(best)setActive(best);
+          else placeLens();
         });
-      },{passive:true});
-      const sectionForLink=link=>{
-        const href=link.getAttribute('href')||'';
-        if(href==='#home')return document.querySelector('.hero-section')||document.querySelector('#home');
-        if(!href.startsWith('#'))return null;
-        try{return document.querySelector(href)}catch{return null}
       };
-      const observed=links.map(link=>({link,section:sectionForLink(link)})).filter(item=>item.section);
-      if('IntersectionObserver' in window&&observed.length){
-        const observer=new IntersectionObserver(entries=>{
-          let best=null;
-          for(const entry of entries){
-            if(!entry.isIntersecting)continue;
-            if(!best||entry.intersectionRatio>best.intersectionRatio)best=entry;
-          }
-          if(!best)return;
-          const current=observed.find(item=>item.section===best.target);
-          if(current&&current.link!==activeLink)setActive(current.link);
-        },{rootMargin:'-32% 0px -52% 0px',threshold:[0,.15,.35,.55]});
-        observed.forEach(item=>observer.observe(item.section));
+      setActive(activeLink);
+      requestAnimationFrame(()=>{placeLens();dock.classList.add('dock-ready')});
+      window.addEventListener('scroll',updateFromScroll,{passive:true});
+      window.addEventListener('resize',updateFromScroll,{passive:true});
+      if('ResizeObserver'in window){
+        const ro=new ResizeObserver(()=>placeLens());
+        ro.observe(dock);
+        links.forEach(link=>{const icon=link.querySelector('.dock-icon');if(icon)ro.observe(icon)});
       }
     });
   };

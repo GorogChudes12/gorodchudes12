@@ -203,12 +203,11 @@
     const storyDate=story.created_at?new Date(story.created_at):null;
     const age=storyDate&&!Number.isNaN(storyDate.getTime())?(()=>{const mins=Math.max(0,Math.floor((Date.now()-storyDate.getTime())/60000));return mins<1?'только что':mins<60?mins+' мин. назад':mins<1440?Math.floor(mins/60)+' ч. назад':Math.floor(mins/1440)+' дн. назад';})():'';
     $('storyViewerDate').textContent=age;
-    const avatar=$('storyViewerAvatar');if(avatar)avatar.src=story.image_url||'';
     const overlay=$('storyViewerOverlay'),overlayData=story.overlay||{};
     if(overlay){overlay.textContent=overlayData.text||'';overlay.hidden=!overlayData.text;}
     const description=$('storyViewerDescription');
     if(description){description.textContent=overlayData.text||'';description.hidden=!overlayData.text;}
-    const sound=$('storySoundToggle');if(sound){sound.hidden=story.media_type!=='video';sound.textContent=video?.muted?'◖':'◖))';sound.setAttribute('aria-label',video?.muted?'Включить звук':'Выключить звук');}
+    const sound=$('storySoundToggle');if(sound){sound.hidden=story.media_type!=='video';sound.innerHTML=video?.muted?'<svg class="sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m16 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>':'<svg class="sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 9a5 5 0 0 1 0 6M18.5 6.5a8.5 8.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';sound.setAttribute('aria-label',video?.muted?'Включить звук':'Выключить звук');}
     $('storyProgress').innerHTML=stories.map((s,i)=>`<span class="${i<activeStoryIndex?'is-past':i===activeStoryIndex?'is-active':''}"></span>`).join('');
     updateStoryLikeUI();
     viewer.hidden=false;viewer.classList.remove('story-enter');void viewer.offsetWidth;viewer.classList.add('story-enter');document.body.classList.add('story-open');
@@ -218,7 +217,7 @@
   if($('storySoundToggle'))$('storySoundToggle').addEventListener('click',()=>{
     const video=$('storyViewerVideo');if(!video)return;
     video.muted=!video.muted;
-    const button=$('storySoundToggle');button.textContent=video.muted?'◖×':'◖))';
+    const button=$('storySoundToggle');button.innerHTML=video.muted?'<svg class="sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m16 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>':'<svg class="sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 9a5 5 0 0 1 0 6M18.5 6.5a8.5 8.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
     button.setAttribute('aria-label',video.muted?'Включить звук':'Выключить звук');
   });
   function closeStory(){clearTimeout(storyAutoCloseTimer);storyAutoCloseTimer=null;const viewer=$('storyViewer');if(viewer){viewer.hidden=true;viewer.classList.remove('story-enter');const video=$('storyViewerVideo');if(video){video.pause();video.onended=null;video.removeAttribute('src');video.load();}document.body.classList.remove('story-open');}}

@@ -171,6 +171,17 @@
   if(!els.length||typeof window.html2canvas!=='function')return;
   renderers=els.map(makeRenderer).filter(Boolean);
   if(!renderers.length)return;
+  const attachOpenMenu=()=>{
+   if(!mobile.matches)return;
+   document.querySelectorAll('.site-header .main-nav.open').forEach(el=>{
+    if(!renderers.some(x=>x.target===el)){
+     const renderer=makeRenderer(el);
+     if(renderer){renderers.push(renderer);scheduleCapture();}
+    }
+   });
+  };
+  const menuObserver=new MutationObserver(attachOpenMenu);
+  document.querySelectorAll('.site-header .main-nav').forEach(el=>menuObserver.observe(el,{attributes:true,attributeFilter:['class']}));
   capture();
   if(!raf)raf=requestAnimationFrame(draw);
   window.addEventListener('scroll',scheduleCapture,{passive:true});

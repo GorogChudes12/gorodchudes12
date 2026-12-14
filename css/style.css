@@ -2141,3 +2141,20 @@ html body #pushInvite .push-invite-close{
  html body #pushInvite .push-invite-actions #enablePush{min-height:38px!important}
 }
 @media(prefers-reduced-motion:reduce){html body #pushInvite.push-invite{animation:none!important}}
+
+
+/* Stories controls: raise every control by exactly 5 mm (about 19 CSS px) */
+body:has(.hero-section) .story-topbar{
+ top:calc(max(10px,env(safe-area-inset-top)) - 4px)!important;
+}
+body:has(.hero-section) .story-bottom-bar{
+ bottom:calc(max(22px,env(safe-area-inset-bottom)) + 19px)!important;
+}
+body:has(.hero-section) .story-arrow{
+ top:calc(50% - 19px)!important;
+}
+@media(min-width:701px){
+ body:has(.hero-section) .story-topbar{top:-85px!important}
+ body:has(.hero-section) .story-bottom-bar{bottom:-39px!important}
+ body:has(.hero-section) .story-arrow{top:calc(50% - 19px)!important}
+}

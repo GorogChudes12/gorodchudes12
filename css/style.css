@@ -2731,3 +2731,36 @@ html body .story-viewer.story-video-progress .story-progress span.is-active:afte
 
 /* Story video remaining-time indicator: drain from left to right. */
 html body .story-viewer.story-video-progress .story-progress span.is-active:after{transform-origin:right center!important}
+
+/* PERFORMANCE: Liquid Glass is limited to the bottom navigation. */
+html body :not(nav.mobile-dock):not(nav.mobile-dock *) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+@media (max-width: 1100px) {
+  html body nav.mobile-dock.glass-panel {
+    background: linear-gradient(140deg, rgba(255,255,255,.62), rgba(255,255,255,.30) 55%, rgba(255,248,220,.42)) !important;
+    border: 1px solid rgba(255,255,255,.92) !important;
+    box-shadow: 0 10px 26px rgba(58,45,17,.11), inset 0 1px 0 rgba(255,255,255,.98), inset 0 -1px 0 rgba(255,255,255,.35) !important;
+    -webkit-backdrop-filter: blur(9px) saturate(165%) !important;
+    backdrop-filter: blur(9px) saturate(165%) !important;
+    contain: layout paint !important;
+  }
+  html body nav.mobile-dock.glass-panel > .dock-lens {
+    background:
+      radial-gradient(ellipse 78% 52% at 25% 7%, rgba(255,255,255,.98), rgba(255,255,255,.52) 38%, transparent 100%),
+      radial-gradient(ellipse 72% 82% at 82% 100%, rgba(255,220,130,.26), transparent 72%),
+      linear-gradient(145deg, rgba(255,255,255,.48), rgba(255,255,255,.14) 50%, rgba(255,255,255,.36)) !important;
+    border: 1px solid rgba(255,255,255,.94) !important;
+    box-shadow: 0 5px 15px rgba(58,45,17,.10), 0 0 12px rgba(255,255,255,.28),
+      inset 0 1.5px 1px rgba(255,255,255,1), inset 0 -1px 2px rgba(167,133,52,.14) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    will-change: transform;
+    transition: transform .24s cubic-bezier(.2,.8,.2,1), opacity .12s ease !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body nav.mobile-dock.glass-panel > .dock-lens { transition: none !important; }
+}
+

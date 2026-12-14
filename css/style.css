@@ -2413,7 +2413,7 @@ html body .site-header{
     bottom:auto!important;
     left:0!important;
     right:auto!important;
-    width:54px!important;
+    width:var(--dock-lens-width,54px)!important;
     height:46px!important;
     border-radius:17px!important;
     pointer-events:none!important;

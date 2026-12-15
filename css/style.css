@@ -3243,3 +3243,26 @@ html body #pushInvite .push-invite-close{
  html body #pushInvite .push-invite-copy small{font-size:9px!important;letter-spacing:.015em!important}
  html body #pushInvite .push-invite-actions #enablePush{min-height:36px!important;min-width:104px!important}
 }
+
+
+/* v91 — complete Apple-inspired minimalist visual system. No Liquid Glass anywhere. */
+:root{--apple-ink:#1d1d1f;--apple-secondary:#6e6e73;--apple-line:#e8e8ed;--apple-surface:#f5f5f7;--apple-yellow:#ddbB55}
+html{scroll-behavior:smooth}
+body{color:var(--apple-ink)!important;background:#fff!important;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html body *,html body *::before,html body *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body .glass-panel,html body [class*="glass-"],html body .site-header,html body nav.mobile-dock,html body .site-header .main-nav.open,html body .notification-center,html body .site-search-dialog,html body .push-invite,html body .admin-login-card,html body .join-card,html body .feature-card,html body .person-card,html body .committee-card,html body .project-card,html body .gallery-item,html body .faq-item,html body .update-item,html body .faq-hero{background:#fff!important;background-image:none!important;border:1px solid var(--apple-line)!important;box-shadow:none!important;text-shadow:none!important}
+html body .site-header{border-radius:0!important;border-top:0!important;border-left:0!important;border-right:0!important}
+html body nav.mobile-dock{background:rgba(255,255,255,.98)!important;border:1px solid var(--apple-line)!important;border-radius:22px!important;box-shadow:0 4px 18px rgba(0,0,0,.07)!important}
+html body nav.mobile-dock>.dock-link.is-active{background:#f5f5f7!important;border-color:transparent!important;color:#1d1d1f!important}
+html body nav.mobile-dock>.dock-link.is-active .dock-icon{color:#b18a25!important}
+html body .site-header .main-nav.open{background:#fff!important;border:1px solid var(--apple-line)!important;border-radius:18px!important;box-shadow:0 12px 30px rgba(0,0,0,.08)!important}
+html body .feature-card,html body .person-card,html body .committee-card,html body .project-card,html body .gallery-item,html body .faq-item,html body .update-item{border-radius:20px!important}
+html body button,html body input,html body select,html body textarea,html body .hero-primary,html body .primary-button,html body .soft-button,html body .danger-button{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;text-shadow:none!important}
+html body button::before,html body button::after,html body .glass-panel::before,html body .glass-panel::after,html body [class*="glass-"]::before,html body [class*="glass-"]::after{content:none!important;display:none!important}
+html body .push-invite{background:#fff!important;border:1px solid var(--apple-line)!important;border-radius:20px!important;box-shadow:0 10px 35px rgba(0,0,0,.12)!important}
+html body .push-invite-icon{background:#f5f5f7!important;color:#b18a25!important;box-shadow:none!important}
+html body .section-heading p,html body .eyebrow,html body .feature-card p,html body .person-card p,html body .project-card p,html body .faq-item p{color:var(--apple-secondary)}
+html body .section-shell{padding-top:clamp(54px,8vw,104px);padding-bottom:clamp(54px,8vw,104px)}
+html body h1,html body h2,html body h3{letter-spacing:-.035em}
+html body a,html body button{-webkit-tap-highlight-color:transparent}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}html body *,html body *::before,html body *::after{animation:none!important;transition:none!important}}

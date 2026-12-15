@@ -3258,7 +3258,7 @@ html body nav.mobile-dock>.dock-link.is-active .dock-icon{color:#b18a25!importan
 html body .site-header .main-nav.open{background:#fff!important;border:1px solid var(--apple-line)!important;border-radius:18px!important;box-shadow:0 12px 30px rgba(0,0,0,.08)!important}
 html body .feature-card,html body .person-card,html body .committee-card,html body .project-card,html body .gallery-item,html body .faq-item,html body .update-item{border-radius:20px!important}
 html body button,html body input,html body select,html body textarea,html body .hero-primary,html body .primary-button,html body .soft-button,html body .danger-button{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;text-shadow:none!important}
-html body button::before,html body button::after,html body .glass-panel::before,html body .glass-panel::after,html body [class*="glass-"]::before,html body [class*="glass-"]::after{content:none!important;display:none!important}
+html body .glass-panel::before,html body .glass-panel::after,html body [class*="glass-"]::before,html body [class*="glass-"]::after{content:none!important;display:none!important}
 html body .push-invite{background:#fff!important;border:1px solid var(--apple-line)!important;border-radius:20px!important;box-shadow:0 10px 35px rgba(0,0,0,.12)!important}
 html body .push-invite-icon{background:#f5f5f7!important;color:#b18a25!important;box-shadow:none!important}
 html body .section-heading p,html body .eyebrow,html body .feature-card p,html body .person-card p,html body .project-card p,html body .faq-item p{color:var(--apple-secondary)}

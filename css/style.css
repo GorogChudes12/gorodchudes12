@@ -3266,3 +3266,72 @@ html body .section-shell{padding-top:clamp(54px,8vw,104px);padding-bottom:clamp(
 html body h1,html body h2,html body h3{letter-spacing:-.035em}
 html body a,html body button{-webkit-tap-highlight-color:transparent}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}html body *,html body *::before,html body *::after{animation:none!important;transition:none!important}}
+
+
+/* v92 — restore the warm yellow identity while keeping the clean matte layout. */
+:root{
+ --apple-yellow:#ddbB55;
+ --apple-cream:#fffdf5;
+ --apple-pale:#fbf5e5;
+ --apple-gold:#c9a64a;
+ --apple-line:#eee5cf;
+}
+html body{background:var(--apple-cream)!important;color:#383329!important}
+html body main,
+html body .page-content{background:transparent}
+html body .site-header{background:rgba(255,253,245,.98)!important;border-bottom:1px solid #eee5cf!important}
+html body .main-nav.open{background:#fffdf5!important}
+html body .feature-card,
+html body .person-card,
+html body .committee-card,
+html body .project-card,
+html body .gallery-item,
+html body .faq-item,
+html body .update-item,
+html body .faq-hero,
+html body .notification-center,
+html body .site-search-dialog,
+html body .admin-login-card,
+html body .join-card{
+ background:#fffdf7!important;
+ border-color:#eee5cf!important;
+}
+html body .hero-section,
+html body .join-section{
+ background:linear-gradient(112deg,#e7cc7b 0%,#f0dfae 52%,#fff8df 100%)!important;
+}
+html body .stories-section{
+ background:linear-gradient(112deg,#f7d63f 0%,#f4c51d 58%,#ffe89a 100%)!important;
+}
+html body .section-shell:nth-of-type(even){
+ background:#fffaf0;
+}
+html body .hero-primary,
+html body .primary-button,
+html body .join-max,
+html body .menu-toggle{
+ background:#ddbb55!important;
+ color:#383329!important;
+ border-color:#ddbb55!important;
+}
+html body .soft-button,
+html body .admin-tabs button,
+html body .count-pill,
+html body .status-pill,
+html body .idea-status{
+ background:#f2e6bf!important;
+ color:#665333!important;
+ border-color:#e4d3a0!important;
+}
+html body .push-invite-icon,
+html body .join-status-mark,
+html body .admin-notice,
+html body .storage-warning{
+ background:#f6ebcb!important;
+ color:#665333!important;
+ border-color:#e4d3a0!important;
+}
+html body nav.mobile-dock{background:#fffdf7!important;border-color:#eee5cf!important}
+html body nav.mobile-dock>.dock-link.is-active{background:#fff1b8!important;color:#5e4b1d!important}
+html body nav.mobile-dock>.dock-link.is-active .dock-icon{color:#9a7415!important}
+html body a{ text-decoration-color:rgba(177,138,37,.45) }

@@ -13,39 +13,29 @@
  uniform float t;
  uniform vec2 pointer;
  uniform vec2 size;
- float sat(float x){return clamp(x,0.,1.);}
- float line(float d,float w){return 1.-smoothstep(w,w*2.2,abs(d));}
+ float soft(float d,float w){return 1.0-smoothstep(w,w*2.0,abs(d));}
  void main(){
   vec2 p=uv;
-  vec2 q=(p-.5)*vec2(size.x/size.y,1.);
-  float tm=t*.42;
-  float edge=min(min(p.x,1.-p.x),min(p.y,1.-p.y));
-  float fresnel=pow(1.-smoothstep(0.,.16,edge),2.1);
-  float corner=exp(-length((abs(p-.5)-vec2(.5))*vec2(1.0,1.8))*18.);
-  float wave1=sin((p.x*2.1+p.y*.85)*7.0+tm*1.35);
-  float wave2=sin((p.x*.72-p.y*1.8)*10.0-tm*.92);
-  float wave3=sin((p.x*1.15+p.y*1.7)*15.0+tm*.68);
-  float caustic=pow(sat(.5+.5*sin(wave1+wave2*.55+wave3*.22)),7.0);
-  float ribbon1=line(p.y-(.18+.055*sin(p.x*5.2+tm)),.018);
-  float ribbon2=line(p.y-(.77+.075*sin(p.x*4.4-tm*.8)),.012);
-  float diagonal=line(p.y-(.34+.23*p.x+.045*sin(p.x*8.0+tm*1.2)),.009);
-  float sweep=line(p.x-(mod(t*.075,1.5)-.25),.012);
-  float px=length((p-pointer)*vec2(size.x/size.y,1.));
-  float pointerLight=exp(-px*px*9.);
-  float rimWhite=fresnel*.78+corner*.26;
-  float glassGlow=caustic*.22+ribbon1*.25+ribbon2*.2+diagonal*.17+sweep*.14+pointerLight*.17;
-  vec3 warm=vec3(1.0,.79,.38);
-  vec3 ice=vec3(.78,.91,1.0);
-  vec3 pearl=vec3(1.0,.985,.91);
-  vec3 color=mix(warm,pearl,sat(p.y*.82+.16));
-  color=mix(color,ice,sat(ribbon1*.38+diagonal*.25+pointerLight*.16));
-  color+=vec3(1.0,.97,.82)*rimWhite*.8;
-  color+=vec3(.26,.31,.38)*fresnel*.22;
-  color+=vec3(.32,.23,.09)*caustic*.38;
-  float alpha=sat(.10+fresnel*.30+glassGlow*.55+corner*.12);
-  gl_FragColor=vec4(color,alpha);
+  vec2 aspect=vec2(size.x/max(size.y,1.0),1.0);
+  vec2 q=(p-.5)*aspect;
+  float edge=min(min(p.x,1.0-p.x),min(p.y,1.0-p.y));
+  float rim=1.0-smoothstep(0.0,.085,edge);
+  float top=exp(-pow((p.y-.035)*13.0,2.0));
+  float bottom=exp(-pow((p.y-.985)*22.0,2.0));
+  float sweepX=fract(t*.035);
+  float sweep=exp(-pow((p.x-sweepX)*18.0,2.0))*.16;
+  float arc=soft(p.y-(.22+.025*sin(p.x*3.14159+t*.18)),.035);
+  float pointerDist=length((p-pointer)*aspect);
+  float lens=exp(-pointerDist*pointerDist*16.0);
+  vec3 pearl=vec3(1.0,.985,.94);
+  vec3 warm=vec3(1.0,.88,.66);
+  vec3 tint=mix(pearl,warm,.16+top*.12);
+  tint=mix(tint,vec3(.88,.94,1.0),lens*.12);
+  float alpha=.035+rim*.18+top*.11+bottom*.045+arc*.025+sweep+ lens*.045;
+  vec3 highlight=vec3(1.0,.995,.96)*(rim*.42+top*.42+bottom*.16+arc*.09+sweep*.55+lens*.18);
+  gl_FragColor=vec4(tint+highlight,clamp(alpha,0.0,.42));
  }
- `;;
+ `;;;
  function shader(gl,type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
  targets.forEach(header=>{
   try{

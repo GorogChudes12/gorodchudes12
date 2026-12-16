@@ -4036,3 +4036,43 @@ html body:has(.hero-section) .hero-section .hero-copy{
   background:linear-gradient(to bottom,#ffe28a 0,#ffe28a 1180px,#fff0b8 1360px,#fff 1580px,#fff 100%)!important;
  }
 }
+
+
+/* v114 — keep yellow only in the hero/stories area; everything from "Наша команда" down is white. */
+html body:has(.hero-section){
+  background:#fff!important;
+  background-image:none!important;
+  background-color:#fff!important;
+}
+#liquid-glass-backdrop{
+  background:#fff!important;
+  background-image:none!important;
+}
+html body:has(.hero-section) main#home{
+  background:#fff!important;
+  background-image:none!important;
+}
+html body:has(.hero-section) .hero-section{
+  background:linear-gradient(112deg,#f7d63f 0%,#f4c51d 58%,#ffe89a 100%)!important;
+  background-color:#f7d63f!important;
+}
+html body:has(.hero-section) .hero-section .hero-copy,
+html body:has(.hero-section) .hero-section .stories-section{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+}
+html body:has(.hero-section) #team,
+html body:has(.hero-section) #committeesSection,
+html body:has(.hero-section) #projects,
+html body:has(.hero-section) #gallery,
+html body:has(.hero-section) .site-footer{
+  background:#fff!important;
+  background-color:#fff!important;
+  background-image:none!important;
+}
+html body:has(.hero-section) .section-shell{
+  background:#fff!important;
+  background-color:#fff!important;
+  background-image:none!important;
+}

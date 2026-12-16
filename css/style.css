@@ -4261,3 +4261,59 @@ html body .gallery-lightbox .gallery-lightbox-next{
   html body .gallery-lightbox .gallery-lightbox-prev{left:22px!important}
   html body .gallery-lightbox .gallery-lightbox-next{right:22px!important}
 }
+
+
+/* v120 — gallery controls match the hand-drawn reference: side arrows and a clean top-right close. */
+html body .gallery-lightbox .gallery-lightbox-prev,
+html body .gallery-lightbox .gallery-lightbox-next{
+  top:50%!important;
+  bottom:auto!important;
+  transform:translateY(-50%)!important;
+  width:76px!important;
+  height:88px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  color:#fff!important;
+  font-size:88px!important;
+  font-weight:300!important;
+  line-height:1!important;
+  text-shadow:0 2px 14px rgba(0,0,0,.32)!important;
+}
+html body .gallery-lightbox .gallery-lightbox-prev{left:16.5vw!important;right:auto!important}
+html body .gallery-lightbox .gallery-lightbox-next{right:14.5vw!important;left:auto!important}
+html body .gallery-lightbox .gallery-lightbox-close{
+  top:14vh!important;
+  right:15.5vw!important;
+  left:auto!important;
+  bottom:auto!important;
+  width:76px!important;
+  height:76px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  color:#fff!important;
+  font-size:76px!important;
+  font-weight:300!important;
+  line-height:1!important;
+  text-shadow:0 2px 14px rgba(0,0,0,.32)!important;
+}
+@media(max-width:900px){
+  html body .gallery-lightbox .gallery-lightbox-prev{left:3vw!important}
+  html body .gallery-lightbox .gallery-lightbox-next{right:3vw!important}
+  html body .gallery-lightbox .gallery-lightbox-close{top:12px!important;right:12px!important;width:54px!important;height:54px!important;font-size:54px!important}
+}
+@media(max-width:700px){
+  html body .gallery-lightbox .gallery-lightbox-prev,
+  html body .gallery-lightbox .gallery-lightbox-next{
+    width:48px!important;height:64px!important;font-size:60px!important;
+  }
+  html body .gallery-lightbox .gallery-lightbox-prev{left:2px!important}
+  html body .gallery-lightbox .gallery-lightbox-next{right:2px!important}
+}

@@ -3552,3 +3552,21 @@ html body .hero-section{
   background-image:linear-gradient(to bottom,#ffe89a 0,#ffe89a 150px,#ffefbf 260px,#fff7df 390px,#fff 560px,#fff 100%)!important;
  }
 }
+
+
+/* v101 — цельная жёлтая верхняя зона с длинным плавным переходом в белый. */
+html,body{background-color:#fff!important}
+html body{
+ background-image:linear-gradient(180deg,#ffe89a 0px,#ffe89a 240px,#ffedb3 390px,#fff4d2 560px,#fffbef 730px,#fff 900px,#fff 100%)!important;
+ background-repeat:no-repeat!important;background-position:top center!important;background-size:100% 100%!important;
+}
+html body .site-header{
+ background:rgba(255,255,255,.20)!important;
+ background-image:linear-gradient(115deg,rgba(255,255,255,.52),rgba(255,255,255,.12) 42%,rgba(255,244,205,.24))!important;
+ -webkit-backdrop-filter:blur(30px) saturate(1.85)!important;backdrop-filter:blur(30px) saturate(1.85)!important;
+ border:1px solid rgba(255,255,255,.88)!important;
+ box-shadow:0 12px 38px rgba(111,83,17,.13),inset 0 1.5px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(255,255,255,.52)!important;
+}
+html body .site-header.liquid-shader-overlay{background:linear-gradient(120deg,rgba(255,255,255,.48),rgba(255,255,255,.10) 38%,rgba(255,242,196,.25) 72%,rgba(255,255,255,.30))!important}
+html body .site-header .main-nav a{text-shadow:0 1px 0 rgba(255,255,255,.65)}
+@media(max-width:700px){html body{background-image:linear-gradient(180deg,#ffe89a 0,#ffe89a 190px,#ffedb3 330px,#fff4d2 500px,#fffbef 660px,#fff 820px,#fff 100%)!important}}

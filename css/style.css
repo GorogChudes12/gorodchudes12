@@ -4493,3 +4493,41 @@ html body .gallery-lightbox .gallery-lightbox-close{
  }
  html body nav.mobile-dock.glass-panel>.dock-link:active{transform:scale(.96)!important;background:transparent!important}
 }
+
+
+/* v126 — reference-matched mobile dock with clear liquid-glass finish. */
+@media(max-width:700px){
+ html body nav.mobile-dock.glass-panel{
+  background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,255,255,.64) 48%,rgba(255,255,255,.78))!important;
+  background-color:rgba(255,255,255,.72)!important;
+  border:1px solid rgba(255,255,255,.96)!important;
+  box-shadow:0 14px 38px rgba(75,61,34,.13),inset 0 1.5px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(218,204,174,.22)!important;
+  -webkit-backdrop-filter:blur(34px) saturate(2.05)!important;
+  backdrop-filter:blur(34px) saturate(2.05)!important;
+ }
+ html body nav.mobile-dock.glass-panel::before{
+  content:""!important;position:absolute!important;pointer-events:none!important;
+  inset:1px 2px auto!important;height:52%!important;border-radius:inherit!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.18) 68%,transparent)!important;
+  opacity:1!important;z-index:1!important;
+ }
+ html body nav.mobile-dock.glass-panel>.dock-link,
+ html body nav.mobile-dock.glass-panel>.dock-link:hover,
+ html body nav.mobile-dock.glass-panel>.dock-link:focus-visible{
+  background:transparent!important;background-color:transparent!important;
+  border:1px solid transparent!important;border-radius:999px!important;
+  box-shadow:none!important;outline:none!important;
+ }
+ html body nav.mobile-dock.glass-panel>.dock-link.is-active{
+  background:linear-gradient(145deg,rgba(239,236,229,.88),rgba(229,225,216,.68))!important;
+  background-color:rgba(235,232,224,.78)!important;
+  border:1px solid rgba(255,255,255,.78)!important;border-radius:999px!important;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.92),inset 0 -1px 0 rgba(199,184,151,.14),0 2px 9px rgba(91,72,35,.045)!important;
+  color:#98721e!important;
+ }
+ html body nav.mobile-dock.glass-panel>.dock-link .dock-icon,
+ html body nav.mobile-dock.glass-panel>.dock-link.is-active .dock-icon{
+  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+ }
+ html body nav.mobile-dock.glass-panel>.dock-link{position:relative!important;z-index:2!important}
+}

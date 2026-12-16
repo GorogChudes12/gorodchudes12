@@ -3416,3 +3416,20 @@ html body #pushInvite .push-invite-icon{display:none!important}
   z-index:1500!important;
  }
 }
+
+
+/* v96 — real WebGL shader layer for the fixed desktop navigation. */
+@media(min-width:1101px){
+ html body .site-header.liquid-shader-overlay{
+  position:fixed!important;top:10px!important;left:50%!important;right:auto!important;bottom:auto!important;
+  transform:translateX(-50%)!important;width:min(1440px,calc(100% - 48px))!important;max-width:1440px!important;margin:0!important;
+  overflow:hidden!important;isolation:isolate!important;
+  background:linear-gradient(135deg,rgba(255,255,255,.43),rgba(255,251,232,.25) 48%,rgba(239,215,151,.24))!important;
+  border:1px solid rgba(255,255,255,.88)!important;border-radius:26px!important;
+  box-shadow:0 15px 42px rgba(83,65,24,.13),inset 0 1.5px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(255,255,255,.4)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(1.75)!important;backdrop-filter:blur(24px) saturate(1.75)!important;
+ }
+ html body .site-header.liquid-shader-overlay>.header-liquid-shader{position:absolute!important;inset:0!important;z-index:1!important;width:100%!important;height:100%!important;pointer-events:none!important;border-radius:inherit!important;display:block!important;animation:none!important}
+ html body .site-header.liquid-shader-overlay>:not(.header-liquid-shader){position:relative!important;z-index:2!important}
+ html body .site-header.liquid-shader-overlay::after{content:""!important;position:absolute!important;inset:1px!important;z-index:1!important;pointer-events:none!important;border-radius:25px!important;border:1px solid rgba(255,255,255,.34)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.65)!important}
+}

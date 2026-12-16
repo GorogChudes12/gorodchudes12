@@ -3940,3 +3940,11 @@ html body .site-header .main-nav.open{
 @media(max-width:700px){
  html body:has(.hero-section){background-image:linear-gradient(180deg,#f7d63f 0px,#f7d63f 900px,#fff0b8 1120px,#fff 1360px,#fff 100%)!important}
 }
+
+
+/* v111 — stories and intro share the same soft yellow as the area above them. */
+html body:has(.hero-section) .hero-section,
+html body:has(.hero-section) .hero-section .stories-section{
+ background:#ffe28a!important;
+ background-image:none!important;
+}

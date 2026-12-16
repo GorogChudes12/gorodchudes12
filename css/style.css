@@ -4860,3 +4860,21 @@ html body nav.mobile-dock .dock-icon.dock-image img{filter:none!important;-webki
  html body nav.mobile-dock>.dock-link{height:52px!important;min-height:52px!important;gap:1px!important}
  html body nav.mobile-dock .dock-link small{font-size:9px!important}
 }
+
+
+/* v134 — prevent injected glass lens/canvas from ever affecting the mobile dock. */
+@media(max-width:700px){
+ html body nav.mobile-dock>.dock-lens,
+ html body nav.mobile-dock>.liquid-shader-canvas,
+ html body nav.mobile-dock>canvas,
+ html body nav.mobile-dock .liquid-glass-canvas{
+  display:none!important;visibility:hidden!important;opacity:0!important;
+  pointer-events:none!important;filter:none!important;
+ }
+ html body nav.mobile-dock{
+  height:62px!important;min-height:62px!important;max-height:62px!important;
+  background:#fff!important;background-image:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  filter:none!important;transform:none!important;animation:none!important;
+ }
+}

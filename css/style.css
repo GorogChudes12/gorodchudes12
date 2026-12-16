@@ -4472,3 +4472,24 @@ html body .gallery-lightbox .gallery-lightbox-close{
  html body nav.mobile-dock.glass-panel>.dock-link .dock-icon{width:27px!important;height:27px!important;font-size:24px!important}
 }
 @media(prefers-reduced-motion:reduce){html body nav.mobile-dock.glass-panel>.dock-link{transition:none!important}}
+
+
+/* v125 — one continuous white glass dock; no individual pills around tabs. */
+@media(max-width:700px){
+ html body nav.mobile-dock.glass-panel>.dock-link,
+ html body nav.mobile-dock.glass-panel>.dock-link.is-active,
+ html body nav.mobile-dock.glass-panel>.dock-link:hover,
+ html body nav.mobile-dock.glass-panel>.dock-link:focus-visible{
+  background:transparent!important;background-color:transparent!important;
+  border-color:transparent!important;border-radius:0!important;box-shadow:none!important;
+  outline:none!important;
+ }
+ html body nav.mobile-dock.glass-panel>.dock-link.is-active{
+  color:#9b741c!important;font-weight:750!important;
+ }
+ html body nav.mobile-dock.glass-panel>.dock-link .dock-icon,
+ html body nav.mobile-dock.glass-panel>.dock-link.is-active .dock-icon{
+  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+ }
+ html body nav.mobile-dock.glass-panel>.dock-link:active{transform:scale(.96)!important;background:transparent!important}
+}

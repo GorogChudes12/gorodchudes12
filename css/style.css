@@ -3670,3 +3670,49 @@ html body .site-header .main-nav,
 html body #pushInvite .push-invite-copy,
 html body #pushInvite .push-invite-actions,
 html body #pushInvite .push-invite-close{position:relative;z-index:3}
+
+
+/* v106 — fix WebGL sampling: the page backdrop must be a sibling of the glass panel. */
+html body:has(.hero-section){background:transparent!important}
+#liquid-glass-backdrop{position:fixed!important;inset:0!important;z-index:0!important;pointer-events:none!important;background:linear-gradient(145deg,#fffdf7 0%,#fbfaf5 50%,#f7f5eb 100%)!important}
+html body:has(.hero-section)>main,html body:has(.hero-section)>footer{position:relative;z-index:1}
+html body .site-header.glass-panel{
+ background:linear-gradient(125deg,rgba(255,255,255,.16),rgba(255,255,255,.055) 48%,rgba(255,244,204,.10))!important;
+ background-color:transparent!important;
+ border:1px solid rgba(255,255,255,.78)!important;
+ box-shadow:0 15px 42px rgba(100,76,23,.12),inset 0 1.5px 0 rgba(255,255,255,.96),inset 0 -1px 0 rgba(255,255,255,.32)!important;
+ -webkit-backdrop-filter:blur(16px) saturate(1.7)!important;
+ backdrop-filter:blur(16px) saturate(1.7)!important;
+}
+html body .site-header .liquid-glass-canvas{pointer-events:none!important}
+html body.admin-page .site-header{display:flex;align-items:center;gap:14px;flex-wrap:nowrap}
+html body.admin-page .site-header .brand{flex:0 0 auto;min-width:190px}
+html body.admin-page .site-header .admin-tabs{
+ position:relative!important;top:auto!important;z-index:2!important;
+ display:flex;flex:1 1 auto;min-width:0;max-width:none;gap:6px;
+ overflow-x:auto;overflow-y:hidden;padding:4px 2px!important;margin:0;
+ background:transparent!important;backdrop-filter:none!important;
+ scrollbar-width:none;scrollbar-color:transparent transparent;
+}
+html body.admin-page .site-header .admin-tabs::-webkit-scrollbar{display:none}
+html body.admin-page .site-header .admin-tabs button{
+ flex:0 0 auto;min-height:38px;padding:9px 11px!important;
+ border-radius:13px!important;font-size:10px!important;white-space:nowrap;
+}
+html body.admin-page .site-header .admin-tabs button.active{
+ background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(242,209,91,.58))!important;
+ color:#5f4b1d!important;border-color:rgba(255,255,255,.96)!important;
+ box-shadow:0 5px 15px rgba(75,58,18,.10),inset 0 1px 0 #fff!important;
+}
+html body.admin-page .site-header .admin-back{flex:0 0 auto;white-space:nowrap}
+@media(max-width:900px){
+ html body.admin-page .site-header{flex-wrap:wrap;gap:10px;padding:12px 15px}
+ html body.admin-page .site-header .brand{min-width:0;flex:1 1 auto}
+ html body.admin-page .site-header .admin-back{order:2}
+ html body.admin-page .site-header .admin-tabs{order:3;flex:1 0 100%;width:100%;padding:2px 0 3px!important}
+}
+@media(max-width:480px){
+ html body.admin-page .site-header .brand img{width:42px;height:42px}
+ html body.admin-page .site-header .brand small{font-size:8px}
+ html body.admin-page .site-header .admin-tabs button{min-height:35px;padding:8px 10px!important;font-size:9px!important}
+}

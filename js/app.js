@@ -543,11 +543,64 @@
     }
   }
 
+  function initGalleryLightbox() {
+    if (document.body.dataset.galleryLightboxReady === '1') return;
+    document.body.dataset.galleryLightboxReady = '1';
+    const overlay = document.createElement('div');
+    overlay.className = 'gallery-lightbox';
+    overlay.hidden = true;
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', 'Просмотр фотографии');
+    overlay.innerHTML = '<button class="gallery-lightbox-close" type="button" aria-label="Закрыть просмотр">×</button><button class="gallery-lightbox-prev" type="button" aria-label="Предыдущее фото">‹</button><figure class="gallery-lightbox-figure"><img alt=""><figcaption></figcaption></figure><button class="gallery-lightbox-next" type="button" aria-label="Следующее фото">›</button>';
+    document.body.appendChild(overlay);
+    const image = overlay.querySelector('img');
+    const caption = overlay.querySelector('figcaption');
+    let current = 0;
+    const galleryImages = () => [...document.querySelectorAll('#galleryGrid .gallery-item img')];
+    const show = index => {
+      const images = galleryImages();
+      if (!images.length) return;
+      current = (index + images.length) % images.length;
+      const source = images[current];
+      image.src = source.currentSrc || source.src;
+      image.alt = source.alt || '';
+      caption.textContent = source.closest('figure')?.querySelector('figcaption')?.textContent || source.alt || '';
+      overlay.hidden = false;
+      document.body.classList.add('gallery-lightbox-open');
+      overlay.querySelector('.gallery-lightbox-close').focus({preventScroll:true});
+    };
+    const close = () => {
+      overlay.hidden = true;
+      document.body.classList.remove('gallery-lightbox-open');
+      image.removeAttribute('src');
+    };
+    document.addEventListener('click', event => {
+      const target = event.target;
+      if (target instanceof HTMLImageElement && target.closest('#galleryGrid .gallery-item')) {
+        event.preventDefault();
+        show(galleryImages().indexOf(target));
+      }
+    });
+    overlay.addEventListener('click', event => {
+      if (event.target === overlay || event.target.closest('.gallery-lightbox-close')) close();
+      else if (event.target.closest('.gallery-lightbox-prev')) show(current - 1);
+      else if (event.target.closest('.gallery-lightbox-next')) show(current + 1);
+    });
+    document.addEventListener('keydown', event => {
+      if (overlay.hidden) return;
+      if (event.key === 'Escape') close();
+      if (event.key === 'ArrowLeft') show(current - 1);
+      if (event.key === 'ArrowRight') show(current + 1);
+    });
+  }
+
   function render() { syncImages(); renderHome(); renderTeam(); renderProjects(); prepareImageSkeletons(); prepareRevealTransitions(); renderNotificationCenter(); }
   document.addEventListener('gorod-data-changed',()=>{data=readData();syncImages();renderHome();renderTeam();renderProjects();});
   if($('menuToggle')) { $('menuToggle').addEventListener('click',()=>{const open=$('mainNav').classList.toggle('open');$('menuToggle').classList.toggle('is-open',open);$('menuToggle').setAttribute('aria-expanded',String(open));$('menuToggle').setAttribute('aria-label',open?'Закрыть меню':'Открыть меню');}); document.querySelectorAll('#mainNav a').forEach(a=>a.addEventListener('click',()=>{$('mainNav').classList.remove('open');$('menuToggle').classList.remove('is-open');$('menuToggle').setAttribute('aria-expanded','false');})); }
   if($('year'))$('year').textContent=new Date().getFullYear();
   function boot() {
+    initGalleryLightbox();
     initSiteTools();
     // Сначала показываем содержимое из локальной копии/встроенных данных.
     // Запрос к Supabase не должен блокировать отрисовку всей страницы.

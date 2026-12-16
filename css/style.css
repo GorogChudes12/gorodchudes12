@@ -4613,3 +4613,65 @@ html body .gallery-lightbox .gallery-lightbox-close{
   box-shadow:none!important;
  }
 }
+
+
+/* v129 — pixel-matched solid bottom navigation from images/2026-12-16_16-53-05.png. */
+@media(max-width:700px){
+ html body nav.mobile-dock.glass-panel{
+  position:fixed!important;left:10px!important;right:10px!important;
+  bottom:calc(10px + env(safe-area-inset-bottom))!important;
+  width:auto!important;height:82px!important;min-height:82px!important;
+  padding:7px 6px!important;margin:0!important;gap:2px!important;
+  display:flex!important;align-items:stretch!important;justify-content:space-between!important;
+  box-sizing:border-box!important;overflow:visible!important;border-radius:44px!important;
+  background:#fff!important;background-color:#fff!important;background-image:none!important;
+  border:1px solid #f1eee8!important;
+  box-shadow:0 7px 22px rgba(48,39,22,.10)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+ }
+ html body nav.mobile-dock.glass-panel::before,
+ html body nav.mobile-dock.glass-panel::after{display:none!important;content:none!important}
+ html body nav.mobile-dock.glass-panel>.dock-link,
+ html body nav.mobile-dock.glass-panel>.dock-link:hover,
+ html body nav.mobile-dock.glass-panel>.dock-link:focus-visible{
+  position:relative!important;z-index:1!important;flex:1 1 0!important;
+  min-width:0!important;height:66px!important;min-height:66px!important;
+  margin:0!important;padding:5px 2px!important;gap:4px!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;
+  border:1px solid transparent!important;border-radius:36px!important;
+  background:transparent!important;background-color:transparent!important;background-image:none!important;
+  box-shadow:none!important;outline:none!important;
+  color:#a27c25!important;text-decoration:none!important;
+  transform:none!important;text-shadow:none!important;
+ }
+ html body nav.mobile-dock.glass-panel>.dock-link.is-active{
+  background:#f0ede7!important;background-color:#f0ede7!important;background-image:none!important;
+  border:1px solid transparent!important;border-radius:36px!important;
+  box-shadow:none!important;color:#a27c25!important;
+ }
+ html body nav.mobile-dock.glass-panel>.dock-link .dock-icon,
+ html body nav.mobile-dock.glass-panel>.dock-link.is-active .dock-icon{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:25px!important;height:25px!important;min-width:25px!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;background-image:none!important;box-shadow:none!important;
+  color:inherit!important;font-size:21px!important;line-height:1!important;
+ }
+ html body nav.mobile-dock.glass-panel>.dock-link .dock-icon.dock-image img{
+  display:block!important;width:22px!important;height:22px!important;object-fit:contain!important;
+  filter:brightness(0) saturate(100%) invert(49%) sepia(32%) saturate(650%) hue-rotate(7deg) brightness(91%) contrast(88%)!important;
+ }
+ html body nav.mobile-dock.glass-panel>.dock-link small{
+  display:block!important;margin:0!important;padding:0!important;color:inherit!important;
+  font-size:11px!important;line-height:1.15!important;font-weight:650!important;
+  letter-spacing:-.01em!important;white-space:nowrap!important;text-shadow:none!important;
+ }
+ html body nav.mobile-dock.glass-panel>.dock-link:active{transform:none!important}
+ html body{padding-bottom:112px!important}
+}
+@media(max-width:380px){
+ html body nav.mobile-dock.glass-panel{left:8px!important;right:8px!important;height:78px!important;min-height:78px!important;padding:6px 4px!important}
+ html body nav.mobile-dock.glass-panel>.dock-link{height:64px!important;min-height:64px!important;gap:3px!important}
+ html body nav.mobile-dock.glass-panel>.dock-link small{font-size:10px!important}
+}

@@ -4,18 +4,10 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Ученическое самоуправление «Город ЧУДЕС» МБОУ СОШ №12, второй корпус">
   <title>Город ЧУДЕС — ученическое самоуправление · второй корпус</title>
-  <link rel="stylesheet" href="css/style.css?v=104">
+  <link rel="stylesheet" href="css/style.css?v=105">
   <link rel="icon" type="image/png" sizes="any" href="images/logo-no-fon.png?v=3"><link rel="apple-touch-icon" href="images/logo-no-fon.png?v=3"><link rel="manifest" href="manifest.webmanifest?v=3"><meta name="theme-color" content="#DDBB55">
 </head>
 <body>
-<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden">
- <filter id="liquid-glass-refraction" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
-  <feTurbulence type="fractalNoise" baseFrequency="0.012 0.028" numOctaves="2" seed="17" result="glassNoise"/>
-  <feGaussianBlur in="glassNoise" stdDeviation="1.1" result="softNoise"/>
-  <feDisplacementMap in="SourceGraphic" in2="softNoise" scale="19" xChannelSelector="R" yChannelSelector="G" result="refracted"/>
-  <feColorMatrix in="refracted" type="saturate" values="1.22"/>
- </filter>
-</svg>
 <header class="site-header glass-panel">
   <a class="brand" href="#home"><img id="headerLogo" src="images/logo-no-fon.png" alt="Логотип Города ЧУДЕС"><span><b>ГОРОД ЧУДЕС</b><small>Ученическое самоуправление · второй корпус МБОУ СОШ №12</small></span></a>
   <button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -44,4 +36,4 @@
 <footer class="site-footer"><span>© <span id="year"></span> Ученическое самоуправление «Город ЧУДЕС» · второй корпус МБОУ СОШ №12</span><span class="beta-credit">Сайт находится в разработке (BETA). Разработчик — Тришкин Демьян.</span><a href="faq.html" class="admin-entry">FAQ и обновления</a><a href="admin.html" class="admin-entry">Кабинет администратора</a></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/supabase.js"></script><script src="js/default-data.js"></script><script src="js/app.js?v=45"></script><script src="js/dock.js?v=7"></script><script src="js/push-notifications.js?v=8"></script>
 <script src="js/pwa.js?v=1"></script>
-<script src="js/header-liquid-shader.js?v=6" defer></script></body></html>
+<script type="module" src="js/liquid-glass-library.js?v=1"></script></body></html>

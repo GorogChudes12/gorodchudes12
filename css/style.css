@@ -4361,3 +4361,43 @@ html body .gallery-lightbox .gallery-lightbox-close{
 @media(prefers-reduced-motion:reduce){
  html body nav.mobile-dock.glass-panel>.dock-lens{transition:none!important}
 }
+
+
+/* v122 — mobile dock uses the same WebGL liquid-glass material as the desktop header; no selection lens. */
+@media(max-width:700px){
+ html body nav.mobile-dock.glass-panel{
+  background:linear-gradient(125deg,rgba(255,255,255,.18),rgba(255,255,255,.07) 48%,rgba(255,250,231,.12))!important;
+  background-color:rgba(255,255,255,.12)!important;
+  border:1px solid rgba(255,255,255,.82)!important;
+  box-shadow:0 16px 42px rgba(100,76,23,.14),inset 0 1.5px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(255,255,255,.38)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(1.7)!important;
+  backdrop-filter:blur(16px) saturate(1.7)!important;
+  overflow:hidden!important;isolation:isolate!important;
+ }
+ html body nav.mobile-dock.glass-panel::before{
+  content:""!important;position:absolute!important;inset:1px 1px auto!important;height:52%!important;
+  border-radius:inherit!important;pointer-events:none!important;z-index:2!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0))!important;
+ }
+ html body nav.mobile-dock.glass-panel::after{display:none!important}
+ html body nav.mobile-dock.glass-panel>.dock-lens{display:none!important}
+ html body nav.mobile-dock.glass-panel>.dock-link,
+ html body nav.mobile-dock.glass-panel>.dock-link.is-active{
+  position:relative!important;z-index:3!important;
+  background:transparent!important;border:1px solid transparent!important;
+  box-shadow:none!important;transform:none!important;
+  color:#a77b16!important;
+  transition:color .22s ease,opacity .22s ease!important;
+ }
+ html body nav.mobile-dock.glass-panel>.dock-link.is-active{
+  color:#805b0b!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.8)!important;
+ }
+ html body nav.mobile-dock.glass-panel>.dock-link .dock-icon{color:inherit!important}
+ html body nav.mobile-dock.glass-panel>.dock-link .dock-icon.dock-image img{
+  filter:brightness(0) saturate(100%) invert(49%) sepia(48%) saturate(630%) hue-rotate(7deg) brightness(91%) contrast(91%)!important;
+ }
+ html body nav.mobile-dock.glass-panel>.dock-link small{
+  color:inherit!important;text-shadow:0 1px 0 rgba(255,255,255,.78)!important;
+ }
+}

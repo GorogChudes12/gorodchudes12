@@ -4076,3 +4076,35 @@ html body:has(.hero-section) .section-shell{
   background-color:#fff!important;
   background-image:none!important;
 }
+
+
+/* v115 — match the reference: uniform soft yellow above, then a smooth fade to white at the bottom of the hero. */
+html body:has(.hero-section){
+  background:#fff!important;
+  background-image:none!important;
+  background-color:#fff!important;
+}
+#liquid-glass-backdrop{
+  background:#fff!important;
+  background-image:none!important;
+}
+html body:has(.hero-section) .hero-section{
+  background:linear-gradient(180deg,#ffe28a 0%,#ffe28a 70%,#fff0c8 86%,#fff 100%)!important;
+  background-color:#ffe28a!important;
+}
+html body:has(.hero-section) .hero-section .hero-copy,
+html body:has(.hero-section) .hero-section .stories-section{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+}
+html body:has(.hero-section) #team,
+html body:has(.hero-section) #committeesSection,
+html body:has(.hero-section) #projects,
+html body:has(.hero-section) #gallery,
+html body:has(.hero-section) .site-footer,
+html body:has(.hero-section) .section-shell{
+  background:#fff!important;
+  background-color:#fff!important;
+  background-image:none!important;
+}

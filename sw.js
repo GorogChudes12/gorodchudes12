@@ -1,5 +1,5 @@
-const CACHE_NAME='gorod-chudes-pwa-v114';
-const APP_SHELL=['./','./index.html','./offline.html','./css/style.css?v=122','./js/supabase.js','./js/default-data.js','./js/app.js?v=46','./js/dock.js?v=9','./js/push-notifications.js?v=8','./js/liquid-glass-library.js?v=3','./manifest.webmanifest?v=3','./images/logo-no-fon.png?v=3'];
+const CACHE_NAME='gorod-chudes-pwa-v115';
+const APP_SHELL=['./','./index.html','./offline.html','./css/style.css?v=123','./js/supabase.js','./js/default-data.js','./js/app.js?v=46','./js/dock.js?v=9','./js/push-notifications.js?v=8','./js/liquid-glass-library.js?v=3','./manifest.webmanifest?v=3','./images/logo-no-fon.png?v=3'];
 
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{

@@ -3625,3 +3625,31 @@ html body:has(.hero-section) .hero-section:after{display:none!important;content:
 @media(max-width:700px){
  html body:has(.hero-section){background-image:linear-gradient(180deg,#ffe89a 0,#ffe89a 330px,#ffedb3 500px,#fff4d2 680px,#fffbef 850px,#fff 1020px,#fff 100%)!important}
 }
+
+
+/* v104 — optical liquid-glass filter: refractive displacement, chromatic edge and specular rim. */
+@supports (backdrop-filter:url("#liquid-glass-refraction")){
+ html body .site-header.liquid-shader-overlay,
+ html body #pushInvite.invite-liquid-shader-overlay{
+  -webkit-backdrop-filter:url("#liquid-glass-refraction") blur(17px) saturate(1.95) contrast(1.08)!important;
+  backdrop-filter:url("#liquid-glass-refraction") blur(17px) saturate(1.95) contrast(1.08)!important;
+ }
+}
+html body .site-header.liquid-shader-overlay{
+ background:linear-gradient(112deg,rgba(255,255,255,.30),rgba(255,255,255,.075) 34%,rgba(255,246,211,.13) 68%,rgba(255,255,255,.26))!important;
+ border:1px solid rgba(255,255,255,.92)!important;
+ box-shadow:0 16px 46px rgba(100,76,23,.14),inset 0 1.8px 0 rgba(255,255,255,.99),inset 0 -1.5px 0 rgba(255,255,255,.58),inset 1px 0 0 rgba(255,255,255,.52),inset -1px 0 0 rgba(255,255,255,.42)!important;
+}
+html body #pushInvite.invite-liquid-shader-overlay{
+ background:linear-gradient(125deg,rgba(255,255,255,.38),rgba(255,255,255,.10) 38%,rgba(255,244,204,.18) 72%,rgba(255,255,255,.30))!important;
+ border:1px solid rgba(255,255,255,.96)!important;
+ box-shadow:0 20px 56px rgba(90,70,25,.20),inset 0 1.8px 0 rgba(255,255,255,.99),inset 0 -1.5px 0 rgba(255,255,255,.56),inset 1px 0 0 rgba(255,255,255,.5),inset -1px 0 0 rgba(255,255,255,.4)!important;
+}
+html body .site-header.liquid-shader-overlay .header-liquid-shader,
+html body #pushInvite.invite-liquid-shader-overlay .invite-liquid-shader{
+ mix-blend-mode:screen!important;opacity:.92!important;
+}
+@media(prefers-reduced-motion:reduce){
+ html body .site-header.liquid-shader-overlay,
+ html body #pushInvite.invite-liquid-shader-overlay{-webkit-backdrop-filter:blur(20px) saturate(1.7)!important;backdrop-filter:blur(20px) saturate(1.7)!important}
+}

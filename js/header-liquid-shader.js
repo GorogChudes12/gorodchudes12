@@ -1,4 +1,4 @@
-/* WebGL Liquid Glass shader for the desktop header and notification invitation. */
+/* WebGL optical Liquid Glass shader for the desktop header and notification invitation. */
 (()=>{'use strict';
  const targets=[...document.querySelectorAll('.site-header')].filter(el=>window.matchMedia('(min-width:1101px)').matches&&el.querySelector('.main-nav'));
  const invite=document.querySelector('#pushInvite');if(invite)targets.push(invite);
@@ -27,21 +27,21 @@
   vec2 mp=(p-pointer)*vec2(aspect,1.0);
   float lens=exp(-dot(mp,mp)*18.0);
   float micro=sin(p.x*9.0+p.y*5.0+t*.22)*.5+.5;
-  vec3 pearl=vec3(.94,.97,1.0);
+  vec3 pearl=vec3(.91,.96,1.0);
   vec3 champagne=vec3(1.0,.91,.70);
   vec3 tint=mix(pearl,champagne,.20+.10*sin(p.x*2.2+t*.08));
   tint=mix(tint,vec3(1.0),rim*.22+upper*.12+lower*.08);
-  float alpha=.018+rim*.10+upper*.075+lower*.045+longArc*.035+glint*.055+lens*.025;
-  vec3 spec=vec3(1.0,.99,.94)*(rim*.22+upper*.40+lower*.20+longArc*.13+glint*.50+lens*.12);
-  spec+=vec3(.12,.17,.22)*lens*.08;
-  gl_FragColor=vec4(tint+spec,clamp(alpha,0.0,.22));
+  float alpha=.035+rim*.19+upper*.14+lower*.09+longArc*.075+glint*.10+lens*.055;
+  vec3 spec=vec3(1.0,.995,.96)*(rim*.34+upper*.72+lower*.38+longArc*.25+glint*.82+lens*.22);
+  spec+=vec3(.18,.24,.30)*lens*.16;
+  gl_FragColor=vec4(tint+spec,clamp(alpha,0.0,.30));
  }
  `;;;;
  function shader(gl,type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
  targets.forEach(header=>{
   try{
    const canvas=document.createElement('canvas');canvas.className='liquid-shader-canvas '+(header.id==='pushInvite'?'invite-liquid-shader':'header-liquid-shader');canvas.setAttribute('aria-hidden','true');
-   const gl=canvas.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:true,powerPreference:'low-power'});
+   const gl=canvas.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false,powerPreference:'low-power'});
    if(!gl)return;
    const program=gl.createProgram();gl.attachShader(program,shader(gl,gl.VERTEX_SHADER,vertex));gl.attachShader(program,shader(gl,gl.FRAGMENT_SHADER,fragment));gl.linkProgram(program);
    if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));

@@ -3433,3 +3433,29 @@ html body #pushInvite .push-invite-icon{display:none!important}
  html body .site-header.liquid-shader-overlay>:not(.header-liquid-shader){position:relative!important;z-index:2!important}
  html body .site-header.liquid-shader-overlay::after{content:""!important;position:absolute!important;inset:1px!important;z-index:1!important;pointer-events:none!important;border-radius:25px!important;border:1px solid rgba(255,255,255,.34)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.65)!important}
 }
+
+
+/* v97 — even warm-yellow bands at the top and bottom, fading smoothly into the page cream. */
+html body:has(.hero-section){
+ background-color:#fffdf7!important;
+ background-image:linear-gradient(to bottom,
+  #ffe89a 0px,
+  #ffe89a 96px,
+  #fff0c4 210px,
+  #fff8e4 360px,
+  #fffdf7 520px,
+  #fffdf7 calc(100% - 420px),
+  #fff8e4 calc(100% - 300px),
+  #fff0c4 calc(100% - 150px),
+  #ffe89a 100%)!important;
+ background-repeat:no-repeat!important;
+ background-attachment:scroll!important;
+}
+html body:has(.hero-section) .site-header{
+ background-color:rgba(255,232,154,.92)!important;
+}
+@media(max-width:700px){
+ html body:has(.hero-section){
+  background-image:linear-gradient(to bottom,#ffe89a 0,#ffe89a 76px,#fff0c4 190px,#fff8e4 310px,#fffdf7 440px,#fffdf7 calc(100% - 260px),#fff8e4 calc(100% - 170px),#fff0c4 calc(100% - 80px),#ffe89a 100%)!important;
+ }
+}

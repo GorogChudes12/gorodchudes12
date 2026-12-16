@@ -3873,3 +3873,35 @@ html body .story-like-button,html body .story-close,html body .story-arrow{
  box-shadow:0 6px 22px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.55)!important;
  -webkit-backdrop-filter:blur(18px) saturate(1.7)!important;backdrop-filter:blur(18px) saturate(1.7)!important;
 }
+
+
+/* v109 — yellow is limited to the opening/header + stories/about block; all lower content stays white. */
+html body:has(.hero-section){
+ background:#fff!important;
+ background-image:linear-gradient(180deg,#ffe28a 0px,#ffe28a 760px,#fff1c8 980px,#fff 1240px,#fff 100%)!important;
+ background-attachment:scroll!important;
+}
+#liquid-glass-backdrop{
+ background:transparent!important;
+}
+html body:has(.hero-section) .hero-section{
+ background:linear-gradient(112deg,#f7d63f 0%,#f4c51d 58%,#ffe89a 100%)!important;
+}
+html body:has(.hero-section) main,
+html body:has(.hero-section) .section-shell,
+html body:has(.hero-section) #team,
+html body:has(.hero-section) #committeesSection,
+html body:has(.hero-section) #projects,
+html body:has(.hero-section) #gallery{
+ background-color:transparent!important;
+}
+html body:has(.hero-section) .site-header.glass-panel{
+ background:linear-gradient(125deg,rgba(255,255,255,.66),rgba(255,255,255,.42) 48%,rgba(255,250,231,.50))!important;
+}
+@media(min-width:701px){
+ html body:has(.hero-section){background-image:linear-gradient(180deg,#ffe28a 0px,#ffe28a 790px,#fff1c8 990px,#fff 1200px,#fff 100%)!important}
+}
+@media(max-width:700px){
+ html body:has(.hero-section){background-image:linear-gradient(180deg,#ffe28a 0px,#ffe28a 1120px,#fff1c8 1320px,#fff 1540px,#fff 100%)!important}
+ html body:has(.hero-section) .hero-section{background:linear-gradient(160deg,#f7d63f 0%,#f4c51d 58%,#ffe89a 100%)!important}
+}

@@ -1,8 +1,8 @@
-/* Lightweight WebGL Liquid Glass shader for the desktop site header only. */
+/* WebGL Liquid Glass shader for the desktop header and notification invitation. */
 (()=>{'use strict';
- if(!window.matchMedia('(min-width:1101px)').matches)return;
- const headers=[...document.querySelectorAll('.site-header')].filter(el=>el.querySelector('.main-nav'));
- if(!headers.length||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const targets=[...document.querySelectorAll('.site-header')].filter(el=>window.matchMedia('(min-width:1101px)').matches&&el.querySelector('.main-nav'));
+ const invite=document.querySelector('#pushInvite');if(invite)targets.push(invite);
+ if(!targets.length||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const vertex=`
  attribute vec2 p; varying vec2 uv;
  void main(){uv=p*.5+.5;gl_Position=vec4(p,0.,1.);}
@@ -31,9 +31,9 @@
  }
  `;
  function shader(gl,type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
- headers.forEach(header=>{
+ targets.forEach(header=>{
   try{
-   const canvas=document.createElement('canvas');canvas.className='liquid-shader-canvas header-liquid-shader';canvas.setAttribute('aria-hidden','true');
+   const canvas=document.createElement('canvas');canvas.className='liquid-shader-canvas '+(header.id==='pushInvite'?'invite-liquid-shader':'header-liquid-shader');canvas.setAttribute('aria-hidden','true');
    const gl=canvas.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:true,powerPreference:'low-power'});
    if(!gl)return;
    const program=gl.createProgram();gl.attachShader(program,shader(gl,gl.VERTEX_SHADER,vertex));gl.attachShader(program,shader(gl,gl.FRAGMENT_SHADER,fragment));gl.linkProgram(program);
@@ -43,7 +43,7 @@
    gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
    const time=gl.getUniformLocation(program,'t'),pointerLoc=gl.getUniformLocation(program,'pointer'),sizeLoc=gl.getUniformLocation(program,'size');
    let pointer=[.5,.5],raf=0,last=0,started=performance.now(),visible=true;
-   header.insertBefore(canvas,header.firstChild);header.classList.add('liquid-shader-ready','liquid-shader-overlay');
+   header.insertBefore(canvas,header.firstChild);header.classList.add('liquid-shader-ready',header.id==='pushInvite'?'invite-liquid-shader-overlay':'liquid-shader-overlay');
    const move=e=>{const r=header.getBoundingClientRect();pointer=[Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))];};
    header.addEventListener('pointermove',move,{passive:true});
    const resize=()=>{const r=header.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.25),w=Math.max(1,Math.round(r.width*dpr)),h=Math.max(1,Math.round(r.height*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}};

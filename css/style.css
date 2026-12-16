@@ -3459,3 +3459,25 @@ html body:has(.hero-section) .site-header{
   background-image:linear-gradient(to bottom,#ffe89a 0,#ffe89a 76px,#fff0c4 190px,#fff8e4 310px,#fffdf7 440px,#fffdf7 calc(100% - 260px),#fff8e4 calc(100% - 170px),#fff0c4 calc(100% - 80px),#ffe89a 100%)!important;
  }
 }
+
+
+/* v98 — real WebGL shader layer for the notification invitation too. */
+html body #pushInvite.invite-liquid-shader-overlay{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ background:linear-gradient(135deg,rgba(255,255,255,.48),rgba(255,250,226,.30) 48%,rgba(244,224,163,.27))!important;
+ border:1px solid rgba(255,255,255,.92)!important;border-radius:24px!important;
+ box-shadow:0 18px 48px rgba(90,70,25,.19),inset 0 1.5px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(255,255,255,.45)!important;
+ -webkit-backdrop-filter:blur(25px) saturate(1.9)!important;backdrop-filter:blur(25px) saturate(1.9)!important;
+}
+html body #pushInvite.invite-liquid-shader-overlay>.invite-liquid-shader{
+ position:absolute!important;inset:0!important;z-index:1!important;width:100%!important;height:100%!important;
+ display:block!important;pointer-events:none!important;border-radius:inherit!important;animation:none!important;
+}
+html body #pushInvite.invite-liquid-shader-overlay>:not(.invite-liquid-shader){
+ position:relative!important;z-index:2!important;
+}
+html body #pushInvite.invite-liquid-shader-overlay::before{
+ content:""!important;position:absolute!important;inset:1px!important;z-index:1!important;pointer-events:none!important;
+ border-radius:inherit!important;background:linear-gradient(180deg,rgba(255,255,255,.22),transparent 52%)!important;
+}
+html body #pushInvite.invite-liquid-shader-overlay .push-invite-close{z-index:4!important}

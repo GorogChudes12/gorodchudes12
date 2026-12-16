@@ -4208,3 +4208,12 @@ body.gallery-lightbox-open{overflow:hidden}
  .gallery-lightbox button{width:38px;height:38px;font-size:25px}
 }
 @media(prefers-reduced-motion:reduce){.gallery-lightbox{animation:none}}
+
+
+/* v118 — hide unrelated story navigation controls behind the gallery photo viewer. */
+html body.gallery-lightbox-open .story-arrow,
+html body.gallery-lightbox-open .story-prev,
+html body.gallery-lightbox-open .story-next,
+html body.gallery-lightbox-open .story-viewer .story-arrow{
+  display:none!important;
+}

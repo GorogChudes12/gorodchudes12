@@ -3948,3 +3948,67 @@ html body:has(.hero-section) .hero-section .stories-section{
  background:#ffe28a!important;
  background-image:none!important;
 }
+
+
+/* v112 — one continuous soft-yellow opening area, with animated white liquid-glass navigation on phones. */
+html body:has(.hero-section){
+ background-image:linear-gradient(180deg,#ffe28a 0px,#ffe28a 900px,#fff0b8 1120px,#fff 1360px,#fff 100%)!important;
+}
+html body:has(.hero-section) .hero-section,
+html body:has(.hero-section) .hero-section .stories-section{
+ background:#ffe28a!important;background-image:none!important;
+}
+@media(max-width:700px){
+ html body .site-header.glass-panel{
+  background:
+   radial-gradient(ellipse at 18% 0%,rgba(255,255,255,.99),rgba(255,255,255,.78) 44%,transparent 75%),
+   linear-gradient(135deg,rgba(255,255,255,.94),rgba(255,255,255,.82) 52%,rgba(255,255,255,.90))!important;
+  background-color:rgba(255,255,255,.88)!important;
+  border:1px solid rgba(255,255,255,.98)!important;
+  box-shadow:0 12px 34px rgba(48,43,30,.12),inset 0 1.5px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.78)!important;
+  -webkit-backdrop-filter:blur(28px) saturate(1.85)!important;
+  backdrop-filter:blur(28px) saturate(1.85)!important;
+  animation:telegram-glass-enter .65s cubic-bezier(.2,.8,.2,1) both;
+ }
+ html body nav.mobile-dock.glass-panel{
+  background:
+   radial-gradient(ellipse at 22% 0%,rgba(255,255,255,.99),rgba(255,255,255,.78) 45%,transparent 76%),
+   linear-gradient(135deg,rgba(255,255,255,.94),rgba(255,255,255,.80) 54%,rgba(255,255,255,.91))!important;
+  background-color:rgba(255,255,255,.88)!important;
+  border:1px solid rgba(255,255,255,.98)!important;
+  box-shadow:0 16px 42px rgba(48,43,30,.15),inset 0 1.5px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.78)!important;
+  -webkit-backdrop-filter:blur(30px) saturate(1.9)!important;
+  backdrop-filter:blur(30px) saturate(1.9)!important;
+  animation:telegram-glass-enter .72s cubic-bezier(.2,.8,.2,1) both;
+  overflow:hidden!important;
+ }
+ html body nav.mobile-dock.glass-panel:before,
+ html body .site-header.glass-panel:after{
+  content:"";position:absolute;pointer-events:none;inset:1px 1px auto;height:48%;
+  border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.76),rgba(255,255,255,0));
+ }
+ html body nav.mobile-dock>.dock-link{
+  position:relative;z-index:1;border-radius:18px!important;
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),background .28s ease,color .28s ease!important;
+ }
+ html body nav.mobile-dock>.dock-link.is-active{
+  background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(231,239,255,.74))!important;
+  color:#34445f!important;border:1px solid rgba(255,255,255,.95)!important;
+  box-shadow:0 5px 18px rgba(62,82,120,.10),inset 0 1px 0 #fff!important;
+  transform:translateY(-2px);
+ }
+ html body nav.mobile-dock>.dock-link:active{transform:scale(.92)!important}
+ html body .site-header .header-tool-button,
+ html body .site-header .menu-toggle{
+  background:rgba(255,255,255,.82)!important;border:1px solid rgba(255,255,255,.98)!important;
+  color:#343b49!important;box-shadow:0 5px 16px rgba(45,55,75,.09),inset 0 1px 0 #fff!important;
+ }
+}
+@keyframes telegram-glass-enter{
+ from{opacity:0;transform:translateY(12px) scale(.975);filter:blur(5px)}
+ to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+@media(prefers-reduced-motion:reduce){
+ html body .site-header.glass-panel,html body nav.mobile-dock.glass-panel{animation:none!important}
+ html body nav.mobile-dock>.dock-link{transition:none!important}
+}

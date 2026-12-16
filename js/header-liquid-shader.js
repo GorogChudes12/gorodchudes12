@@ -13,29 +13,30 @@
  uniform float t;
  uniform vec2 pointer;
  uniform vec2 size;
- float soft(float d,float w){return 1.0-smoothstep(w,w*2.0,abs(d));}
+ float band(float d,float w){return exp(-pow(d/max(w,.0001),2.0));}
  void main(){
   vec2 p=uv;
-  vec2 aspect=vec2(size.x/max(size.y,1.0),1.0);
-  vec2 q=(p-.5)*aspect;
+  float aspect=size.x/max(size.y,1.0);
+  vec2 q=(p-.5)*vec2(aspect,1.0);
   float edge=min(min(p.x,1.0-p.x),min(p.y,1.0-p.y));
-  float rim=1.0-smoothstep(0.0,.085,edge);
-  float top=exp(-pow((p.y-.035)*13.0,2.0));
-  float bottom=exp(-pow((p.y-.985)*22.0,2.0));
-  float sweepX=fract(t*.035);
-  float sweep=exp(-pow((p.x-sweepX)*18.0,2.0))*.16;
-  float arc=soft(p.y-(.22+.025*sin(p.x*3.14159+t*.18)),.035);
-  float pointerDist=length((p-pointer)*aspect);
-  float lens=exp(-pointerDist*pointerDist*16.0);
-  vec3 pearl=vec3(1.0,.985,.94);
-  vec3 warm=vec3(1.0,.88,.66);
-  vec3 tint=mix(pearl,warm,.16+top*.12);
-  tint=mix(tint,vec3(.88,.94,1.0),lens*.12);
-  float alpha=.035+rim*.18+top*.11+bottom*.045+arc*.025+sweep+ lens*.045;
-  vec3 highlight=vec3(1.0,.995,.96)*(rim*.42+top*.42+bottom*.16+arc*.09+sweep*.55+lens*.18);
-  gl_FragColor=vec4(tint+highlight,clamp(alpha,0.0,.42));
+  float rim=1.0-smoothstep(0.0,.075,edge);
+  float upper=band(p.y-(.13+.035*sin(p.x*5.2+t*.18)),.012);
+  float lower=band(p.y-(.88+.025*sin(p.x*4.0-t*.14)),.009);
+  float longArc=band(p.y-(.28+.13*sin(p.x*2.7+t*.12)),.008);
+  float glint=band(p.x-(.18+.64*fract(t*.025)),.006)*.65;
+  vec2 mp=(p-pointer)*vec2(aspect,1.0);
+  float lens=exp(-dot(mp,mp)*18.0);
+  float micro=sin(p.x*9.0+p.y*5.0+t*.22)*.5+.5;
+  vec3 pearl=vec3(.94,.97,1.0);
+  vec3 champagne=vec3(1.0,.91,.70);
+  vec3 tint=mix(pearl,champagne,.20+.10*sin(p.x*2.2+t*.08));
+  tint=mix(tint,vec3(1.0),rim*.22+upper*.12+lower*.08);
+  float alpha=.018+rim*.10+upper*.075+lower*.045+longArc*.035+glint*.055+lens*.025;
+  vec3 spec=vec3(1.0,.99,.94)*(rim*.22+upper*.40+lower*.20+longArc*.13+glint*.50+lens*.12);
+  spec+=vec3(.12,.17,.22)*lens*.08;
+  gl_FragColor=vec4(tint+spec,clamp(alpha,0.0,.22));
  }
- `;;;
+ `;;;;
  function shader(gl,type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
  targets.forEach(header=>{
   try{

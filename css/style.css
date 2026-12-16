@@ -3378,3 +3378,6 @@ html body #pushInvite .push-invite-close{position:absolute!important;z-index:4!i
  html body #pushInvite .push-invite-close{top:9px!important;right:9px!important;width:29px!important;height:29px!important}
 }
 @media(prefers-reduced-motion:reduce){html body #pushInvite.push-invite{animation:none!important}}
+
+/* Hidden state must win over the invite's explicit grid layout. */
+html body #pushInvite[hidden]{display:none!important}

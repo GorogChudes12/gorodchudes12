@@ -4591,3 +4591,25 @@ html body .gallery-lightbox .gallery-lightbox-close{
  html body nav.mobile-dock.glass-panel>.dock-link{gap:3px!important}
  html body nav.mobile-dock.glass-panel>.dock-link small{font-size:10px!important}
 }
+
+
+/* v128 — clean solid navigation, no liquid-glass effects. */
+@media(max-width:700px){
+ html body nav.mobile-dock.glass-panel{
+  background:#fff!important;background-image:none!important;background-color:#fff!important;
+  border:1px solid #eeeae2!important;
+  box-shadow:0 6px 22px rgba(55,45,25,.10)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+ }
+ html body nav.mobile-dock.glass-panel::before{display:none!important;content:none!important}
+ html body nav.mobile-dock.glass-panel>.dock-link,
+ html body nav.mobile-dock.glass-panel>.dock-link:hover,
+ html body nav.mobile-dock.glass-panel>.dock-link:focus-visible{
+  background:transparent!important;background-image:none!important;box-shadow:none!important;
+ }
+ html body nav.mobile-dock.glass-panel>.dock-link.is-active{
+  background:#f0ede7!important;background-image:none!important;
+  border:1px solid #ebe6dc!important;
+  box-shadow:none!important;
+ }
+}

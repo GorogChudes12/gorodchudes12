@@ -3570,3 +3570,30 @@ html body .site-header{
 html body .site-header.liquid-shader-overlay{background:linear-gradient(120deg,rgba(255,255,255,.48),rgba(255,255,255,.10) 38%,rgba(255,242,196,.25) 72%,rgba(255,255,255,.30))!important}
 html body .site-header .main-nav a{text-shadow:0 1px 0 rgba(255,255,255,.65)}
 @media(max-width:700px){html body{background-image:linear-gradient(180deg,#ffe89a 0,#ffe89a 190px,#ffedb3 330px,#fff4d2 500px,#fffbef 660px,#fff 820px,#fff 100%)!important}}
+
+
+/* v102 — tighter vertical rhythm between page sections and content blocks. */
+html body .section-shell{
+ margin-top:30px!important;
+ margin-bottom:30px!important;
+ padding-top:22px!important;
+ padding-bottom:22px!important;
+}
+html body .section-shell.team-section-shell{margin-top:30px!important}
+html body .section-heading{margin-bottom:18px!important}
+html body .team-group{margin-top:24px!important;margin-bottom:24px!important}
+html body .team-group .section-heading{margin-bottom:14px!important}
+html body .page-main{margin-top:38px!important;margin-bottom:38px!important}
+html body .page-intro{padding-top:12px!important;padding-bottom:18px!important}
+html body .faq-group{margin-top:30px!important;margin-bottom:30px!important}
+html body .site-footer{margin-top:42px!important}
+@media(max-width:700px){
+ html body .section-shell{margin-top:20px!important;margin-bottom:20px!important;padding-top:14px!important;padding-bottom:14px!important}
+ html body .section-shell.team-section-shell{margin-top:20px!important}
+ html body .section-heading{margin-bottom:14px!important}
+ html body .team-group{margin-top:18px!important;margin-bottom:18px!important}
+ html body .page-main{margin-top:24px!important;margin-bottom:28px!important}
+ html body .page-intro{padding-top:8px!important;padding-bottom:14px!important}
+ html body .faq-group{margin-top:22px!important;margin-bottom:22px!important}
+ html body .site-footer{margin-top:30px!important}
+}

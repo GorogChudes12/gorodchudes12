@@ -33,6 +33,7 @@
     return false;
   }
   async function showInvite(){
+    if(!('Notification'in window)){hideAllInvites(false);return;}
     try{if(localStorage.getItem(ENABLED_KEY)==='1'||localStorage.getItem(HIDE_KEY)==='1'){hideAllInvites(false);return;}}catch{}
     if(Notification.permission==='denied'){hideAllInvites(false);return;}
     if(await checkSubscription()){hideAllInvites(true);return;}

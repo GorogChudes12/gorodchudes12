@@ -4675,3 +4675,20 @@ html body .gallery-lightbox .gallery-lightbox-close{
  html body nav.mobile-dock.glass-panel>.dock-link{height:64px!important;min-height:64px!important;gap:3px!important}
  html body nav.mobile-dock.glass-panel>.dock-link small{font-size:10px!important}
 }
+
+
+/* v130 — pure white page background for FAQ and Ideas. */
+html body.faq-page,
+html body.ideas-page{
+ background:#fff!important;
+ background-image:none!important;
+ background-color:#fff!important;
+}
+html body.faq-page::before,
+html body.ideas-page::before,
+html body.faq-page::after,
+html body.ideas-page::after{
+ display:none!important;
+ content:none!important;
+ background:none!important;
+}

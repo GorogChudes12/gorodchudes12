@@ -3716,3 +3716,49 @@ html body.admin-page .site-header .admin-back{flex:0 0 auto;white-space:nowrap}
  html body.admin-page .site-header .brand small{font-size:8px}
  html body.admin-page .site-header .admin-tabs button{min-height:35px;padding:8px 10px!important;font-size:9px!important}
 }
+
+
+/* v107 — restore the warm yellow opening background and strengthen navigation contrast. */
+#liquid-glass-backdrop{
+ background:linear-gradient(180deg,
+  #ffe89a 0px,
+  #ffe89a 360px,
+  #ffedb3 520px,
+  #fff4d2 690px,
+  #fffbef 850px,
+  #fff 1030px,
+  #fff 100%)!important;
+}
+@media(max-width:700px){
+ #liquid-glass-backdrop{
+  background:linear-gradient(180deg,#ffe89a 0,#ffe89a 330px,#ffedb3 500px,#fff4d2 680px,#fffbef 850px,#fff 1020px,#fff 100%)!important;
+ }
+}
+html body .site-header .brand b{color:#29271f!important;text-shadow:0 1px 0 rgba(255,255,255,.82)!important}
+html body .site-header .brand small{color:#514832!important;font-weight:650!important;text-shadow:0 1px 0 rgba(255,255,255,.72)!important}
+html body .site-header .main-nav a{
+ color:#302d24!important;
+ font-weight:850!important;
+ text-shadow:0 1px 1px rgba(255,255,255,.92),0 0 8px rgba(255,255,255,.35)!important;
+}
+html body .site-header .main-nav a:hover,
+html body .site-header .main-nav a.active{color:#755500!important}
+html body .site-header .header-tool-button,
+html body .site-header .menu-toggle{color:#302d24!important}
+html body.admin-page .site-header .admin-tabs button{
+ color:#403820!important;
+ font-weight:800!important;
+ text-shadow:0 1px 0 rgba(255,255,255,.82)!important;
+ background:rgba(255,250,232,.62)!important;
+ border-color:rgba(146,112,35,.30)!important;
+}
+html body.admin-page .site-header .admin-tabs button.active{
+ color:#493600!important;
+ background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(255,229,151,.82))!important;
+ border-color:rgba(255,255,255,.98)!important;
+}
+html body.admin-page .site-header .admin-back{
+ color:#3e3218!important;
+ font-weight:850!important;
+ text-shadow:0 1px 0 rgba(255,255,255,.85)!important;
+}

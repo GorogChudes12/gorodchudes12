@@ -4401,3 +4401,26 @@ html body .gallery-lightbox .gallery-lightbox-close{
   color:inherit!important;text-shadow:0 1px 0 rgba(255,255,255,.78)!important;
  }
 }
+
+
+/* v123 — Telegram-like white oval highlight around the selected dock icon only. */
+@media(max-width:700px){
+ html body nav.mobile-dock.glass-panel>.dock-link .dock-icon{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:42px!important;height:29px!important;min-width:42px!important;
+  margin:0 auto 3px!important;padding:0!important;
+  border-radius:999px!important;background:transparent!important;
+  border:1px solid transparent!important;box-shadow:none!important;
+  transition:none!important;transform:none!important;
+ }
+ html body nav.mobile-dock.glass-panel>.dock-link.is-active .dock-icon{
+  background:rgba(255,255,255,.97)!important;
+  border:1px solid rgba(255,255,255,1)!important;
+  box-shadow:0 2px 9px rgba(94,72,24,.10),inset 0 1px 0 rgba(255,255,255,1)!important;
+  color:#987014!important;
+ }
+ html body nav.mobile-dock.glass-panel>.dock-link.is-active .dock-icon.dock-image img{
+  filter:brightness(0) saturate(100%) invert(43%) sepia(48%) saturate(630%) hue-rotate(7deg) brightness(91%) contrast(91%)!important;
+ }
+ html body nav.mobile-dock.glass-panel>.dock-link small{margin-top:0!important}
+}

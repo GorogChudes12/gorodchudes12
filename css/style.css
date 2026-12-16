@@ -4317,3 +4317,47 @@ html body .gallery-lightbox .gallery-lightbox-close{
   html body .gallery-lightbox .gallery-lightbox-prev{left:2px!important}
   html body .gallery-lightbox .gallery-lightbox-next{right:2px!important}
 }
+
+
+/* v121 — warm gold mobile dock with a moving liquid-glass lens. */
+@media(max-width:700px){
+ html body nav.mobile-dock.glass-panel{
+  background:linear-gradient(145deg,rgba(255,255,255,.91),rgba(255,255,255,.76) 48%,rgba(255,255,255,.88))!important;
+  border:1px solid rgba(255,255,255,.98)!important;
+  box-shadow:0 14px 42px rgba(67,52,16,.17),inset 0 1.5px 0 rgba(255,255,255,1),inset 0 -1px 0 rgba(224,195,112,.24)!important;
+  -webkit-backdrop-filter:blur(32px) saturate(1.9)!important;
+  backdrop-filter:blur(32px) saturate(1.9)!important;
+ }
+ html body nav.mobile-dock.glass-panel>.dock-lens{
+  display:block!important;position:absolute!important;z-index:0!important;
+  top:7px!important;bottom:7px!important;left:8px!important;
+  width:var(--dock-lens-width,64px)!important;
+  border-radius:36px!important;pointer-events:none!important;
+  opacity:1!important;transform:translate3d(var(--dock-lens-x,0px),0,0)!important;
+  transition:transform .68s cubic-bezier(.16,1.35,.32,1),width .38s cubic-bezier(.2,.8,.2,1),opacity .2s ease!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(255,255,255,.68) 52%,rgba(255,248,224,.78))!important;
+  border:1px solid rgba(255,255,255,.98)!important;
+  box-shadow:0 5px 18px rgba(142,105,24,.13),inset 0 1.5px 0 #fff,inset 0 -1px 0 rgba(205,163,58,.18)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(2)!important;backdrop-filter:blur(24px) saturate(2)!important;
+ }
+ html body nav.mobile-dock.glass-panel>.dock-lens::before{
+  content:""!important;position:absolute!important;inset:1px!important;border-radius:inherit!important;
+  background:linear-gradient(125deg,rgba(255,255,255,.8),transparent 55%,rgba(255,255,255,.22))!important;
+  opacity:.9!important;
+ }
+ html body nav.mobile-dock.glass-panel>.dock-link,
+ html body nav.mobile-dock.glass-panel>.dock-link.is-active{
+  z-index:1!important;background:transparent!important;border-color:transparent!important;
+  color:#a77b16!important;transition:color .28s ease,transform .28s ease,filter .28s ease!important;
+ }
+ html body nav.mobile-dock.glass-panel>.dock-link.is-active{color:#8e6710!important;transform:translateY(-1px)!important}
+ html body nav.mobile-dock.glass-panel>.dock-link .dock-icon{color:inherit!important;text-shadow:0 1px 0 rgba(255,255,255,.85)!important}
+ html body nav.mobile-dock.glass-panel>.dock-link .dock-icon.dock-image img{
+  filter:brightness(0) saturate(100%) invert(49%) sepia(48%) saturate(630%) hue-rotate(7deg) brightness(91%) contrast(91%)!important;
+ }
+ html body nav.mobile-dock.glass-panel>.dock-link small{color:inherit!important;text-shadow:0 1px 0 rgba(255,255,255,.85)!important}
+ html body nav.mobile-dock.glass-panel>.dock-link:active{transform:scale(.94)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html body nav.mobile-dock.glass-panel>.dock-lens{transition:none!important}
+}

@@ -1,4 +1,4 @@
-const CACHE_NAME='gorod-chudes-pwa-v83';
+const CACHE_NAME='gorod-chudes-pwa-v84';
 const APP_SHELL=['./','./index.html','./offline.html','./css/style.css?v=94','./js/supabase.js','./js/default-data.js','./js/app.js?v=45','./js/dock.js?v=7','./js/push-notifications.js?v=8','./manifest.webmanifest?v=3','./images/logo-no-fon.png?v=3'];
 
 self.addEventListener('install',event=>{

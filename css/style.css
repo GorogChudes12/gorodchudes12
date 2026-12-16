@@ -4012,3 +4012,27 @@ html body:has(.hero-section) .hero-section .stories-section{
  html body .site-header.glass-panel,html body nav.mobile-dock.glass-panel{animation:none!important}
  html body nav.mobile-dock>.dock-link{transition:none!important}
 }
+
+
+/* v113 — hard-match the entire area above the story rail to the story background. */
+html body:has(.hero-section){
+ background-color:#ffe28a!important;
+ background-image:linear-gradient(to bottom,#ffe28a 0,#ffe28a 940px,#fff0b8 1120px,#fff 1380px,#fff 100%)!important;
+}
+html body:has(.hero-section) .hero-section,
+html body:has(.hero-section) .hero-section .stories-section,
+html body:has(.hero-section) .hero-section .hero-copy{
+ background-color:#ffe28a!important;
+ background-image:none!important;
+}
+#liquid-glass-backdrop{
+ background:linear-gradient(to bottom,#ffe28a 0,#ffe28a 940px,#fff0b8 1120px,#fff 1380px,#fff 100%)!important;
+}
+@media(max-width:700px){
+ html body:has(.hero-section){
+  background-image:linear-gradient(to bottom,#ffe28a 0,#ffe28a 1180px,#fff0b8 1360px,#fff 1580px,#fff 100%)!important;
+ }
+ #liquid-glass-backdrop{
+  background:linear-gradient(to bottom,#ffe28a 0,#ffe28a 1180px,#fff0b8 1360px,#fff 1580px,#fff 100%)!important;
+ }
+}

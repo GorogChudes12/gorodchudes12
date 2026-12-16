@@ -584,6 +584,7 @@
       }
       login.hidden = true;
       workspace.hidden = false;
+      const headerTabs = $('adminHeaderTabs'); if (headerTabs) headerTabs.hidden = false;
       initAdmin();
     }
     if (supabase) {
@@ -622,6 +623,7 @@
     $('adminLogout').addEventListener('click', async () => {
       if (supabase) await supabase.auth.signOut();
       workspace.hidden = true;
+      const headerTabs = $('adminHeaderTabs'); if (headerTabs) headerTabs.hidden = true;
       login.hidden = false;
       password.value = '';
       error.hidden = true;

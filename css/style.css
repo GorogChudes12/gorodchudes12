@@ -3519,3 +3519,36 @@ html body .site-header{
    linear-gradient(to top,#ffe89a 0,#ffe89a 76px,#fff0c4 170px,#fff8e4 290px,rgba(255,253,247,0) 390px)!important;
  }
 }
+
+
+/* v100 — one uniform yellow top field fading vertically into pure white. */
+html{background:#fff!important}
+html body{
+ background-color:#fff!important;
+ background-image:linear-gradient(
+  to bottom,
+  #ffe89a 0px,
+  #ffe89a 190px,
+  #ffefbf 310px,
+  #fff7df 455px,
+  #ffffff 680px,
+  #ffffff 100%
+ )!important;
+ background-repeat:no-repeat!important;
+ background-position:top center!important;
+ background-size:100% 100%!important;
+}
+html body .site-header{
+ background:#ffe89a!important;
+ background-image:none!important;
+ border-bottom:1px solid rgba(255,255,255,.55)!important;
+}
+html body .hero-section{
+ background:transparent!important;
+ background-image:none!important;
+}
+@media(max-width:700px){
+ html body{
+  background-image:linear-gradient(to bottom,#ffe89a 0,#ffe89a 150px,#ffefbf 260px,#fff7df 390px,#fff 560px,#fff 100%)!important;
+ }
+}

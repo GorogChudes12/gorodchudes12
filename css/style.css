@@ -4692,3 +4692,34 @@ html body.ideas-page::after{
  content:none!important;
  background:none!important;
 }
+
+
+/* v131 — performance mode: no glass, filters, blur, shadows or dock animation. */
+html body nav.mobile-dock,
+html body nav.mobile-dock.glass-panel{
+ background:#fff!important;background-color:#fff!important;background-image:none!important;
+ opacity:1!important;filter:none!important;-webkit-filter:none!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+ box-shadow:0 4px 14px rgba(48,39,22,.08)!important;
+ border:1px solid #eeeae2!important;
+ animation:none!important;transition:none!important;
+}
+html body nav.mobile-dock::before,
+html body nav.mobile-dock::after{display:none!important;content:none!important}
+html body nav.mobile-dock *,
+html body nav.mobile-dock *::before,
+html body nav.mobile-dock *::after{
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+ animation:none!important;transition:none!important;text-shadow:none!important;
+}
+html body nav.mobile-dock>.dock-link,
+html body nav.mobile-dock>.dock-link:hover,
+html body nav.mobile-dock>.dock-link:focus-visible{
+ background:transparent!important;background-color:transparent!important;background-image:none!important;
+ box-shadow:none!important;filter:none!important;transform:none!important;
+}
+html body nav.mobile-dock>.dock-link.is-active{
+ background:#f0ede7!important;background-color:#f0ede7!important;background-image:none!important;
+ border:1px solid #ebe6dc!important;box-shadow:none!important;
+}
+html body nav.mobile-dock .dock-icon.dock-image img{filter:none!important;-webkit-filter:none!important}

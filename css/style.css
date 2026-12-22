@@ -6305,3 +6305,56 @@ html body #team.team-section-shell .person-card{
     font-size:13px!important;
   }
 }
+
+
+/* Harmonized team backdrop: preserve image proportions, soften section edges,
+   and let the profile cards reveal some of the festive artwork. */
+html body #team.team-section-shell{
+  background:linear-gradient(180deg,#fff 0%,#fbf7ef 7%,#f8f1e6 50%,#fbf7ef 93%,#fff 100%)!important;
+  padding-top:clamp(62px,8vw,104px)!important;
+  padding-bottom:clamp(58px,7vw,88px)!important;
+}
+html body #team.team-section-shell::before{
+  inset:0!important;
+  background-image:
+    linear-gradient(180deg,
+      #fff 0%,
+      rgba(255,255,255,.82) 5%,
+      rgba(255,255,255,.18) 19%,
+      rgba(255,255,255,.10) 76%,
+      rgba(255,255,255,.78) 94%,
+      #fff 100%),
+    url("../images/E0A48794-C83E-4231-93F9-AC12F90612A9.png")!important;
+  background-repeat:no-repeat,no-repeat!important;
+  background-position:center center,center center!important;
+  background-size:100% 100%,cover!important;
+  opacity:1!important;
+}
+html body #team.team-section-shell .person-card{
+  background:rgba(255,252,245,.76)!important;
+  border:1px solid rgba(255,255,255,.84)!important;
+  box-shadow:0 12px 34px rgba(91,67,28,.10)!important;
+  -webkit-backdrop-filter:blur(7px)!important;
+  backdrop-filter:blur(7px)!important;
+}
+html body #team.team-section-shell .team-group .section-heading{
+  background:rgba(255,252,245,.58)!important;
+  border:1px solid rgba(255,255,255,.62)!important;
+  border-radius:18px!important;
+  box-shadow:0 8px 24px rgba(91,67,28,.05)!important;
+}
+@media(max-width:700px){
+  html body #team.team-section-shell{
+    padding-top:48px!important;
+    padding-bottom:48px!important;
+  }
+  html body #team.team-section-shell::before{
+    background-size:100% 100%,auto 100%!important;
+    background-position:center center,center center!important;
+  }
+  html body #team.team-section-shell .person-card{
+    background:rgba(255,252,245,.82)!important;
+    -webkit-backdrop-filter:blur(5px)!important;
+    backdrop-filter:blur(5px)!important;
+  }
+}

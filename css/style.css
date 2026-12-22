@@ -6358,3 +6358,79 @@ html body #team.team-section-shell .team-group .section-heading{
     backdrop-filter:blur(5px)!important;
   }
 }
+
+
+/* One continuous festive backdrop for the annual concert poster and the team. */
+html body .annual-team-unified{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  margin:34px 0 64px!important;
+  padding:44px 0 0!important;
+  background-color:#f8f1e6!important;
+  background-image:
+    linear-gradient(180deg,rgba(255,251,242,.12) 0%,rgba(255,251,242,.08) 48%,rgba(255,255,255,.32) 100%),
+    url("../images/E0A48794-C83E-4231-93F9-AC12F90612A9.png")!important;
+  background-repeat:no-repeat,no-repeat!important;
+  background-position:center center,center center!important;
+  background-size:cover,cover!important;
+}
+html body .annual-team-unified .annual-event-section{
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:30px clamp(22px,6vw,88px) 48px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+html body .annual-team-unified .annual-event-section:before{display:none!important}
+html body .annual-team-unified .annual-event-inner{
+  max-width:1240px!important;
+  margin:0 auto!important;
+  padding:clamp(22px,3vw,42px)!important;
+  gap:clamp(28px,5vw,68px)!important;
+  border:1px solid rgba(255,255,255,.72)!important;
+  border-radius:30px!important;
+  background:rgba(255,251,242,.68)!important;
+  box-shadow:0 18px 48px rgba(79,65,38,.08)!important;
+  -webkit-backdrop-filter:blur(4px)!important;
+  backdrop-filter:blur(4px)!important;
+}
+html body .annual-team-unified #team.team-section-shell{
+  margin:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+html body .annual-team-unified #team.team-section-shell:before{
+  display:none!important;
+  content:none!important;
+}
+html body .annual-team-unified #team.team-section-shell .person-card{
+  background:rgba(255,252,245,.82)!important;
+}
+@media(max-width:700px){
+  html body .annual-team-unified{
+    margin:24px 0 42px!important;
+    padding:24px 0 0!important;
+    background-position:center center,center center!important;
+    background-size:cover,auto 100%!important;
+  }
+  html body .annual-team-unified .annual-event-section{
+    padding:14px 14px 28px!important;
+  }
+  html body .annual-team-unified .annual-event-inner{
+    padding:20px 16px!important;
+    gap:22px!important;
+    border-radius:24px!important;
+    background:rgba(255,251,242,.78)!important;
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+  }
+  html body .annual-team-unified #team.team-section-shell{
+    margin:0!important;
+    padding-top:40px!important;
+    padding-bottom:40px!important;
+  }
+}

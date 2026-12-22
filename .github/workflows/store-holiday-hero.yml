@@ -1,0 +1,27 @@
+name: Store uploaded holiday hero image
+on:
+  push:
+    paths:
+      - ".github/workflows/store-holiday-hero.yml"
+permissions:
+  contents: write
+jobs:
+  store-image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Download uploaded image
+        run: |
+          mkdir -p images
+          curl --fail --location --retry 3 'https://d2jqrm6oza8nb6.cloudfront.net/datasets/6d56dfd1-fa32-40ae-9b07-5f6fb5334a6c.webp?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiMmUzMDE0MjQ2YTczNmQ5NCIsImJ1Y2tldCI6InJ1bndheS1kYXRhc2V0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5ODA1MTYyMH0.s9lH9MonXCd-R4H5MJrFLeCbmYUhzMvj-8gCYxf4Atw' --output images/new-year-hero.webp
+          test -s images/new-year-hero.webp
+      - name: Commit image to repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images/new-year-hero.webp
+          git commit -m "Add New Year hero background image"
+          git push origin main

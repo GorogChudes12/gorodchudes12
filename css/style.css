@@ -5848,3 +5848,19 @@ body:after{
   .hero-background-image{object-position:86% center!important}
   .hero-copy h1{font-size:clamp(38px,11vw,48px)!important}
 }
+
+
+/* Stronger contrast for the school identification line in the mobile hero. */
+@media(max-width:700px){
+  .hero-copy>.eyebrow{
+    display:inline-block!important;
+    color:#fff9e9!important;
+    font-size:12px!important;
+    line-height:1.5!important;
+    font-weight:900!important;
+    letter-spacing:.12em!important;
+    text-shadow:0 2px 3px #172318,0 0 9px rgba(0,0,0,.95)!important;
+    -webkit-text-stroke:.25px rgba(30,38,25,.75)!important;
+    opacity:1!important;
+  }
+}

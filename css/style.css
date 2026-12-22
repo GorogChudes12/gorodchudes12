@@ -7364,3 +7364,96 @@ html body:has(.hero-section) .annual-team-unified .annual-event-section{
     background-size:cover!important;
   }
 }
+
+
+/* Solid blush section backgrounds: no decorative photo layers or gradients. */
+html body:has(.hero-section) #committeesSection,
+html body:has(.hero-section) #projects,
+html body:has(.hero-section) #gallery,
+html body:has(.hero-section) .annual-team-unified #team.team-section-shell{
+  background:#FAF4F3!important;
+  background-color:#FAF4F3!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+html body:has(.hero-section) #committeesSection::before,
+html body:has(.hero-section) #projects::before,
+html body:has(.hero-section) #gallery::before,
+html body:has(.hero-section) .annual-team-unified #team.team-section-shell::before{
+  content:none!important;
+  display:none!important;
+  background:none!important;
+  background-image:none!important;
+}
+
+/* Mobile homepage hero: show the Christmas tree clearly, without overlays,
+   text panels, heavy shadows or artificial zoom. Keep copy on the snowy area. */
+@media(max-width:700px){
+  html body:has(.hero-section) .hero-section{
+    position:relative!important;
+    display:flex!important;
+    flex-direction:column!important;
+    justify-content:flex-end!important;
+    align-items:stretch!important;
+    min-height: min(940px, 112svh)!important;
+    height:auto!important;
+    padding:48px 22px 112px!important;
+    overflow:hidden!important;
+    isolation:isolate!important;
+    background:#f7f0df!important;
+    box-shadow:none!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-background-image{
+    position:absolute!important;
+    inset:0!important;
+    width:100%!important;
+    height:100%!important;
+    object-fit:cover!important;
+    object-position:right center!important;
+    transform:none!important;
+    transform-origin:center center!important;
+    background:none!important;
+    z-index:-2!important;
+  }
+  html body:has(.hero-section) .hero-section::before{
+    content:none!important;
+    display:none!important;
+    background:none!important;
+    box-shadow:none!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-copy{
+    position:relative!important;
+    z-index:2!important;
+    width:100%!important;
+    max-width:none!important;
+    margin:auto 0 0!important;
+    padding:0!important;
+    border:0!important;
+    border-radius:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+    text-align:left!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-copy .eyebrow,
+  html body:has(.hero-section) .hero-section .hero-copy h1,
+  html body:has(.hero-section) .hero-section .hero-copy h1 em,
+  html body:has(.hero-section) .hero-section .hero-copy>p{
+    color:#241d16!important;
+    text-shadow:none!important;
+    -webkit-text-stroke:0!important;
+    filter:none!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-copy h1 em{
+    color:#8c641f!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-copy #homeText{
+    color:#000!important;
+    text-shadow:none!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-primary{
+    box-shadow:none!important;
+    text-shadow:none!important;
+  }
+}

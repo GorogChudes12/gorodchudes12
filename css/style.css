@@ -5214,3 +5214,40 @@ html body nav.mobile-dock .dock-icon.dock-image img{filter:none!important;-webki
  .hero-section .hero-copy:after{top:-18px;right:3px}
  .section-shell:not(.team-section-shell):before{width:42px;height:42px;right:12px;opacity:.3}
 }
+
+
+/* Homepage holiday photograph hero background */
+.hero-section{
+  min-height: min(790px, calc(100svh - 76px));
+  grid-template-columns:minmax(0,1fr);
+  align-items:center;
+  padding:clamp(72px,10vw,128px) max(7vw,32px);
+  background-color:#5a4328;
+  background-image:
+    linear-gradient(90deg,rgba(24,25,27,.72) 0%,rgba(24,25,27,.48) 48%,rgba(24,25,27,.12) 100%),
+    url("../images/new-year-hero.webp");
+  background-size:cover;
+  background-position:center 47%;
+}
+.hero-section:before,.hero-section:after{display:none}
+.hero-copy{max-width:760px}
+.hero-copy .eyebrow{color:#f4d99e}
+.hero-copy h1,.hero-copy h1 em{color:#fff}
+.hero-copy h1 em{text-shadow:0 3px 22px rgba(0,0,0,.2)}
+.hero-copy>p{color:rgba(255,255,255,.9);text-shadow:0 1px 10px rgba(0,0,0,.16)}
+.hero-primary{background:#f1d18a;color:#342918;box-shadow:0 10px 28px rgba(0,0,0,.16)}
+.hero-primary:hover{background:#ffe5a9}
+.hero-section .hero-copy:after{opacity:.75}
+@media(max-width:700px){
+  .hero-section{
+    min-height: min(760px, calc(100svh - 64px));
+    padding:76px 24px 92px;
+    background-image:
+      linear-gradient(180deg,rgba(24,25,27,.12) 0%,rgba(24,25,27,.38) 42%,rgba(24,25,27,.72) 100%),
+      url("../images/new-year-hero.webp");
+    background-position:center center;
+  }
+  .hero-copy{max-width:100%}
+  .hero-copy h1{font-size:clamp(42px,11vw,62px)}
+  .hero-copy>p{font-size:14px}
+}

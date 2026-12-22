@@ -336,7 +336,7 @@
     const root=$('projectGrid'); if(!root)return;
     root.innerHTML=data.projects.map(p=>{
       const upcoming=p.status==='Планируется';
-      return `<article class="event-row ${upcoming?'event-upcoming':''}"><span class="event-date">${upcoming?'СКОРО':esc(p.date||'Дата уточняется')}</span><div class="event-copy"><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p></div><span class="event-arrow" aria-hidden="true">${upcoming?'✦':'↗'}</span></article>`;
+      return `<article class="event-row ${upcoming?'event-upcoming':''}"><span class="event-date">${upcoming?'СКОРО':esc(p.date||'Дата уточняется')}</span><div class="event-copy"><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p></div><span class="event-arrow" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></article>`;
     }).join('');
     if($('projectEmpty'))$('projectEmpty').hidden=data.projects.length>0;
   }

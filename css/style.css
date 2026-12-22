@@ -7348,3 +7348,19 @@ html body:has(.hero-section) .hero-section .hero-copy #homeText{
   -webkit-text-stroke:0!important;
   text-shadow:0 1px 2px rgba(0,0,0,.22)!important;
 }
+
+
+/* Use the newly uploaded artwork as the background of the main concert-poster section. */
+html body:has(.hero-section) .annual-team-unified .annual-event-section{
+  background-color:#faf4f3!important;
+  background-image:url("../images/c44a6182-ee39-4b25-b498-d86adb02f6de.png")!important;
+  background-repeat:no-repeat!important;
+  background-position:center center!important;
+  background-size:cover!important;
+}
+@media(max-width:700px){
+  html body:has(.hero-section) .annual-team-unified .annual-event-section{
+    background-position:center center!important;
+    background-size:cover!important;
+  }
+}

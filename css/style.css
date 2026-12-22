@@ -7198,3 +7198,18 @@ html body:has(.hero-section) .hero-section .hero-background-image{
     object-position:center top!important;
   }
 }
+
+
+/* Show the complete homepage hero artwork: never crop the top or bottom. */
+html body:has(.hero-section) .hero-section{background-color:#f7f0df!important}
+html body:has(.hero-section) .hero-section .hero-background-image{
+  object-fit:contain!important;
+  object-position:center top!important;
+  background-color:#f7f0df!important;
+}
+@media(max-width:700px){
+  html body:has(.hero-section) .hero-section .hero-background-image{
+    object-fit:contain!important;
+    object-position:center top!important;
+  }
+}

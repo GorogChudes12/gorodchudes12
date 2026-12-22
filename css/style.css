@@ -7249,3 +7249,69 @@ html body:has(.hero-section) .annual-team-unified .annual-event-section{
     background-color:#faf4f3!important;
   }
 }
+
+
+/* Reuse the exact festive backdrop from "Наша команда" for directions,
+   projects and gallery, while keeping each section's existing content/cards. */
+html body:has(.hero-section) #committeesSection,
+html body:has(.hero-section) #projects,
+html body:has(.hero-section) #gallery{
+  position:relative!important;
+  isolation:isolate!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:64px 0!important;
+  padding:clamp(54px,7vw,92px) clamp(20px,6vw,88px) 64px!important;
+  overflow:hidden!important;
+  border-radius:0!important;
+  background:linear-gradient(180deg,#fff 0%,#fbf7ef 7%,#f8f1e6 50%,#fbf7ef 93%,#fff 100%)!important;
+  box-shadow:none!important;
+}
+html body:has(.hero-section) #committeesSection::before,
+html body:has(.hero-section) #projects::before,
+html body:has(.hero-section) #gallery::before{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:0!important;
+  pointer-events:none!important;
+  background-image:
+    linear-gradient(180deg,
+      #fff 0%,
+      rgba(255,255,255,.82) 5%,
+      rgba(255,255,255,.18) 19%,
+      rgba(255,255,255,.10) 76%,
+      rgba(255,255,255,.78) 94%,
+      #fff 100%),
+    url("../images/E0A48794-C83E-4231-93F9-AC12F90612A9.png")!important;
+  background-repeat:no-repeat,no-repeat!important;
+  background-position:center center,center center!important;
+  background-size:100% 100%,cover!important;
+  opacity:1!important;
+}
+html body:has(.hero-section) #committeesSection>.section-heading,
+html body:has(.hero-section) #committeesSection>.committee-grid,
+html body:has(.hero-section) #projects>.section-heading,
+html body:has(.hero-section) #projects>.project-grid,
+html body:has(.hero-section) #projects>.empty-state,
+html body:has(.hero-section) #gallery>.section-heading,
+html body:has(.hero-section) #gallery>.gallery-grid,
+html body:has(.hero-section) #gallery>.empty-state{
+  position:relative!important;
+  z-index:1!important;
+}
+@media(max-width:700px){
+  html body:has(.hero-section) #committeesSection,
+  html body:has(.hero-section) #projects,
+  html body:has(.hero-section) #gallery{
+    width:100%!important;
+    margin:42px 0!important;
+    padding:42px 16px!important;
+  }
+  html body:has(.hero-section) #committeesSection::before,
+  html body:has(.hero-section) #projects::before,
+  html body:has(.hero-section) #gallery::before{
+    background-size:100% 100%,auto 100%!important;
+    background-position:center center,center center!important;
+  }
+}

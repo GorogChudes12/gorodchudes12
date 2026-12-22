@@ -6468,3 +6468,84 @@ html body .annual-team-unified .annual-event-section{
     padding-top:18px!important;
   }
 }
+
+
+/* Separate white event area from the festive team backdrop, following the repository reference. */
+html body .annual-team-unified{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  margin:0!important;
+  padding:0!important;
+  background:#fff!important;
+}
+html body .hero-section{
+  margin-bottom:0!important;
+  background:#fff!important;
+}
+html body .hero-background-image,
+html body .hero-section:before{
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 76%,rgba(0,0,0,.72) 86%,transparent 100%)!important;
+  mask-image:linear-gradient(to bottom,#000 0%,#000 76%,rgba(0,0,0,.72) 86%,transparent 100%)!important;
+}
+html body .annual-team-unified .annual-event-section{
+  margin:0!important;
+  padding:42px clamp(22px,6vw,88px) 58px!important;
+  background:#fff!important;
+}
+html body .annual-team-unified .annual-event-inner{
+  background:#fffaf0!important;
+  border:1px solid #f0e5d2!important;
+  box-shadow:0 12px 36px rgba(111,83,35,.07)!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+html body .annual-team-unified #team.team-section-shell{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  margin:0!important;
+  padding:clamp(62px,8vw,104px) clamp(20px,6vw,88px) clamp(58px,7vw,88px)!important;
+  background:#f8f1e6!important;
+}
+html body .annual-team-unified #team.team-section-shell:before{
+  display:block!important;
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:0!important;
+  background-image:
+    linear-gradient(180deg,#fff 0%,rgba(255,255,255,.94) 5%,rgba(255,255,255,.62) 14%,rgba(255,255,255,.10) 30%,rgba(255,255,255,.08) 78%,rgba(255,255,255,.55) 94%,#fff 100%),
+    url("../images/E0A48794-C83E-4231-93F9-AC12F90612A9.png")!important;
+  background-repeat:no-repeat,no-repeat!important;
+  background-position:center top,center center!important;
+  background-size:100% 100%,cover!important;
+  opacity:1!important;
+  pointer-events:none!important;
+}
+html body .annual-team-unified #team.team-section-shell>.section-heading,
+html body .annual-team-unified #team.team-section-shell>#teamGroups{
+  position:relative!important;
+  z-index:1!important;
+}
+html body .annual-team-unified #team.team-section-shell .person-card{
+  background:rgba(255,252,245,.82)!important;
+}
+@media(max-width:700px){
+  html body .annual-team-unified .annual-event-section{
+    padding:28px 14px 42px!important;
+  }
+  html body .annual-team-unified .annual-event-inner{
+    background:#fffaf0!important;
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+  }
+  html body .annual-team-unified #team.team-section-shell{
+    margin:0!important;
+    padding:46px 16px 48px!important;
+  }
+  html body .annual-team-unified #team.team-section-shell:before{
+    background-size:100% 100%,auto 100%!important;
+    background-position:center top,center center!important;
+  }
+}

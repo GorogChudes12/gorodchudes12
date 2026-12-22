@@ -5123,3 +5123,6 @@ html body nav.mobile-dock .dock-icon.dock-image img{filter:none!important;-webki
 .faq-group-icon{display:grid;place-items:center}
 .faq-group-icon .ui-icon{width:21px;height:21px}
 .event-arrow .ui-icon{width:19px;height:19px}
+
+.story-heart-icon{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:fill .18s,transform .18s}
+.story-heart-icon.is-liked{fill:currentColor;transform:scale(1.06)}

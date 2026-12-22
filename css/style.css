@@ -5867,3 +5867,29 @@ body:after{
 
 .hero-primary .button-icon{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;flex:none}
 .hero-primary .button-icon svg{display:block;width:18px;height:18px}
+
+
+/* Новогодний фон страницы «Наша команда». */
+body:has(#teamGroups){
+  background-color:#f8f1e5!important;
+  background-image:url("../images/E0A48794-C83E-4231-93F9-AC12F90612A9.png")!important;
+  background-size:cover!important;
+  background-position:center top!important;
+  background-repeat:no-repeat!important;
+  background-attachment:fixed!important;
+}
+body:has(#teamGroups) .page-main{background:transparent!important}
+body:has(#teamGroups) .page-intro{background:rgba(255,251,242,.62);border:1px solid rgba(255,255,255,.72);border-radius:22px;padding:24px 28px;margin-bottom:26px}
+body:has(#teamGroups) .person-card{
+  background:rgba(255,253,248,.91)!important;
+  border:1px solid rgba(255,255,255,.96)!important;
+  box-shadow:0 12px 34px rgba(91,67,28,.09)!important;
+}
+body:has(#teamGroups) .team-group .section-heading{
+  display:inline-flex;padding:10px 16px;border-radius:14px;
+  background:rgba(255,251,242,.82);border:1px solid rgba(255,255,255,.8);
+}
+@media(max-width:700px){
+  body:has(#teamGroups){background-attachment:scroll!important;background-position:center top!important;background-size:auto 100vh!important}
+  body:has(#teamGroups) .page-intro{padding:18px 16px;margin-bottom:20px}
+}

@@ -5767,3 +5767,24 @@ body:after{
   }
   .hero-copy h1 em{color:#98651e!important}
 }
+
+
+/* Mobile crop: shift the Christmas photo to the right so the tree remains visible beside the copy. */
+@media(max-width:700px){
+  .hero-section{
+    align-items:flex-start!important;
+    justify-content:flex-start!important;
+  }
+  .hero-background-image{
+    object-position:88% center!important;
+  }
+  .hero-copy{
+    width:min(78%,340px)!important;
+    max-width:78%!important;
+    margin-right:auto!important;
+  }
+}
+@media(max-width:390px){
+  .hero-copy{width:74%!important;max-width:74%!important}
+  .hero-background-image{object-position:91% center!important}
+}

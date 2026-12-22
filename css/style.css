@@ -6434,3 +6434,37 @@ html body .annual-team-unified #team.team-section-shell .person-card{
     padding-bottom:40px!important;
   }
 }
+
+
+/* Seamless transition from the hero into the shared poster-and-team backdrop. */
+html body .hero-section{
+  margin-bottom:0!important;
+}
+html body .annual-team-unified{
+  margin-top:0!important;
+  padding-top:0!important;
+  background-color:#f8f1e6!important;
+  background-image:
+    linear-gradient(180deg,rgba(248,241,230,.08) 0%,rgba(248,241,230,.42) 58px,rgba(248,241,230,.88) 142px,rgba(248,241,230,.18) 230px),
+    url("../images/E0A48794-C83E-4231-93F9-AC12F90612A9.png")!important;
+  background-repeat:no-repeat,no-repeat!important;
+  background-position:center top,center center!important;
+  background-size:100% 250px,cover!important;
+}
+html body .annual-team-unified .annual-event-section{
+  padding-top:34px!important;
+}
+@media(max-width:700px){
+  html body .annual-team-unified{
+    margin-top:0!important;
+    padding-top:0!important;
+    background-image:
+      linear-gradient(180deg,rgba(248,241,230,.10) 0%,rgba(248,241,230,.55) 72px,rgba(248,241,230,.92) 160px,rgba(248,241,230,.20) 245px),
+      url("../images/E0A48794-C83E-4231-93F9-AC12F90612A9.png")!important;
+    background-size:100% 265px,auto 100%!important;
+    background-position:center top,center center!important;
+  }
+  html body .annual-team-unified .annual-event-section{
+    padding-top:18px!important;
+  }
+}

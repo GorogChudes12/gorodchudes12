@@ -6190,3 +6190,118 @@ html body #team.team-section-shell .person-card{
     font-size:13px!important;
   }
 }
+
+
+/* Team section: centered title and complete, uncropped winter artwork. */
+html body #team.team-section-shell{
+  position:relative!important;
+  isolation:isolate!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:64px 0!important;
+  padding:clamp(54px,7vw,92px) clamp(20px,6vw,88px) 64px!important;
+  overflow:hidden!important;
+  border-radius:0!important;
+  background-color:#f8f1e6!important;
+  box-shadow:none!important;
+}
+html body #team.team-section-shell::before{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:0!important;
+  background-image:url("../images/E0A48794-C83E-4231-93F9-AC12F90612A9.png")!important;
+  background-repeat:no-repeat!important;
+  background-position:center center!important;
+  background-size:100% 100%!important;
+  opacity:1!important;
+  pointer-events:none!important;
+}
+html body #team.team-section-shell>.section-heading{
+  position:relative!important;
+  z-index:2!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:12px!important;
+  min-height:190px!important;
+  margin:0 auto 34px!important;
+  padding:18px 12px 30px!important;
+  text-align:center!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+html body #team.team-section-shell>.section-heading>div{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+}
+html body #team.team-section-shell>.section-heading .eyebrow{
+  color:#80601a!important;
+  font-size:12px!important;
+  font-weight:850!important;
+  letter-spacing:.18em!important;
+  text-align:center!important;
+  text-shadow:0 1px 5px rgba(255,255,255,.95)!important;
+}
+html body #team.team-section-shell>.section-heading h2{
+  display:block!important;
+  margin:8px 0 0!important;
+  color:#29271f!important;
+  font-size:clamp(46px,6vw,76px)!important;
+  line-height:1.04!important;
+  font-weight:850!important;
+  letter-spacing:-.055em!important;
+  text-align:center!important;
+  text-shadow:0 2px 16px rgba(255,252,244,.98),0 1px 2px rgba(255,255,255,.95)!important;
+}
+html body #team.team-section-shell>.section-heading h2 em{
+  color:#987326!important;
+  font-style:normal!important;
+}
+html body #team.team-section-shell>.section-heading>p{
+  max-width:520px!important;
+  margin:0!important;
+  color:#39352c!important;
+  font-size:15px!important;
+  font-weight:650!important;
+  text-align:center!important;
+  text-shadow:0 1px 8px rgba(255,255,255,.98)!important;
+}
+html body #team.team-section-shell>#teamGroups{
+  position:relative!important;
+  z-index:1!important;
+}
+html body #team.team-section-shell .person-card{
+  background:rgba(255,253,248,.96)!important;
+  border:1px solid rgba(255,255,255,.98)!important;
+}
+@media(max-width:700px){
+  html body #team.team-section-shell{
+    margin:42px 0!important;
+    padding:38px 16px 38px!important;
+  }
+  html body #team.team-section-shell::before{
+    background-size:100% 100%!important;
+    background-position:center center!important;
+  }
+  html body #team.team-section-shell>.section-heading{
+    min-height:158px!important;
+    margin-bottom:22px!important;
+    padding:14px 4px 22px!important;
+    gap:10px!important;
+  }
+  html body #team.team-section-shell>.section-heading .eyebrow{
+    font-size:10px!important;
+    letter-spacing:.13em!important;
+  }
+  html body #team.team-section-shell>.section-heading h2{
+    font-size:clamp(39px,10.5vw,54px)!important;
+    line-height:1.06!important;
+  }
+  html body #team.team-section-shell>.section-heading>p{
+    font-size:13px!important;
+  }
+}

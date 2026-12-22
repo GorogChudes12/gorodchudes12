@@ -5893,3 +5893,31 @@ body:has(#teamGroups) .team-group .section-heading{
   body:has(#teamGroups){background-attachment:scroll!important;background-position:center top!important;background-size:auto 100vh!important}
   body:has(#teamGroups) .page-intro{padding:18px 16px;margin-bottom:20px}
 }
+
+
+/* Надёжное подключение фона команды отдельным классом страницы. */
+html body.team-page{
+  background:#f8f1e5 url("../images/E0A48794-C83E-4231-93F9-AC12F90612A9.png") center top / cover no-repeat!important;
+  background-attachment:fixed!important;
+}
+html body.team-page .page-main{background:transparent!important}
+html body.team-page .page-intro{
+  background:rgba(255,251,242,.78)!important;
+  border:1px solid rgba(255,255,255,.9)!important;
+  border-radius:22px!important;
+  padding:24px 28px!important;
+  box-shadow:0 12px 34px rgba(91,67,28,.07)!important;
+}
+html body.team-page .person-card{
+  background:rgba(255,253,248,.96)!important;
+  border:1px solid rgba(255,255,255,.98)!important;
+  box-shadow:0 12px 34px rgba(91,67,28,.10)!important;
+}
+html body.team-page .team-group .section-heading{
+  display:inline-flex!important;padding:10px 16px!important;border-radius:14px!important;
+  background:rgba(255,251,242,.9)!important;border:1px solid rgba(255,255,255,.9)!important;
+}
+@media(max-width:700px){
+  html body.team-page{background-attachment:scroll!important;background-position:center top!important;background-size:auto 100vh!important}
+  html body.team-page .page-intro{padding:18px 16px!important}
+}

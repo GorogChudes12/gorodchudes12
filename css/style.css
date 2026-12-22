@@ -7213,3 +7213,28 @@ html body:has(.hero-section) .hero-section .hero-background-image{
     object-position:center top!important;
   }
 }
+
+
+/* Hero: gently zoom the Christmas artwork while keeping its snowy lower edge visible. */
+html body:has(.hero-section) .hero-section{
+  min-height:clamp(760px,88vh,980px)!important;
+  overflow:hidden!important;
+  background-color:#f7f0df!important;
+}
+html body:has(.hero-section) .hero-section .hero-background-image{
+  object-fit:cover!important;
+  object-position:center bottom!important;
+  transform:scale(1.10)!important;
+  transform-origin:center bottom!important;
+}
+@media(max-width:700px){
+  html body:has(.hero-section) .hero-section{
+    min-height:clamp(820px,112svh,1040px)!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-background-image{
+    object-fit:cover!important;
+    object-position:88% bottom!important;
+    transform:scale(1.08)!important;
+    transform-origin:88% bottom!important;
+  }
+}

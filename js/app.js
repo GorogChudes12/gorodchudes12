@@ -146,7 +146,7 @@
     const likes=storyLikes[story.id]||[];
     const liked=likes.includes(getStoryVisitorId());
     button.classList.toggle('is-liked',liked);
-    const heart=button.querySelector('span[aria-hidden="true"]');
+    const heart=button.querySelector('.story-heart-icon');
     if(heart)heart.classList.toggle('is-liked',liked);
     button.setAttribute('aria-pressed',String(liked));
     count.textContent=String(likes.length);

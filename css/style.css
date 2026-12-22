@@ -5114,3 +5114,12 @@ html body nav.mobile-dock .dock-icon.dock-image img{filter:none!important;-webki
 @media(prefers-reduced-motion:reduce){
   .annual-event-poster,.annual-event-cta{transition:none}
 }
+
+
+/* Consistent minimal line icons */
+.ui-icon{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.annual-event-kicker .ui-icon{width:17px;height:17px}
+.annual-event-fact-icon .ui-icon{width:19px;height:19px}
+.faq-group-icon{display:grid;place-items:center}
+.faq-group-icon .ui-icon{width:21px;height:21px}
+.event-arrow .ui-icon{width:19px;height:19px}

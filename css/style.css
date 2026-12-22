@@ -7238,3 +7238,14 @@ html body:has(.hero-section) .hero-section .hero-background-image{
     transform-origin:88% bottom!important;
   }
 }
+
+
+/* Requested soft blush background for the concert poster section. */
+html body:has(.hero-section) .annual-team-unified .annual-event-section{
+  background-color:#faf4f3!important;
+}
+@media(max-width:700px){
+  html body:has(.hero-section) .annual-team-unified .annual-event-section{
+    background-color:#faf4f3!important;
+  }
+}

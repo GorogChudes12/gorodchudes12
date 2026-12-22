@@ -7548,3 +7548,72 @@ html body:has(.hero-section) .annual-team-unified #team.team-section-shell::befo
   }
   html body:has(.hero-section) .annual-event-poster-hint{display:none!important}
 }
+
+
+/* Mobile-only festive artwork: dedicated narrow compositions, not desktop crops. */
+@media(max-width:700px){
+  html body:has(.hero-section) .hero-section{
+    background:#f8ead2 url("../images/mobile-holiday-hero.svg") center top/100% 100% no-repeat!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-background-image{display:none!important}
+  html body:has(.hero-section) .hero-section .hero-copy{max-width:100%!important}
+  html body:has(.hero-section) #committeesSection,
+  html body:has(.hero-section) #projects,
+  html body:has(.hero-section) #gallery,
+  html body:has(.hero-section) .annual-team-unified #team.team-section-shell,
+  html body:has(.hero-section) .annual-team-unified .annual-event-section{
+    background:#faf4f3 url("../images/mobile-holiday-sections.svg") center top/100% auto repeat-y!important;
+    background-color:#faf4f3!important;
+  }
+  html body:has(.hero-section) #committeesSection::before,
+  html body:has(.hero-section) #projects::before,
+  html body:has(.hero-section) #gallery::before,
+  html body:has(.hero-section) .annual-team-unified #team.team-section-shell::before{display:none!important}
+  html body:has(.hero-section) .feature-grid,
+  html body:has(.hero-section) .committee-grid,
+  html body:has(.hero-section) .project-grid,
+  html body:has(.hero-section) .people-grid,
+  html body:has(.hero-section) .gallery-grid{gap:8px!important}
+  html body:has(.hero-section) .feature-card,
+  html body:has(.hero-section) .committee-card,
+  html body:has(.hero-section) .person-card,
+  html body:has(.hero-section) .project-card,
+  html body:has(.hero-section) .gallery-item,
+  html body:has(.hero-section) .faq-item,
+  html body:has(.hero-section) .update-item{
+    padding:11px!important;min-height:0!important;border-radius:14px!important;
+    box-shadow:0 4px 13px rgba(90,65,30,.05)!important;
+  }
+  html body:has(.hero-section) .feature-card h3{font-size:18px!important;margin:14px 0 0!important}
+  html body:has(.hero-section) .committee-card h3,
+  html body:has(.hero-section) .project-card h2{font-size:15px!important;margin:10px 0 5px!important}
+  html body:has(.hero-section) .feature-card p,
+  html body:has(.hero-section) .committee-card p,
+  html body:has(.hero-section) .project-card>p,
+  html body:has(.hero-section) .person-content p{font-size:10px!important;line-height:1.4!important;margin:4px 0 7px!important;min-height:0!important}
+  html body:has(.hero-section) .person-content{padding:10px!important}
+  html body:has(.hero-section) .person-content h3{font-size:13px!important}
+  html body:has(.hero-section) .person-photo{height:150px!important}
+  html body:has(.hero-section) .gallery-item img{height:105px!important}
+  html body:has(.hero-section) .gallery-item figcaption{font-size:9px!important;padding:5px 2px!important}
+  html body:has(.hero-section) .section-heading{margin-bottom:12px!important}
+  html body:has(.hero-section) .annual-event-section{
+    padding:12px!important;border:0!important;border-radius:18px!important;
+    box-shadow:none!important;background-position:center top!important;
+  }
+  html body:has(.hero-section) .annual-event-inner{display:flex!important;flex-direction:column!important;gap:8px!important}
+  html body:has(.hero-section) .annual-event-copy{text-align:center!important;padding:0!important}
+  html body:has(.hero-section) .annual-event-kicker,
+  html body:has(.hero-section) .annual-event-lead,
+  html body:has(.hero-section) .annual-event-motto,
+  html body:has(.hero-section) .annual-event-facts,
+  html body:has(.hero-section) .annual-event-cta{display:none!important}
+  html body:has(.hero-section) .annual-event-copy h2{font-size:clamp(23px,6vw,29px)!important;margin:4px 0 8px!important}
+  html body:has(.hero-section) .annual-event-poster{
+    order:0!important;width:min(100%,270px)!important;max-width:270px!important;
+    margin:0 auto!important;padding:0!important;border:0!important;border-radius:10px!important;
+    background:transparent!important;box-shadow:none!important;transform:none!important;
+  }
+  html body:has(.hero-section) .annual-event-poster img{width:100%!important;height:auto!important;max-height:none!important;border-radius:9px!important}
+  html body:has(.hero-section) .annual-event-poster-hint{display:none!important}
+}

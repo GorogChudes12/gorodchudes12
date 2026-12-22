@@ -6973,3 +6973,31 @@ html body .site-footer a.admin-entry{
     padding:18px 2px!important;
   }
 }
+
+
+/* Hero CTA: soft translucent white with champagne-gold label and arrow. */
+html body:has(.hero-section) .hero-section .hero-copy .hero-actions > .hero-primary{
+  background:rgba(255,255,255,.82)!important;
+  background-color:rgba(255,255,255,.82)!important;
+  background-image:none!important;
+  color:#b4862d!important;
+  border:1px solid rgba(255,255,255,.96)!important;
+  box-shadow:0 7px 22px rgba(49,39,19,.13),inset 0 1px 0 rgba(255,255,255,.98)!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  text-shadow:none!important;
+}
+html body:has(.hero-section) .hero-section .hero-copy .hero-actions > .hero-primary .button-icon,
+html body:has(.hero-section) .hero-section .hero-copy .hero-actions > .hero-primary .button-icon svg{
+  color:#b4862d!important;
+}
+html body:has(.hero-section) .hero-section .hero-copy .hero-actions > .hero-primary:hover{
+  background:rgba(255,255,255,.94)!important;
+  color:#9d7425!important;
+  border-color:#fff!important;
+  box-shadow:0 9px 25px rgba(49,39,19,.16)!important;
+}
+html body:has(.hero-section) .hero-section .hero-copy .hero-actions > .hero-primary:active{
+  background:rgba(255,255,255,.88)!important;
+  transform:scale(.98);
+}

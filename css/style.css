@@ -7029,3 +7029,132 @@ html body:has(.hero-section) .hero-section .hero-copy .hero-actions > .hero-prim
   background:rgba(255,255,255,.58)!important;
   background-color:rgba(255,255,255,.58)!important;
 }
+
+
+/* Restore the site's original champagne-and-gold palette; remove evergreen UI colors. */
+:root{
+  --holiday-pine:#8f6a24;
+  --holiday-pine-deep:#6f501b;
+  --holiday-cream:#fffaf0;
+  --holiday-gold:#d6ad52;
+  --holiday-red:#b4862d;
+}
+html,body{
+  background-color:#fbf8f0!important;
+  color:#302719!important;
+}
+body{
+  background-image:
+    radial-gradient(ellipse at 4% 12%,rgba(226,203,157,.18),transparent 30%),
+    radial-gradient(ellipse at 96% 58%,rgba(220,190,126,.13),transparent 32%),
+    linear-gradient(180deg,#fffdf8 0%,#f8f5ec 100%)!important;
+}
+.site-header{
+  border-color:rgba(201,177,128,.48)!important;
+  box-shadow:0 8px 26px rgba(117,87,35,.09)!important;
+}
+.brand b,.section-heading h2,.page-intro h1,.faq-group-heading h2,
+.ideas-intro h1,.project-card h2,.person-content h3,
+.faq-hero h1,.faq-item summary,.ideas-page .ideas-intro h1{
+  color:#493719!important;
+}
+.brand small,.main-nav a,.feature-card p,.committee-card p,
+.page-intro p,.faq-group-heading p,.ideas-intro p,
+.faq-hero p,.faq-item p,.update-item p{
+  color:#76694f!important;
+}
+.main-nav a:hover,.main-nav a.active,
+.section-heading h2 em,.page-intro h1 em,.ideas-intro h1 em,
+.faq-group-heading h2 em,.faq-hero h1 em{
+  color:#b4862d!important;
+}
+.eyebrow,.feature-index,.committee-card small,.person-content .person-role,
+.person-meta,.project-top>span:first-child,.card-link,
+.annual-event-kicker,.annual-event-fact small,.update-item time{
+  color:#a17a2e!important;
+}
+.section-shell:not(.team-section-shell):after{
+  background:#d6ad52!important;
+  opacity:.22!important;
+}
+.feature-card,.committee-card,.person-card,.project-card,.gallery-item,
+.faq-item,.update-item,.idea-form,.faq-hero,.motto{
+  border-color:rgba(197,177,135,.38)!important;
+  box-shadow:0 12px 32px rgba(117,87,35,.07)!important;
+}
+.feature-index,.committee-card small,.person-content .person-role,
+.person-meta,.project-top>span:first-child,.card-link,
+.annual-event-fact-icon,.faq-group-icon{
+  color:#a17a2e!important;
+}
+.count-pill,.status-pill,.faq-group-icon{
+  background:#f6edda!important;
+  color:#9b7428!important;
+  border-color:#e7d5ad!important;
+}
+.mobile-dock .dock-link{color:#987c43!important}
+.mobile-dock .dock-link.is-active{
+  background:#f7efdE!important;
+  color:#a87920!important;
+}
+.faq-hero h1,.faq-hero h1 em,.faq-item summary,
+.ideas-page .idea-form label{color:#59451f!important}
+.faq-group-icon{
+  background:#f7efdf!important;
+  border-color:#eadbbd!important;
+}
+.ideas-page .idea-form input,.ideas-page .idea-form textarea,
+.ideas-page .idea-form select{
+  border-color:#dfd5bd!important;
+}
+.hero-section:before{
+  background:linear-gradient(90deg,rgba(74,49,12,.25) 0%,rgba(74,49,12,.12) 62%,rgba(74,49,12,.03) 100%)!important;
+}
+.hero-copy{
+  border-color:rgba(222,190,119,.62)!important;
+  background:linear-gradient(145deg,rgba(255,250,238,.91),rgba(248,238,214,.88))!important;
+  box-shadow:0 24px 64px rgba(75,53,18,.18),inset 0 1px 0 rgba(255,255,255,.82)!important;
+}
+.hero-copy .eyebrow{color:#987126!important}
+.hero-copy h1,.hero-copy h1 em{color:#493719!important}
+.hero-copy h1 em{color:#b4862d!important}
+.hero-copy>p{color:#594b34!important}
+.hero-primary{
+  background:linear-gradient(135deg,#f6e5b7,#d9b45e)!important;
+  color:#594019!important;
+  border-color:rgba(255,255,255,.86)!important;
+  box-shadow:0 8px 20px rgba(158,123,33,.16)!important;
+}
+.hero-primary span{color:#8e681e!important}
+.annual-event-section{
+  border-color:#e6d7b8!important;
+  box-shadow:0 22px 58px rgba(117,87,35,.09)!important;
+  color:#493719!important;
+}
+.annual-event-copy h2,.annual-event-copy h2 em,
+.annual-event-motto{color:#a87920!important}
+.annual-event-fact-icon{
+  color:#a87920!important;
+  border-color:#dfd2b5!important;
+  background:#fffaf0!important;
+}
+.annual-event-fact b{color:#493719!important}
+.annual-event-section:before{
+  background-image:radial-gradient(circle,#d2b56f 1px,transparent 1.7px)!important;
+}
+.site-footer{
+  background:transparent!important;
+  color:#9a8b70!important;
+  border-color:rgba(154,139,112,.25)!important;
+}
+.site-footer a,.site-footer .beta-credit{color:#9a8b70!important}
+@media(max-width:700px){
+  .hero-section:before{
+    background:linear-gradient(180deg,rgba(83,57,18,.04) 0%,rgba(83,57,18,.10) 40%,rgba(83,57,18,.22) 100%)!important;
+  }
+  .hero-copy{
+    background:rgba(255,250,238,.91)!important;
+  }
+  .hero-copy h1,.hero-copy h1 em{color:#493719!important}
+  .hero-copy>p{color:#594b34!important}
+}

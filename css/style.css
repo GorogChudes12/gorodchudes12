@@ -5707,3 +5707,63 @@ body:after{
 }
 @keyframes holiday-snow-fall{from{background-position:0 0}to{background-position:24px 100vh}}
 @media(prefers-reduced-motion:reduce){body:before,body:after{animation:none!important;inset:0!important}}
+
+
+/* Homepage hero uses the newly supplied warm Christmas background. */
+.hero-section{
+  background:#f6e8d0!important;
+  overflow:hidden!important;
+}
+.hero-background-image{
+  z-index:0!important;
+  object-fit:cover!important;
+  object-position:center 48%!important;
+  filter:none!important;
+}
+.hero-section:before{
+  z-index:1!important;
+  background:linear-gradient(90deg,rgba(255,247,229,.10) 0%,rgba(255,247,229,.04) 48%,rgba(255,247,229,0) 100%)!important;
+}
+.hero-copy{
+  z-index:2!important;
+  color:#382714!important;
+  text-shadow:none!important;
+}
+.hero-copy .eyebrow{
+  color:#76501e!important;
+  text-shadow:none!important;
+}
+.hero-copy h1,.hero-copy h1 em{
+  color:#382714!important;
+  -webkit-text-stroke:0!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.35)!important;
+}
+.hero-copy h1 em{color:#98651e!important}
+.hero-copy>p{
+  color:#493721!important;
+  text-shadow:none!important;
+}
+.hero-primary{
+  background:#d99b24!important;
+  color:#2e210f!important;
+  box-shadow:0 7px 18px rgba(134,88,22,.18)!important;
+}
+.hero-social-links a{
+  background:rgba(255,252,244,.94)!important;
+  border:1px solid rgba(164,119,48,.25)!important;
+}
+@media(max-width:700px){
+  .hero-section{
+    min-height:clamp(650px,calc(100svh - 64px),820px)!important;
+    padding:48px 20px 70px!important;
+  }
+  .hero-background-image{object-position:37% center!important}
+  .hero-section:before{
+    background:linear-gradient(180deg,rgba(255,247,229,.04),rgba(255,247,229,.18))!important;
+  }
+  .hero-copy{max-width:100%!important}
+  .hero-copy .eyebrow,.hero-copy h1,.hero-copy h1 em,.hero-copy>p{
+    color:#382714!important;text-shadow:0 1px 2px rgba(255,255,255,.62)!important;
+  }
+  .hero-copy h1 em{color:#98651e!important}
+}

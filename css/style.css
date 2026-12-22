@@ -6037,3 +6037,64 @@ html body #team.team-section-shell .person-card{
     background-position:center top!important;
   }
 }
+
+
+/* Final visual correction: visible winter branches on mobile, clean desktop hero. */
+html body #team.team-section-shell{
+  background:transparent!important;
+}
+html body #team.team-section-shell::before{
+  z-index:0!important;
+  background-size:cover!important;
+  background-position:center top!important;
+}
+html body #team.team-section-shell>.section-heading,
+html body #team.team-section-shell>#teamGroups{
+  position:relative!important;
+  z-index:1!important;
+}
+html body #team.team-section-shell>.section-heading,
+html body #team.team-section-shell .team-group .section-heading{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+html body #team.team-section-shell .person-card{
+  background:rgba(255,253,248,.94)!important;
+}
+@media(max-width:700px){
+  html body #team.team-section-shell::before{
+    background-size:100% auto!important;
+    background-position:center top!important;
+  }
+}
+@media(min-width:701px){
+  html body .hero-section .hero-copy{
+    background:transparent!important;
+    border:0!important;
+    box-shadow:none!important;
+    border-radius:0!important;
+    padding:0!important;
+    width:min(620px,48vw)!important;
+    max-width:620px!important;
+    margin-left:clamp(28px,6vw,104px)!important;
+    margin-right:auto!important;
+    text-align:left!important;
+    align-self:center!important;
+  }
+  html body .hero-section .hero-copy .eyebrow,
+  html body .hero-section .hero-copy h1,
+  html body .hero-section .hero-copy h1 em,
+  html body .hero-section .hero-copy>p{
+    color:#171713!important;
+    text-shadow:none!important;
+    -webkit-text-stroke:0!important;
+    opacity:1!important;
+  }
+  html body .hero-section .hero-copy h1 em{color:#171713!important}
+  html body .hero-section .hero-copy .eyebrow{
+    background:transparent!important;
+    border:0!important;
+    padding:0!important;
+  }
+}

@@ -5864,3 +5864,6 @@ body:after{
     opacity:1!important;
   }
 }
+
+.hero-primary .button-icon{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;flex:none}
+.hero-primary .button-icon svg{display:block;width:18px;height:18px}

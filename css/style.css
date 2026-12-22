@@ -7617,3 +7617,84 @@ html body:has(.hero-section) .annual-team-unified #team.team-section-shell::befo
   html body:has(.hero-section) .annual-event-poster img{width:100%!important;height:auto!important;max-height:none!important;border-radius:9px!important}
   html body:has(.hero-section) .annual-event-poster-hint{display:none!important}
 }
+
+
+/* Final mobile hero correction: reveal the complete school-and-tree artwork,
+   put copy on a soft snowy fade, and remove all decorative text shadows. */
+@media(max-width:700px){
+  html body:has(.hero-section) .hero-section{
+    position:relative!important;
+    display:flex!important;
+    flex-direction:column!important;
+    justify-content:flex-end!important;
+    min-height: min(940px, 112svh)!important;
+    padding:48px 22px 112px!important;
+    overflow:hidden!important;
+    isolation:isolate!important;
+    background:#f7f0df!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-background-image{
+    display:block!important;
+    position:absolute!important;
+    inset:0 0 auto!important;
+    width:100%!important;
+    height:100%!important;
+    object-fit:contain!important;
+    object-position:center top!important;
+    transform:none!important;
+    background:#f7f0df!important;
+    z-index:-2!important;
+  }
+  html body:has(.hero-section) .hero-section{
+    background-image:linear-gradient(to bottom,
+      rgba(247,240,223,0) 0%,
+      rgba(247,240,223,0) 35%,
+      rgba(247,240,223,.52) 49%,
+      rgba(247,240,223,.94) 67%,
+      #f7f0df 82%)!important;
+  }
+  html body:has(.hero-section) .hero-section::before{
+    content:none!important;display:none!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-copy{
+    position:relative!important;z-index:2!important;
+    width:100%!important;max-width:none!important;
+    margin:auto 0 0!important;padding:0!important;
+    border:0!important;border-radius:0!important;
+    background:transparent!important;box-shadow:none!important;
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+    text-align:left!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-copy .eyebrow,
+  html body:has(.hero-section) .hero-section .hero-copy h1,
+  html body:has(.hero-section) .hero-section .hero-copy h1 em,
+  html body:has(.hero-section) .hero-section .hero-copy>p{
+    color:#30291f!important;
+    text-shadow:none!important;
+    -webkit-text-stroke:0!important;
+    filter:none!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-copy .eyebrow{
+    color:#735a2d!important;font-weight:700!important;letter-spacing:.11em!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-copy h1{
+    color:#30291f!important;font-weight:750!important;
+    text-shadow:none!important;line-height:1.04!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-copy h1 em{
+    color:#96702d!important;font-style:normal!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-copy #homeText{
+    color:#514638!important;font-weight:500!important;
+    text-shadow:none!important;line-height:1.55!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-primary{
+    color:#765b25!important;background:rgba(255,252,244,.9)!important;
+    border:1px solid rgba(153,119,53,.42)!important;
+    box-shadow:none!important;text-shadow:none!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-primary *,
+  html body:has(.hero-section) .hero-section .hero-social-links{
+    filter:none!important;text-shadow:none!important;
+  }
+}

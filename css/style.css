@@ -6596,3 +6596,37 @@ html body .ideas-form-section{
     box-shadow:0 6px 18px rgba(89,68,34,.045)!important;
   }
 }
+
+
+/* Stories: keep the story rail buttons white; gold remains only in the ring accent. */
+html body:has(.hero-section) .hero-section .stories-section button,
+html body:has(.hero-section) .hero-section .stories-section .story-bubble{
+  background:rgba(255,255,255,.94)!important;
+  background-image:none!important;
+  color:#fff!important;
+  border:1px solid rgba(255,255,255,.92)!important;
+  box-shadow:0 4px 14px rgba(62,48,20,.10)!important;
+}
+html body:has(.hero-section) .hero-section .stories-section .story-bubble{
+  padding:0!important;
+}
+html body:has(.hero-section) .hero-section .stories-section .story-ring{
+  background:linear-gradient(145deg,#fff3bd 0%,#d6a928 28%,#9a6b08 58%,#ffe9a0 82%,#b78312 100%)!important;
+  border:0!important;
+}
+html body:has(.hero-section) .hero-section .stories-section .story-bubble:focus-visible{
+  outline:2px solid #fff!important;
+  outline-offset:4px!important;
+}
+
+/* Warm gold emphasis for the name in the homepage hero. */
+html body:has(.hero-section) .hero-section .hero-copy h1 em{
+  color:#b4862d!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.42)!important;
+}
+@media(max-width:700px){
+  html body:has(.hero-section) .hero-section .hero-copy h1 em{
+    color:#b4862d!important;
+    text-shadow:0 1px 2px rgba(255,255,255,.55)!important;
+  }
+}

@@ -5251,3 +5251,41 @@ html body nav.mobile-dock .dock-icon.dock-image img{filter:none!important;-webki
   .hero-copy h1{font-size:clamp(42px,11vw,62px)}
   .hero-copy>p{font-size:14px}
 }
+
+
+/* Robust image layer for the homepage holiday hero */
+.hero-section{
+  position:relative;
+  isolation:isolate;
+  display:block;
+  min-height:min(790px,calc(100svh - 76px));
+  padding:clamp(72px,10vw,128px) max(7vw,32px);
+  background:#473a2d;
+}
+.hero-background-image{
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 47%;
+}
+.hero-section:before{
+  content:"";
+  display:block;
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  border-radius:0;
+  background:linear-gradient(90deg,rgba(24,25,27,.70) 0%,rgba(24,25,27,.43) 48%,rgba(24,25,27,.10) 100%);
+}
+.hero-section:after{display:none}
+.hero-copy{position:relative;z-index:1;max-width:760px}
+@media(max-width:700px){
+  .hero-section{min-height:min(760px,calc(100svh - 64px));padding:76px 24px 92px}
+  .hero-background-image{object-position:center center}
+  .hero-section:before{background:linear-gradient(180deg,rgba(24,25,27,.10) 0%,rgba(24,25,27,.36) 42%,rgba(24,25,27,.72) 100%)}
+  .hero-copy{max-width:100%}
+}

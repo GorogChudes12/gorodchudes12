@@ -6782,3 +6782,113 @@ html body:has(.hero-section) .gallery-item img{
     padding:28px 14px 36px!important;
   }
 }
+
+
+/* Christmas ornament story covers + completely unboxed viewer controls. */
+html body .story-viewer .story-topbar .story-sound-toggle,
+html body .story-viewer .story-topbar .story-pause-toggle,
+html body .story-viewer .story-topbar .story-close{
+  color:#fff!important;
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-color:transparent!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  outline:0!important;
+}
+html body .story-viewer .story-topbar .story-sound-toggle:hover,
+html body .story-viewer .story-topbar .story-pause-toggle:hover,
+html body .story-viewer .story-topbar .story-close:hover,
+html body .story-viewer .story-topbar .story-sound-toggle:focus,
+html body .story-viewer .story-topbar .story-pause-toggle:focus,
+html body .story-viewer .story-topbar .story-close:focus,
+html body .story-viewer .story-topbar .story-sound-toggle:active,
+html body .story-viewer .story-topbar .story-pause-toggle:active,
+html body .story-viewer .story-topbar .story-close:active{
+  color:#fff!important;
+  background:transparent!important;
+  background-color:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  outline:0!important;
+}
+html body .story-viewer .story-topbar .story-sound-toggle svg,
+html body .story-viewer .story-topbar .story-pause-toggle svg,
+html body .story-viewer .story-topbar .story-close{
+  color:#fff!important;
+  filter:drop-shadow(0 1px 3px rgba(0,0,0,.42))!important;
+}
+
+/* Turn each story thumbnail into a small hanging Christmas bauble. */
+html body:has(.hero-section) .hero-section .stories-section .story-bubble{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:visible!important;
+  margin-top:10px!important;
+}
+html body:has(.hero-section) .hero-section .stories-section .story-bubble::before{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  z-index:4!important;
+  left:50%!important;
+  top:-10px!important;
+  width:10px!important;
+  height:8px!important;
+  transform:translateX(-50%)!important;
+  border:2px solid #b88928!important;
+  border-bottom:0!important;
+  border-radius:8px 8px 0 0!important;
+  background:transparent!important;
+  box-shadow:0 -1px 2px rgba(255,255,255,.55)!important;
+  pointer-events:none!important;
+}
+html body:has(.hero-section) .hero-section .stories-section .story-bubble::after{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  z-index:3!important;
+  left:50%!important;
+  top:-3px!important;
+  width:18px!important;
+  height:9px!important;
+  transform:translateX(-50%)!important;
+  border:1px solid #9a6b16!important;
+  border-radius:4px 4px 2px 2px!important;
+  background:linear-gradient(90deg,#9b701d 0%,#fff0b0 28%,#d4a638 58%,#fff0b0 78%,#9b701d 100%)!important;
+  box-shadow:0 1px 3px rgba(67,45,7,.28)!important;
+  pointer-events:none!important;
+}
+html body:has(.hero-section) .hero-section .stories-section .story-ring{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  border-radius:50%!important;
+  box-shadow:
+    inset 0 0 0 2px rgba(255,239,180,.82),
+    inset 0 -7px 12px rgba(74,48,5,.22),
+    0 0 0 1px rgba(151,105,19,.55),
+    0 5px 13px rgba(76,53,13,.22)!important;
+}
+html body:has(.hero-section) .hero-section .stories-section .story-ring::after{
+  content:""!important;
+  position:absolute!important;
+  inset:3px!important;
+  z-index:2!important;
+  border-radius:50%!important;
+  pointer-events:none!important;
+  background:
+    radial-gradient(ellipse at 28% 17%,rgba(255,255,255,.58) 0%,rgba(255,255,255,.20) 14%,transparent 34%),
+    linear-gradient(145deg,rgba(255,255,255,.22),transparent 42%,rgba(75,48,5,.16) 100%)!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.42)!important;
+}
+html body:has(.hero-section) .hero-section .stories-section .story-ring img,
+html body:has(.hero-section) .hero-section .stories-section .story-ring video{
+  position:relative!important;
+  z-index:1!important;
+  border-radius:50%!important;
+}

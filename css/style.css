@@ -6630,3 +6630,155 @@ html body:has(.hero-section) .hero-section .hero-copy h1 em{
     text-shadow:0 1px 2px rgba(255,255,255,.55)!important;
   }
 }
+
+
+/* Final winter-site polish: consistent section proportions, shared festive backdrop,
+   circular story covers, and neutral story-player controls. */
+html body:has(.hero-section),
+html body.team-page,
+html body.projects-page,
+html body.faq-page,
+html body.ideas-page{
+  background-color:#f8f2e8!important;
+  background-image:url("../images/E0A48794-C83E-4231-93F9-AC12F90612A9.png")!important;
+  background-repeat:no-repeat!important;
+  background-position:center top!important;
+  background-size:100% auto!important;
+  background-attachment:scroll!important;
+}
+html body:has(.hero-section) #committeesSection,
+html body:has(.hero-section) #projects,
+html body:has(.hero-section) #gallery{
+  background:transparent!important;
+}
+html body:has(.hero-section) #committeesSection,
+html body:has(.hero-section) #projects,
+html body:has(.hero-section) #gallery{
+  width:min(1220px,calc(100% - 48px))!important;
+  max-width:1220px!important;
+  margin:clamp(48px,6vw,82px) auto!important;
+  padding:clamp(12px,2vw,24px) 0!important;
+}
+html body:has(.hero-section) .annual-team-unified{
+  background:#fff!important;
+}
+html body:has(.hero-section) .annual-team-unified .annual-event-section{
+  background:#fff!important;
+}
+html body:has(.hero-section) .annual-team-unified #team.team-section-shell{
+  background:#f8f2e8!important;
+}
+html body:has(.hero-section) .annual-team-unified #team.team-section-shell::before{
+  background-image:
+    linear-gradient(180deg,#fff 0%,rgba(255,255,255,.88) 7%,rgba(255,255,255,.22) 22%,rgba(255,255,255,.08) 78%,rgba(255,255,255,.72) 96%,#fff 100%),
+    url("../images/E0A48794-C83E-4231-93F9-AC12F90612A9.png")!important;
+  background-size:100% 100%,cover!important;
+  background-position:center center,center center!important;
+}
+
+/* Story circles: no square button plate around the circular gold ring. */
+html body:has(.hero-section) .hero-section .stories-section .stories-rail{
+  display:flex!important;align-items:center!important;gap:12px!important;
+  flex-wrap:wrap!important;
+}
+html body:has(.hero-section) .hero-section .stories-section .story-bubble,
+html body:has(.hero-section) .hero-section .stories-section button.story-bubble{
+  display:block!important;
+  width:78px!important;height:78px!important;min-width:78px!important;
+  padding:0!important;margin:0!important;
+  border:0!important;border-radius:50%!important;
+  background:transparent!important;background-color:transparent!important;
+  background-image:none!important;box-shadow:none!important;
+  outline:0!important;appearance:none!important;-webkit-appearance:none!important;
+  overflow:visible!important;
+}
+html body:has(.hero-section) .hero-section .stories-section .story-bubble::before,
+html body:has(.hero-section) .hero-section .stories-section .story-bubble::after{
+  content:none!important;display:none!important;
+}
+html body:has(.hero-section) .hero-section .stories-section .story-ring{
+  display:block!important;width:100%!important;height:100%!important;
+  padding:3px!important;border-radius:50%!important;overflow:hidden!important;
+  background:linear-gradient(145deg,#fff3bd 0%,#d6a928 28%,#9a6b08 58%,#ffe9a0 82%,#b78312 100%)!important;
+  border:0!important;box-shadow:0 0 0 1px rgba(183,131,18,.24),0 4px 14px rgba(102,77,0,.15)!important;
+}
+html body:has(.hero-section) .hero-section .stories-section .story-ring img,
+html body:has(.hero-section) .hero-section .stories-section .story-ring video{
+  display:block!important;width:100%!important;height:100%!important;
+  border:0!important;border-radius:50%!important;object-fit:cover!important;
+}
+
+/* The story viewer controls stay white/neutral in every state, never gold. */
+html body .story-viewer .story-topbar .story-sound-toggle,
+html body .story-viewer .story-topbar .story-pause-toggle,
+html body .story-viewer .story-topbar .story-close,
+html body .story-viewer .story-arrow{
+  color:#fff!important;
+  background:rgba(255,255,255,.14)!important;
+  background-image:none!important;
+  border:1px solid rgba(255,255,255,.58)!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+html body .story-viewer .story-topbar .story-sound-toggle:hover,
+html body .story-viewer .story-topbar .story-pause-toggle:hover,
+html body .story-viewer .story-topbar .story-close:hover,
+html body .story-viewer .story-arrow:hover,
+html body .story-viewer .story-topbar .story-sound-toggle:focus,
+html body .story-viewer .story-topbar .story-pause-toggle:focus{
+  color:#fff!important;background:rgba(255,255,255,.24)!important;
+  border-color:rgba(255,255,255,.8)!important;
+}
+html body .story-viewer .story-topbar .story-sound-toggle svg,
+html body .story-viewer .story-topbar .story-pause-toggle svg{
+  color:#fff!important;stroke:#fff!important;
+}
+html body .story-viewer .story-topbar .story-sound-toggle svg *,
+html body .story-viewer .story-topbar .story-pause-toggle svg *{
+  stroke:#fff!important;fill:none!important;
+}
+
+/* Consistent gutters and card sizing across desktop and mobile. */
+html body:has(.hero-section) .committee-grid,
+html body:has(.hero-section) .project-grid,
+html body:has(.hero-section) .gallery-grid{
+  align-items:stretch!important;
+}
+html body:has(.hero-section) .committee-card,
+html body:has(.hero-section) .project-card,
+html body:has(.hero-section) .gallery-item{
+  min-width:0!important;max-width:100%!important;
+}
+html body:has(.hero-section) .gallery-item img{
+  width:100%!important;max-width:100%!important;object-fit:cover!important;
+}
+@media(max-width:700px){
+  html body:has(.hero-section),
+  html body.team-page,
+  html body.projects-page,
+  html body.faq-page,
+  html body.ideas-page{
+    background-size:auto 100vh!important;background-position:center top!important;
+  }
+  html body:has(.hero-section) #committeesSection,
+  html body:has(.hero-section) #projects,
+  html body:has(.hero-section) #gallery{
+    width:calc(100% - 28px)!important;
+    margin:42px auto!important;padding:8px 0!important;
+  }
+  html body:has(.hero-section) .hero-section{
+    grid-template-columns:minmax(0,1fr)!important;
+    min-width:0!important;
+  }
+  html body:has(.hero-section) .hero-copy,
+  html body:has(.hero-section) .hero-copy h1,
+  html body:has(.hero-section) .hero-copy>p{
+    max-width:100%!important;min-width:0!important;overflow-wrap:anywhere!important;
+  }
+  html body:has(.hero-section) .hero-section .stories-section .story-bubble{
+    width:70px!important;height:70px!important;min-width:70px!important;
+  }
+  html body:has(.hero-section) .annual-team-unified .annual-event-section{
+    padding:28px 14px 36px!important;
+  }
+}

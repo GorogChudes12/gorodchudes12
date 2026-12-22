@@ -7698,3 +7698,19 @@ html body:has(.hero-section) .annual-team-unified #team.team-section-shell::befo
     filter:none!important;text-shadow:none!important;
   }
 }
+
+
+/* Mobile home hero: show the complete original school + Christmas tree image,
+   then place readable copy on a clean warm surface below it. */
+@media(max-width:700px){
+  html body:has(.hero-section) .hero-section{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;gap:0!important;min-height:0!important;height:auto!important;padding:0 0 104px!important;overflow:hidden!important;background:#f7f0df!important;background-image:none!important;isolation:auto!important}
+  html body:has(.hero-section) .hero-section .hero-background-image{display:block!important;position:relative!important;inset:auto!important;z-index:0!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:1648 / 928!important;object-fit:contain!important;object-position:center center!important;transform:none!important;background:#f7f0df!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+  html body:has(.hero-section) .hero-section .hero-copy{position:relative!important;z-index:1!important;width:100%!important;max-width:none!important;margin:0!important;padding:25px 22px 22px!important;border:0!important;border-radius:0!important;background:linear-gradient(180deg,#f7f0df 0%,#fffaf0 100%)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;text-align:left!important}
+  html body:has(.hero-section) .hero-section .hero-copy .eyebrow{color:#806329!important;font-size:10px!important;font-weight:800!important;letter-spacing:.12em!important;text-shadow:none!important}
+  html body:has(.hero-section) .hero-section .hero-copy h1{margin:13px 0 14px!important;color:#29251f!important;font-size:clamp(34px,8.5vw,47px)!important;font-weight:800!important;line-height:1.04!important;letter-spacing:-.055em!important;text-shadow:none!important;filter:none!important;-webkit-text-stroke:0!important}
+  html body:has(.hero-section) .hero-section .hero-copy h1 em{display:block!important;margin-top:3px!important;color:#a77a24!important;font-style:normal!important;text-shadow:none!important;filter:none!important;-webkit-text-stroke:0!important}
+  html body:has(.hero-section) .hero-section .hero-copy>p,html body:has(.hero-section) .hero-section .hero-copy #homeText{max-width:560px!important;margin:0!important;color:#51483b!important;font-size:14px!important;font-weight:500!important;line-height:1.62!important;text-shadow:none!important;filter:none!important;-webkit-text-stroke:0!important}
+  html body:has(.hero-section) .hero-section .hero-actions{display:flex!important;align-items:center!important;gap:16px!important;margin-top:21px!important}
+  html body:has(.hero-section) .hero-section .hero-primary{color:#74571d!important;background:#fffaf0!important;border:1px solid #d8c69b!important;box-shadow:none!important;text-shadow:none!important}
+  html body:has(.hero-section) .hero-section .hero-social-links,html body:has(.hero-section) .hero-section .hero-social-links *{filter:none!important;box-shadow:none!important;text-shadow:none!important}
+}

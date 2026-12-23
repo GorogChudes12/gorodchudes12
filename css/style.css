@@ -7714,3 +7714,103 @@ html body:has(.hero-section) .annual-team-unified #team.team-section-shell::befo
   html body:has(.hero-section) .hero-section .hero-primary{color:#74571d!important;background:#fffaf0!important;border:1px solid #d8c69b!important;box-shadow:none!important;text-shadow:none!important}
   html body:has(.hero-section) .hero-section .hero-social-links,html body:has(.hero-section) .hero-section .hero-social-links *{filter:none!important;box-shadow:none!important;text-shadow:none!important}
 }
+
+
+/* Mobile hero: use the original school-and-tree photo as the full section background. */
+@media(max-width:700px){
+  html body:has(.hero-section) .hero-section{
+    position:relative!important;
+    display:flex!important;
+    flex-direction:column!important;
+    justify-content:flex-end!important;
+    align-items:stretch!important;
+    min-height: min(820px, 94svh)!important;
+    height:auto!important;
+    padding:0 0 102px!important;
+    overflow:hidden!important;
+    isolation:isolate!important;
+    background:#f7f0df!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-background-image{
+    display:block!important;
+    position:absolute!important;
+    inset:0!important;
+    z-index:-2!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:100%!important;
+    max-height:none!important;
+    object-fit:cover!important;
+    object-position:72% center!important;
+    margin:0!important;
+    border:0!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+    transform:none!important;
+  }
+  html body:has(.hero-section) .hero-section::before{
+    content:""!important;
+    display:block!important;
+    position:absolute!important;
+    inset:0!important;
+    z-index:-1!important;
+    border-radius:0!important;
+    pointer-events:none!important;
+    background:linear-gradient(
+      180deg,
+      rgba(247,240,223,0) 0%,
+      rgba(247,240,223,.04) 34%,
+      rgba(247,240,223,.62) 52%,
+      rgba(247,240,223,.96) 70%,
+      #f7f0df 100%
+    )!important;
+  }
+  html body:has(.hero-section) .hero-section::after{display:none!important}
+  html body:has(.hero-section) .hero-section .hero-copy{
+    position:relative!important;
+    z-index:1!important;
+    width:100%!important;
+    max-width:none!important;
+    margin:auto 0 0!important;
+    padding:clamp(170px,42vh,360px) 22px 24px!important;
+    border:0!important;
+    border-radius:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+    text-align:left!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-copy .eyebrow{
+    color:#6f5528!important;font-size:10px!important;font-weight:800!important;
+    letter-spacing:.12em!important;text-shadow:none!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-copy h1{
+    margin:13px 0 14px!important;
+    color:#29251f!important;
+    font-size:clamp(34px,8.5vw,47px)!important;
+    font-weight:800!important;line-height:1.04!important;letter-spacing:-.055em!important;
+    text-shadow:none!important;filter:none!important;-webkit-text-stroke:0!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-copy h1 em{
+    display:block!important;margin-top:3px!important;color:#956d25!important;
+    font-style:normal!important;text-shadow:none!important;filter:none!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-copy>p,
+  html body:has(.hero-section) .hero-section .hero-copy #homeText{
+    max-width:560px!important;margin:0!important;color:#494238!important;
+    font-size:14px!important;font-weight:600!important;line-height:1.6!important;
+    text-shadow:none!important;filter:none!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-actions{
+    display:flex!important;align-items:center!important;gap:16px!important;margin-top:20px!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-primary{
+    color:#59451f!important;background:#fffaf0!important;
+    border:1px solid #d8c69b!important;box-shadow:none!important;text-shadow:none!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-social-links,
+  html body:has(.hero-section) .hero-section .hero-social-links *{
+    filter:none!important;box-shadow:none!important;text-shadow:none!important;
+  }
+}

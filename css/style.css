@@ -7842,3 +7842,20 @@ html body:has(.hero-section) .annual-team-unified #team.team-section-shell::befo
   }
   html body{padding-bottom:112px!important}
 }
+
+
+/* Mobile hero typography: white lettering with a crisp dark shadow over the photo. */
+@media(max-width:700px){
+  html body:has(.hero-section) .hero-section .hero-copy .eyebrow,
+  html body:has(.hero-section) .hero-section .hero-copy h1,
+  html body:has(.hero-section) .hero-section .hero-copy>p,
+  html body:has(.hero-section) .hero-section .hero-copy #homeText{
+    color:#fff!important;
+    text-shadow:0 2px 4px rgba(0,0,0,.88),0 1px 12px rgba(0,0,0,.48)!important;
+    -webkit-text-stroke:0!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-copy h1 em{
+    color:#fff!important;
+    text-shadow:0 2px 4px rgba(0,0,0,.9),0 1px 14px rgba(0,0,0,.5)!important;
+  }
+}

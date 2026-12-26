@@ -7875,3 +7875,43 @@ html body:has(.hero-section) .annual-team-unified #team.team-section-shell::befo
     text-shadow:0 1px 3px rgba(0,0,0,.58),0 1px 7px rgba(0,0,0,.22)!important;
   }
 }
+
+
+/* Mobile cleanup: remove hanging bauble artwork around the team and keep the poster image visible. */
+@media(max-width:700px){
+  html body:has(.hero-section) .annual-team-unified{
+    background-color:#faf4f3!important;
+    background-image:linear-gradient(180deg,#faf4f3 0%,#fffaf5 100%)!important;
+  }
+  html body:has(.hero-section) .annual-team-unified::before,
+  html body:has(.hero-section) .annual-team-unified::after,
+  html body:has(.hero-section) #team.team-section-shell::before,
+  html body:has(.hero-section) #team.team-section-shell::after{
+    display:none!important;
+    content:none!important;
+    background-image:none!important;
+  }
+  html body:has(.hero-section) .annual-event-poster{
+    display:block!important;
+    width:min(100%,340px)!important;
+    max-width:340px!important;
+    min-height:0!important;
+    height:auto!important;
+    overflow:visible!important;
+    background:transparent!important;
+    border:0!important;
+    border-radius:12px!important;
+    box-shadow:none!important;
+  }
+  html body:has(.hero-section) .annual-event-poster img{
+    display:block!important;
+    width:100%!important;
+    height:auto!important;
+    max-height:none!important;
+    min-height:0!important;
+    object-fit:contain!important;
+    object-position:center!important;
+    background:transparent!important;
+    border-radius:10px!important;
+  }
+}

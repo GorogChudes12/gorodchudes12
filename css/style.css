@@ -7814,3 +7814,31 @@ html body:has(.hero-section) .annual-team-unified #team.team-section-shell::befo
     filter:none!important;box-shadow:none!important;text-shadow:none!important;
   }
 }
+
+
+/* Final mobile dock positioning: anchor the navigation to the visible viewport bottom. */
+@media(max-width:700px){
+  html,body{
+    transform:none!important;
+    perspective:none!important;
+    filter:none!important;
+    contain:none!important;
+  }
+  html body nav.mobile-dock,
+  html body nav.mobile-dock.glass-panel{
+    position:fixed!important;
+    inset:auto 10px calc(env(safe-area-inset-bottom, 0px) + 10px)!important;
+    z-index:2147483000!important;
+    display:flex!important;
+    width:auto!important;
+    height:78px!important;
+    min-height:78px!important;
+    max-height:78px!important;
+    margin:0!important;
+    transform:none!important;
+    translate:none!important;
+    contain:none!important;
+    overflow:hidden!important;
+  }
+  html body{padding-bottom:112px!important}
+}

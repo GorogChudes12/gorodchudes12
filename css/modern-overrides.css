@@ -1,0 +1,737 @@
+
+/* Gorod Chudes · unified minimal liquid-glass design.
+   CSS-only glass. No shaders, particles, decorative ornaments or background patterns. */
+
+:root{
+  --gc-bg:#f5f6f3;
+  --gc-ink:#343a35;
+  --gc-muted:#747b74;
+  --gc-line:rgba(70,84,72,.10);
+  --gc-glass:rgba(255,255,255,.68);
+  --gc-glass-strong:rgba(255,255,255,.84);
+  --gc-gold:#b99a62;
+  --gc-gold-soft:rgba(185,154,98,.12);
+  --gc-radius:22px;
+  --gc-shadow:0 8px 26px rgba(37,49,39,.045),inset 0 1px 0 rgba(255,255,255,.82);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body,body *{font-family:"Manrope",Arial,sans-serif!important}
+body{
+  color:var(--gc-ink)!important;
+  font-weight:400!important;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+body:not(.admin-page){
+  background:var(--gc-bg)!important;
+  background-color:var(--gc-bg)!important;
+  background-image:none!important;
+}
+body:not(.admin-page)::before,
+body:not(.admin-page)::after{display:none!important;content:none!important}
+body:not(.admin-page) :is(h1,h2,h3,h4,h5,strong,b){
+  font-weight:500!important;
+  letter-spacing:-.035em;
+}
+body:not(.admin-page) :is(p,li,label,small){font-weight:400}
+body:not(.admin-page) main,
+body:not(.admin-page) #home,
+body:not(.admin-page) section,
+body:not(.admin-page) .annual-team-unified,
+body:not(.admin-page) .section-shell,
+body:not(.admin-page) .page-main,
+body:not(.admin-page) .faq-main,
+body:not(.admin-page) .ideas-main{
+  background-color:transparent!important;
+  background-image:none!important;
+}
+body:not(.admin-page) main{overflow:visible!important}
+body:not(.admin-page) :is(.site-header,.page-intro,.faq-hero,.faq-group,.faq-item,.update-item,.ideas-intro,.idea-section,.ideas-form-section,.admin-login-card){
+  border:1px solid rgba(255,255,255,.82)!important;
+  background:var(--gc-glass)!important;
+  box-shadow:var(--gc-shadow)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(118%)!important;
+  backdrop-filter:blur(14px) saturate(118%)!important;
+}
+body:not(.admin-page) .site-header{
+  border-radius:20px!important;
+  padding:10px 16px!important;
+}
+body:not(.admin-page) .brand b{font-weight:600!important;letter-spacing:.015em!important}
+body:not(.admin-page) .brand small{font-weight:400!important;color:var(--gc-muted)!important}
+body:not(.admin-page) :is(.main-nav a,.subpage-nav a){
+  color:#626b62!important;
+  font-weight:500!important;
+  border-radius:12px!important;
+  transition:background .18s ease,color .18s ease!important;
+}
+body:not(.admin-page) :is(.main-nav a:hover,.main-nav a.active,.subpage-nav a:hover,.subpage-nav a.active){
+  background:rgba(185,154,98,.11)!important;
+  color:#80683d!important;
+}
+body:not(.admin-page) .eyebrow{
+  color:#a48855!important;
+  font-weight:600!important;
+  letter-spacing:.13em!important;
+}
+body:not(.admin-page) :is(.page-intro h1,.faq-hero h1,.ideas-intro h1,.section-heading h2,.annual-event-copy h2){
+  color:var(--gc-ink)!important;
+  font-weight:500!important;
+  letter-spacing:-.055em!important;
+  line-height:1.08!important;
+}
+body:not(.admin-page) :is(.page-intro h1 em,.faq-hero h1 em,.ideas-intro h1 em,.section-heading h2 em,.annual-event-copy h2 em){
+  color:var(--gc-gold)!important;
+  font-style:normal!important;
+}
+body:not(.admin-page) :is(.page-intro p,.faq-hero p,.ideas-intro p,.section-heading>p){
+  color:var(--gc-muted)!important;
+  line-height:1.65!important;
+  font-weight:400!important;
+}
+body:not(.admin-page) :is(.section-shell,.team-section-shell){
+  width:min(1160px,calc(100% - 44px))!important;
+  margin:48px auto!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+body:not(.admin-page) .section-heading{margin:0 0 20px!important}
+body:not(.admin-page) :is(.feature-card,.committee-card,.person-card,.project-card,.event-row,.gallery-item,.faq-item,.update-item,.idea-form,.ideas-form-section,.empty-state,.annual-event-inner){
+  border:1px solid rgba(255,255,255,.88)!important;
+  border-radius:20px!important;
+  background:var(--gc-glass)!important;
+  box-shadow:var(--gc-shadow)!important;
+  -webkit-backdrop-filter:blur(12px) saturate(116%)!important;
+  backdrop-filter:blur(12px) saturate(116%)!important;
+}
+body:not(.admin-page) :is(.feature-card,.committee-card,.person-card,.project-card,.event-row,.gallery-item,.faq-item,.update-item,.idea-form){
+  color:var(--gc-ink)!important;
+}
+body:not(.admin-page) :is(.feature-card h3,.committee-card h3,.person-card h3,.project-card h3,.event-row h3,.faq-item summary){
+  color:var(--gc-ink)!important;
+  font-weight:500!important;
+}
+body:not(.admin-page) :is(.feature-card p,.committee-card p,.person-card p,.project-card p,.event-row p,.gallery-item figcaption,.faq-item p,.update-item p){
+  color:var(--gc-muted)!important;
+  font-weight:400!important;
+  line-height:1.6!important;
+}
+body:not(.admin-page) :is(button,.button,.hero-primary,.soft-button){
+  font-family:"Manrope",Arial,sans-serif!important;
+  font-weight:500!important;
+  transition:transform .18s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease!important;
+}
+body:not(.admin-page) :is(button,.button):active{transform:scale(.985)}
+body:not(.admin-page) :is(input,textarea,select){
+  border:1px solid rgba(70,84,72,.14)!important;
+  border-radius:13px!important;
+  background:rgba(255,255,255,.82)!important;
+  box-shadow:none!important;
+  color:var(--gc-ink)!important;
+  font:400 15px "Manrope",Arial,sans-serif!important;
+}
+body:not(.admin-page) :is(input,textarea,select):focus{
+  outline:3px solid rgba(185,154,98,.13)!important;
+  border-color:rgba(185,154,98,.5)!important;
+}
+body:not(.admin-page) .hero-primary{
+  min-height:46px!important;
+  padding:0 20px!important;
+  border:1px solid rgba(255,255,255,.75)!important;
+  border-radius:999px!important;
+  background:rgba(255,255,255,.88)!important;
+  color:#826a43!important;
+  box-shadow:0 5px 16px rgba(25,34,27,.09)!important;
+}
+body:not(.admin-page) .site-footer{
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-top:1px solid var(--gc-line)!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  color:var(--gc-muted)!important;
+  font-weight:400!important;
+}
+body:not(.admin-page) .site-footer a{color:#94794c!important}
+
+/* Home hero: one clean photo area, with a quiet contrast wash. */
+body:not(.admin-page):has(.hero-section) .hero-section{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  width:min(1320px,calc(100% - 36px))!important;
+  min-height:630px!important;
+  margin:16px auto 42px!important;
+  padding:clamp(34px,6vw,76px)!important;
+  display:flex!important;
+  align-items:flex-end!important;
+  border:0!important;
+  border-radius:28px!important;
+  background:#263c32!important;
+  box-shadow:none!important;
+}
+body:not(.admin-page):has(.hero-section) .hero-section::before{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:-1!important;
+  display:block!important;
+  border:0!important;
+  border-radius:inherit!important;
+  background:linear-gradient(180deg,rgba(17,31,24,.04) 0%,rgba(17,31,24,.10) 38%,rgba(17,31,24,.76) 100%)!important;
+  box-shadow:none!important;
+}
+body:not(.admin-page):has(.hero-section) .hero-section::after{display:none!important;content:none!important}
+body:not(.admin-page):has(.hero-section) .hero-background-image{
+  position:absolute!important;
+  inset:0!important;
+  z-index:-2!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  object-position:center 42%!important;
+  background:#263c32!important;
+}
+body:not(.admin-page):has(.hero-section) .hero-copy{
+  width:min(680px,100%)!important;
+  max-width:680px!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+body:not(.admin-page):has(.hero-section) .hero-copy .eyebrow{color:#e6d3aa!important}
+body:not(.admin-page):has(.hero-section) .hero-copy h1{
+  color:#fff!important;
+  font-size:clamp(42px,6vw,74px)!important;
+  line-height:1.02!important;
+  font-weight:500!important;
+  letter-spacing:-.06em!important;
+  text-shadow:0 2px 12px rgba(0,0,0,.18)!important;
+}
+body:not(.admin-page):has(.hero-section) .hero-copy h1 em{color:#ecd7a8!important;font-style:normal!important}
+body:not(.admin-page):has(.hero-section) .hero-copy>p{
+  max-width:570px!important;
+  color:rgba(255,255,255,.9)!important;
+  font-size:15px!important;
+  line-height:1.65!important;
+  text-shadow:0 1px 5px rgba(0,0,0,.2)!important;
+}
+body:not(.admin-page):has(.hero-section) .hero-actions{display:flex!important;align-items:center!important;gap:14px!important}
+body:not(.admin-page):has(.hero-section) .hero-social-links{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:10px!important;
+  margin:0 0 0 -5px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+body:not(.admin-page):has(.hero-section) .hero-social-links a{
+  display:grid!important;
+  place-items:center!important;
+  width:38px!important;
+  height:38px!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:50%!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+body:not(.admin-page):has(.hero-section) .hero-social-links img{
+  display:block!important;
+  width:25px!important;
+  height:25px!important;
+  object-fit:contain!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+
+/* Minimal story circles: one photo, one fine ring. No bauble hooks or shine. */
+body:not(.admin-page):has(.hero-section) .stories-section{
+  display:block!important;
+  width:100%!important;
+  margin:0 0 14px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+body:not(.admin-page):has(.hero-section) .stories-rail{
+  display:flex!important;
+  align-items:flex-start!important;
+  gap:13px!important;
+  padding:4px 2px 8px!important;
+  overflow-x:auto!important;
+  background:transparent!important;
+  scrollbar-width:none!important;
+}
+body:not(.admin-page):has(.hero-section) .stories-rail::-webkit-scrollbar{display:none!important}
+body:not(.admin-page):has(.hero-section) .story-bubble,
+body:not(.admin-page):has(.hero-section) .memory-bubble{
+  position:relative!important;
+  display:flex!important;
+  flex:0 0 68px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:68px!important;
+  min-width:68px!important;
+  height:auto!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+body:not(.admin-page):has(.hero-section) .story-bubble::before,
+body:not(.admin-page):has(.hero-section) .story-bubble::after,
+body:not(.admin-page):has(.hero-section) .story-ring::before,
+body:not(.admin-page):has(.hero-section) .story-ring::after{
+  display:none!important;
+  content:none!important;
+  background:none!important;
+  box-shadow:none!important;
+}
+body:not(.admin-page):has(.hero-section) .story-ring,
+body:not(.admin-page):has(.hero-section) .story-ring.snow-globe,
+body:not(.admin-page):has(.hero-section) .memory-bubble .snow-globe{
+  position:relative!important;
+  display:block!important;
+  width:64px!important;
+  height:64px!important;
+  min-width:64px!important;
+  padding:3px!important;
+  overflow:hidden!important;
+  border:1.5px solid rgba(236,218,176,.9)!important;
+  border-radius:50%!important;
+  background:rgba(255,255,255,.14)!important;
+  box-shadow:0 0 0 1px rgba(255,255,255,.16)!important;
+  isolation:auto!important;
+}
+body:not(.admin-page):has(.hero-section) .story-ring img,
+body:not(.admin-page):has(.hero-section) .story-ring video,
+body:not(.admin-page):has(.hero-section) .memory-bubble .snow-globe img{
+  position:static!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  border:0!important;
+  border-radius:50%!important;
+  filter:none!important;
+  box-shadow:none!important;
+}
+body:not(.admin-page):has(.hero-section) .memory-bubble-title,
+body:not(.admin-page):has(.hero-section) .memory-story-count,
+body:not(.admin-page):has(.hero-section) .globe-snow{display:none!important}
+
+/* The poster is always visible on mobile. If the hosted image fails, show a local fallback. */
+body:not(.admin-page):has(.hero-section) .annual-team-unified,
+body:not(.admin-page):has(.hero-section) .annual-event-section{
+  width:100%!important;
+  margin:0 auto 34px!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+}
+body:not(.admin-page):has(.hero-section) .annual-team-unified::before,
+body:not(.admin-page):has(.hero-section) .annual-team-unified::after,
+body:not(.admin-page):has(.hero-section) #team.team-section-shell::before,
+body:not(.admin-page):has(.hero-section) #team.team-section-shell::after{
+  display:none!important;
+  content:none!important;
+  background:none!important;
+  box-shadow:none!important;
+}
+body:not(.admin-page):has(.hero-section) .annual-event-inner{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(270px,360px)!important;
+  align-items:center!important;
+  gap:clamp(24px,5vw,58px)!important;
+  width:min(1160px,calc(100% - 44px))!important;
+  margin:0 auto!important;
+  padding:clamp(22px,4vw,42px)!important;
+  border:1px solid rgba(255,255,255,.88)!important;
+  border-radius:24px!important;
+  background:var(--gc-glass)!important;
+  box-shadow:var(--gc-shadow)!important;
+  -webkit-backdrop-filter:blur(13px) saturate(118%)!important;
+  backdrop-filter:blur(13px) saturate(118%)!important;
+}
+body:not(.admin-page):has(.hero-section) .annual-event-copy h2{
+  margin:8px 0 14px!important;
+  font-size:clamp(30px,4vw,48px)!important;
+  font-weight:500!important;
+  color:var(--gc-ink)!important;
+}
+body:not(.admin-page):has(.hero-section) .annual-event-copy h2 em{color:var(--gc-gold)!important}
+body:not(.admin-page):has(.hero-section) :is(.annual-event-lead,.annual-event-motto){color:var(--gc-muted)!important;line-height:1.65!important}
+body:not(.admin-page):has(.hero-section) .annual-event-fact{
+  background:rgba(255,255,255,.48)!important;
+  border:1px solid rgba(255,255,255,.7)!important;
+  border-radius:14px!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+body:not(.admin-page):has(.hero-section) .annual-event-poster{
+  position:relative!important;
+  display:block!important;
+  width:100%!important;
+  max-width:360px!important;
+  min-height:0!important;
+  height:auto!important;
+  margin:0 auto!important;
+  padding:0!important;
+  overflow:hidden!important;
+  border:1px solid rgba(255,255,255,.9)!important;
+  border-radius:18px!important;
+  background:rgba(255,255,255,.55)!important;
+  box-shadow:0 8px 22px rgba(37,49,39,.07)!important;
+  cursor:pointer!important;
+  line-height:0!important;
+}
+body:not(.admin-page):has(.hero-section) #annualEventPosterImage{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  max-height:none!important;
+  min-height:0!important;
+  margin:0!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  border:0!important;
+  border-radius:17px!important;
+  background:transparent!important;
+}
+body:not(.admin-page):has(.hero-section) .poster-fallback{
+  position:relative!important;
+  display:block!important;
+  width:100%!important;
+  min-height:430px!important;
+  overflow:hidden!important;
+  background:#1d382d!important;
+}
+body:not(.admin-page):has(.hero-section) .poster-fallback[hidden]{display:none!important}
+body:not(.admin-page):has(.hero-section) .poster-fallback>img{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  opacity:.72!important;
+}
+body:not(.admin-page):has(.hero-section) .poster-fallback-copy{
+  position:absolute!important;
+  inset:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:flex-end!important;
+  align-items:flex-start!important;
+  gap:12px!important;
+  padding:24px!important;
+  background:linear-gradient(180deg,rgba(13,34,26,.06),rgba(13,34,26,.86))!important;
+  color:#fff!important;
+  text-align:left!important;
+  line-height:1.3!important;
+}
+body:not(.admin-page):has(.hero-section) .poster-fallback-copy>span:first-child{
+  color:#e7d3a6!important;
+  font-size:10px!important;
+  letter-spacing:.16em!important;
+  font-weight:600!important;
+}
+body:not(.admin-page):has(.hero-section) .poster-fallback-copy strong{
+  color:#fff!important;
+  font-size:clamp(25px,6vw,36px)!important;
+  font-weight:500!important;
+  line-height:1.05!important;
+  letter-spacing:-.05em!important;
+}
+body:not(.admin-page):has(.hero-section) .poster-fallback-copy>span:nth-child(3){
+  color:#f0d7a4!important;
+  font-size:15px!important;
+  font-weight:500!important;
+}
+body:not(.admin-page):has(.hero-section) .poster-fallback-copy small{color:rgba(255,255,255,.82)!important;font-size:12px!important}
+body:not(.admin-page):has(.hero-section) .poster-open-hint{
+  position:absolute!important;
+  left:9px!important;
+  right:9px!important;
+  bottom:9px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  padding:9px 11px!important;
+  border-radius:12px!important;
+  background:rgba(255,255,255,.78)!important;
+  color:#4b554b!important;
+  font-size:11px!important;
+  font-weight:500!important;
+  line-height:1.2!important;
+  -webkit-backdrop-filter:blur(10px)!important;
+  backdrop-filter:blur(10px)!important;
+}
+
+/* Team section without decorative backplates; people remain on light glass cards. */
+body:not(.admin-page):has(.hero-section) #team.team-section-shell,
+body.team-page .page-main{
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+body:not(.admin-page):has(.hero-section) #team.team-section-shell{
+  padding:0!important;
+  margin:44px auto!important;
+}
+body:not(.admin-page):has(.hero-section) #team.team-section-shell::before,
+body:not(.admin-page):has(.hero-section) #team.team-section-shell::after,
+body.team-page .page-main::before,
+body.team-page .page-main::after,
+body.team-page .page-intro::before,
+body.team-page .page-intro::after{
+  display:none!important;
+  content:none!important;
+  background:none!important;
+  box-shadow:none!important;
+}
+body:not(.admin-page) .people-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+body:not(.admin-page) .person-card{
+  min-width:0!important;
+  overflow:hidden!important;
+  padding:0!important;
+  border:1px solid rgba(255,255,255,.9)!important;
+  border-radius:19px!important;
+  background:rgba(255,255,255,.62)!important;
+  box-shadow:0 6px 20px rgba(37,49,39,.04)!important;
+  -webkit-backdrop-filter:blur(10px)!important;
+  backdrop-filter:blur(10px)!important;
+}
+body:not(.admin-page) .person-card::before,
+body:not(.admin-page) .person-card::after{display:none!important;content:none!important}
+body:not(.admin-page) .person-content{padding:20px!important;background:transparent!important;box-shadow:none!important}
+body:not(.admin-page) .person-content h3{font-size:19px!important;font-weight:500!important;color:var(--gc-ink)!important}
+body:not(.admin-page) .person-kicker,
+body:not(.admin-page) .person-meta,
+body:not(.admin-page) .person-content .person-role{color:#9a8056!important;font-weight:500!important}
+
+/* Subpages: simplified intro, FAQ, ideas and project cards. */
+body:not(.admin-page) :is(.page-intro,.faq-hero,.ideas-intro){
+  max-width:1160px!important;
+  margin:28px auto 30px!important;
+  padding:clamp(22px,4vw,38px)!important;
+  border-radius:24px!important;
+}
+body:not(.admin-page) .faq-hero-orb{display:none!important}
+body:not(.admin-page) .faq-group-icon{border-radius:13px!important;background:var(--gc-gold-soft)!important;box-shadow:none!important}
+body:not(.admin-page) .faq-item{padding:17px 19px!important}
+body:not(.admin-page) .ideas-form-section{padding:22px!important}
+body:not(.admin-page) .idea-form{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+body:not(.admin-page) .project-grid{gap:12px!important}
+body:not(.admin-page) .event-row{padding:17px 20px!important}
+body:not(.admin-page) .gallery-grid{gap:13px!important}
+body:not(.admin-page) .gallery-item{padding:8px!important}
+body:not(.admin-page) .gallery-item img{border-radius:14px!important}
+
+/* Navigation dock: soft frosted surface, without heavy shadow or bulky button plates. */
+body:not(.admin-page) .mobile-dock{
+  border:1px solid rgba(255,255,255,.85)!important;
+  background:rgba(255,255,255,.76)!important;
+  background-image:none!important;
+  box-shadow:0 6px 22px rgba(37,49,39,.07),inset 0 1px 0 rgba(255,255,255,.9)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(120%)!important;
+  backdrop-filter:blur(16px) saturate(120%)!important;
+}
+body:not(.admin-page) .dock-link{font-weight:500!important}
+body:not(.admin-page) .dock-link.is-active{
+  background:rgba(185,154,98,.10)!important;
+  color:#826b46!important;
+}
+body:not(.admin-page) .dock-link .dock-icon{filter:none!important}
+
+/* Mobile: same page canvas everywhere, compact layout and the poster near the top. */
+@media(max-width:700px){
+  html{scroll-padding-top:12px}
+  body:not(.admin-page){
+    background:var(--gc-bg)!important;
+    background-color:var(--gc-bg)!important;
+    background-image:none!important;
+    padding-bottom:calc(94px + env(safe-area-inset-bottom))!important;
+  }
+  body:not(.admin-page)::before,
+  body:not(.admin-page)::after{display:none!important;content:none!important}
+  body:not(.admin-page) :is(main,#home,.annual-team-unified,.annual-event-section,.section-shell,.page-main,.faq-main,.ideas-main,section){
+    background-color:transparent!important;
+    background-image:none!important;
+  }
+  body:not(.admin-page) .site-header{display:none!important}
+  body:not(.admin-page):has(.hero-section) .hero-section{
+    width:100%!important;
+    min-height:min(760px,88svh)!important;
+    margin:0 auto 32px!important;
+    padding:0!important;
+    border-radius:0 0 24px 24px!important;
+    align-items:flex-end!important;
+    background:#263c32!important;
+  }
+  body:not(.admin-page):has(.hero-section) .hero-section::before{
+    background:linear-gradient(180deg,rgba(17,31,24,.03) 0%,rgba(17,31,24,.10) 35%,rgba(17,31,24,.82) 100%)!important;
+  }
+  body:not(.admin-page):has(.hero-section) .hero-section::after{display:none!important;content:none!important}
+  body:not(.admin-page):has(.hero-section) .hero-background-image{
+    object-fit:cover!important;
+    object-position:center top!important;
+    background:#263c32!important;
+  }
+  body:not(.admin-page):has(.hero-section) .hero-copy{
+    width:100%!important;
+    max-width:none!important;
+    padding:0 20px 24px!important;
+    background:transparent!important;
+    border:0!important;
+    box-shadow:none!important;
+  }
+  body:not(.admin-page):has(.hero-section) .hero-copy h1{
+    font-size:clamp(35px,9vw,48px)!important;
+    margin:12px 0!important;
+    line-height:1.04!important;
+  }
+  body:not(.admin-page):has(.hero-section) .hero-copy>p{font-size:14px!important;line-height:1.55!important}
+  body:not(.admin-page):has(.hero-section) .hero-actions{
+    flex-wrap:wrap!important;
+    gap:10px!important;
+    margin-top:17px!important;
+  }
+  body:not(.admin-page):has(.hero-section) .hero-primary{min-height:44px!important;padding:0 17px!important}
+  body:not(.admin-page):has(.hero-section) .hero-social-links{
+    margin-left:-7px!important;
+    gap:7px!important;
+    background:transparent!important;
+    border:0!important;
+    box-shadow:none!important;
+    padding:0!important;
+  }
+  body:not(.admin-page):has(.hero-section) .hero-social-links a{
+    width:35px!important;height:35px!important;
+    border:0!important;background:transparent!important;box-shadow:none!important;
+  }
+  body:not(.admin-page):has(.hero-section) .hero-social-links img{width:24px!important;height:24px!important}
+  body:not(.admin-page):has(.hero-section) .stories-section{margin:0 0 12px!important}
+  body:not(.admin-page):has(.hero-section) .story-ring,
+  body:not(.admin-page):has(.hero-section) .story-ring.snow-globe,
+  body:not(.admin-page):has(.hero-section) .memory-bubble .snow-globe{
+    width:61px!important;height:61px!important;min-width:61px!important;
+    border-width:1.5px!important;padding:3px!important;
+    background:rgba(255,255,255,.12)!important;
+    box-shadow:none!important;
+  }
+  body:not(.admin-page):has(.hero-section) .story-bubble,
+  body:not(.admin-page):has(.hero-section) .memory-bubble{
+    flex-basis:65px!important;width:65px!important;min-width:65px!important;
+    margin:0!important;padding:0!important;
+  }
+  body:not(.admin-page) :is(.section-shell,.team-section-shell){
+    width:calc(100% - 30px)!important;
+    margin:36px auto!important;
+    padding:0!important;
+  }
+  body:not(.admin-page) .section-heading{display:block!important;margin-bottom:16px!important}
+  body:not(.admin-page) .section-heading h2{font-size:32px!important;margin:8px 0!important}
+  body:not(.admin-page) .section-heading>p{font-size:13px!important;margin:8px 0 0!important}
+  body:not(.admin-page) .annual-team-unified{margin:0 auto 34px!important;padding:0!important}
+  body:not(.admin-page) .annual-event-section{width:calc(100% - 24px)!important;margin:0 auto 28px!important;padding:0!important}
+  body:not(.admin-page) .annual-event-inner{
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;
+    gap:16px!important;width:100%!important;margin:0!important;padding:17px!important;
+    border-radius:21px!important;
+  }
+  body:not(.admin-page) .annual-event-poster{
+    order:-1!important;
+    width:min(100%,360px)!important;max-width:360px!important;
+    min-height:0!important;margin:0 auto!important;
+    border-radius:16px!important;
+  }
+  body:not(.admin-page) #annualEventPosterImage{width:100%!important;height:auto!important;max-height:none!important}
+  body:not(.admin-page) .poster-fallback{min-height:410px!important}
+  body:not(.admin-page) .annual-event-copy h2{font-size:29px!important;margin:8px 0!important}
+  body:not(.admin-page) .annual-event-facts{gap:9px!important;margin-top:14px!important}
+  body:not(.admin-page) .annual-event-fact{padding:8px!important}
+  body:not(.admin-page) .people-grid{grid-template-columns:1fr!important;gap:10px!important}
+  body:not(.admin-page) #team.team-section-shell{margin:34px auto!important;padding:0!important}
+  body:not(.admin-page) .person-card{border-radius:17px!important}
+  body:not(.admin-page) .person-content{padding:16px!important}
+  body:not(.admin-page) .committee-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+  body:not(.admin-page) .committee-card{padding:14px!important}
+  body:not(.admin-page) .committee-card h3{font-size:16px!important}
+  body:not(.admin-page) .project-grid{gap:9px!important}
+  body:not(.admin-page) .event-row{padding:14px!important;border-radius:16px!important}
+  body:not(.admin-page) .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+  body:not(.admin-page) .gallery-item{padding:6px!important;border-radius:14px!important}
+  body:not(.admin-page) .gallery-item img{height:138px!important}
+  body:not(.admin-page) :is(.page-intro,.faq-hero,.ideas-intro){
+    width:calc(100% - 28px)!important;
+    margin:14px auto 22px!important;
+    padding:20px!important;
+    border-radius:20px!important;
+  }
+  body:not(.admin-page) .faq-hero-orb{display:none!important}
+  body:not(.admin-page) .faq-group{width:calc(100% - 28px)!important;margin:12px auto!important}
+  body:not(.admin-page) .ideas-form-section{width:calc(100% - 28px)!important;margin:14px auto!important;padding:15px!important}
+  body:not(.admin-page) .idea-form{width:100%!important;padding:0!important}
+  body:not(.admin-page) .site-footer{padding:20px 16px calc(18px + env(safe-area-inset-bottom))!important}
+  body:not(.admin-page) .mobile-dock{
+    left:10px!important;right:10px!important;
+    bottom:calc(8px + env(safe-area-inset-bottom))!important;
+    width:auto!important;height:66px!important;min-height:66px!important;max-height:66px!important;
+    display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    align-items:center!important;gap:2px!important;padding:5px!important;
+    border-radius:21px!important;overflow:hidden!important;
+  }
+  body:not(.admin-page) .dock-link{height:54px!important;gap:3px!important;border-radius:15px!important}
+  body:not(.admin-page) .dock-link small{font-size:9px!important;font-weight:500!important}
+}
+@media(max-width:360px){
+  body:not(.admin-page) .committee-grid{grid-template-columns:1fr!important}
+  body:not(.admin-page):has(.hero-section) .hero-copy h1{font-size:34px!important}
+  body:not(.admin-page) .mobile-dock{left:7px!important;right:7px!important}
+}
+@media(min-width:701px){
+  body:not(.admin-page) .mobile-dock{display:none!important}
+  body:not(.admin-page) .hero-social-links{margin-left:0!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  body:not(.admin-page) *,body:not(.admin-page) *::before,body:not(.admin-page) *::after{
+    transition:none!important;animation:none!important;
+  }
+}

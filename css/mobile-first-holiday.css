@@ -29,3 +29,14 @@ main{width:100%;overflow:clip}.hero-section{position:relative!important;isolatio
 .dock-link{display:flex!important;min-width:0!important;height:55px!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;border-radius:16px!important;text-decoration:none!important;color:#77796f!important;background:transparent!important}.dock-link .dock-icon{display:grid!important;place-items:center!important;width:25px!important;height:25px!important;font-size:23px!important;line-height:1!important;color:#9b8357!important}.dock-link .dock-icon img{width:22px!important;height:22px!important;object-fit:contain!important}.dock-link small{font-size:9px!important;font-weight:750!important;white-space:nowrap!important;color:inherit!important}.dock-link.is-active{background:#eaf0e8!important;color:var(--forest)!important}.dock-link.is-active .dock-icon{color:var(--forest)!important}.push-invite{left:12px!important;right:12px!important;bottom:90px!important;width:auto!important}}
 @media(max-width:360px){.committee-grid{grid-template-columns:1fr!important}.hero-copy h1{font-size:35px!important}.dock-link small{font-size:8px!important}.mobile-dock{left:7px!important;right:7px!important}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+
+/* Follow-up: keep the mobile interface focused on the page and bottom dock. */
+@media(max-width:700px){
+  body .site-header{display:none!important}
+  body{padding-top:env(safe-area-inset-top)!important}
+}
+/* Improve definition copy contrast without a heavy glow. */
+.hero-copy>p{
+  text-shadow:0 1px 3px rgba(0,0,0,.42)!important;
+}

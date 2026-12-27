@@ -7915,3 +7915,46 @@ html body:has(.hero-section) .annual-team-unified #team.team-section-shell::befo
     border-radius:10px!important;
   }
 }
+
+
+/* Lightweight rounded-glass finish for Stories, memories and the admin editor. */
+.stories-rail{scroll-snap-type:x proximity;scrollbar-width:none}
+.stories-rail::-webkit-scrollbar{display:none}
+.memory-bubble{border-radius:20px!important;transition:transform .16s ease!important}
+.memory-bubble:active{transform:scale(.97)}
+.memory-bubble .snow-globe{box-shadow:inset 0 0 0 1px rgba(255,255,255,.82),0 4px 12px rgba(42,72,65,.10)!important}
+.memory-bubble .snow-globe img{filter:saturate(.84)!important}
+.globe-snow{background:linear-gradient(145deg,rgba(255,255,255,.24),transparent 62%)!important}
+.story-viewer{backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important;background:rgba(26,35,31,.78)!important}
+.story-viewer-card{border:1px solid rgba(255,255,255,.35)!important;border-radius:26px!important;box-shadow:0 16px 46px rgba(0,0,0,.24)!important}
+.story-progress span{background:rgba(255,255,255,.32)!important}.story-progress span.is-active{background:#fff!important}
+.story-viewer-caption{padding-bottom:max(22px,env(safe-area-inset-bottom))!important}
+.project-detail-card,.event-row.project-detail-card{border:1px solid rgba(255,255,255,.9)!important;border-radius:21px!important;background:rgba(255,255,255,.74)!important;box-shadow:0 5px 18px rgba(54,58,47,.045)!important;backdrop-filter:blur(7px)!important;-webkit-backdrop-filter:blur(7px)!important;transition:transform .16s ease,border-color .16s ease!important}
+.project-detail-card:active{transform:scale(.992)}
+.project-detail-card.event-upcoming{background:linear-gradient(120deg,rgba(255,249,230,.96),rgba(247,235,203,.88))!important;border-color:rgba(190,148,57,.38)!important;box-shadow:0 5px 16px rgba(166,125,39,.07)!important}
+.project-archive-toggle{border-radius:999px!important;padding:8px 12px!important;text-decoration:none!important}
+.admin-card,.admin-login-card,.admin-subsection{border-radius:22px!important;border:1px solid rgba(255,255,255,.88)!important;background:rgba(255,255,255,.78)!important;box-shadow:0 7px 22px rgba(45,53,43,.055)!important;backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important}
+.story-editor-stage{overflow:hidden!important;border-radius:20px!important;border:1px solid rgba(255,255,255,.9)!important;background:rgba(245,247,241,.82)!important;box-shadow:inset 0 1px 5px rgba(40,50,42,.04)!important}
+.story-editor-stage img,.story-editor-stage video{border-radius:18px!important}
+.story-editor-controls{gap:10px!important}
+.story-editor-controls>label{padding:12px!important;border:1px solid rgba(255,255,255,.9)!important;border-radius:15px!important;background:rgba(255,255,255,.62)!important}
+.admin-list-row{padding:12px 13px!important;border:1px solid rgba(164,151,121,.15)!important;border-radius:15px!important;background:rgba(255,255,255,.55)!important}
+.admin-list-row>div:last-child{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:3px}
+.admin-list-row button{border-radius:999px!important;padding:8px 11px!important;background:rgba(245,239,220,.72)!important}
+.admin-card input:not([type=file]),.admin-card textarea,.admin-card select{border-radius:14px!important;background:rgba(255,255,255,.78)!important}
+.primary-button,.soft-button,.danger-button{min-height:42px!important;transition:transform .15s ease,filter .15s ease!important}
+.primary-button:active,.soft-button:active,.danger-button:active{transform:scale(.98)}
+@media(max-width:700px){
+ .stories-rail{gap:13px!important;padding:9px 2px 14px!important}
+ .memory-bubble{flex-basis:84px!important;width:84px!important}
+ .memory-bubble .story-ring.snow-globe{width:74px!important;height:74px!important}
+ .admin-columns{gap:12px!important}
+ .admin-card,.admin-login-card{padding:17px!important;border-radius:20px!important}
+ .admin-list-row{align-items:flex-start!important;flex-wrap:wrap!important}
+ .admin-list-row>div:last-child{width:100%;justify-content:flex-start!important}
+ .story-editor-controls{display:grid!important;grid-template-columns:1fr 1fr!important}
+ .story-editor-controls>label{min-width:0!important}
+ .story-viewer{padding:10px!important}
+ .story-viewer-card{width:min(420px,100%)!important;height:min(760px,88dvh)!important;border-radius:23px!important}
+}
+@media(prefers-reduced-motion:reduce){.memory-bubble,.project-detail-card,.primary-button,.soft-button,.danger-button{transition:none!important}}

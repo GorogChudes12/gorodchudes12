@@ -267,7 +267,7 @@
     storyHoldActive=false;$('storyViewer')?.classList.remove('story-holding');
     const video=$('storyViewerVideo');
     if(storyHoldWasPlaying&&video&&!video.hidden)video.play().catch(()=>{});
-    if(video?.hidden&&storyAutoCloseRemaining>0)startStoryAutoClose(storyAutoCloseRemaining);
+    if(storyAutoCloseRemaining>0)startStoryAutoClose(storyAutoCloseRemaining);
     storyHoldWasPlaying=false;
   }
   function closeStory(){clearTimeout(storyAutoCloseTimer);storyAutoCloseTimer=null;const viewer=$('storyViewer');if(viewer){viewer.hidden=true;viewer.classList.remove('story-enter');const video=$('storyViewerVideo');if(video){video.pause();video.onended=null;video.ontimeupdate=null;video.removeAttribute('src');video.load();}viewer.classList.remove('story-video-progress');viewer.style.removeProperty('--story-video-remaining');document.body.classList.remove('story-open');}setStoryDockHidden(false);}

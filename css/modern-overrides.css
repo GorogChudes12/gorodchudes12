@@ -735,3 +735,64 @@ body:not(.admin-page) .dock-link .dock-icon{filter:none!important}
     transition:none!important;animation:none!important;
   }
 }
+
+
+/* Specificity guard for legacy Christmas-bauble selectors in the older stylesheet. */
+html body:has(.hero-section) .hero-section .stories-section .story-bubble{
+  margin-top:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+html body:has(.hero-section) .hero-section .stories-section .story-bubble::before,
+html body:has(.hero-section) .hero-section .stories-section .story-bubble::after,
+html body:has(.hero-section) .hero-section .stories-section .story-ring::before,
+html body:has(.hero-section) .hero-section .stories-section .story-ring::after{
+  display:none!important;
+  content:none!important;
+  background:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+html body:has(.hero-section) .hero-section .stories-section .story-ring,
+html body:has(.hero-section) .hero-section .stories-section .story-ring.snow-globe{
+  width:64px!important;
+  height:64px!important;
+  min-width:64px!important;
+  padding:3px!important;
+  border:1.5px solid rgba(236,218,176,.9)!important;
+  border-radius:50%!important;
+  background:rgba(255,255,255,.14)!important;
+  box-shadow:0 0 0 1px rgba(255,255,255,.16)!important;
+  overflow:hidden!important;
+}
+html body:has(.hero-section) .hero-section .stories-section .story-ring img,
+html body:has(.hero-section) .hero-section .stories-section .story-ring video{
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  border:0!important;
+  border-radius:50%!important;
+  filter:none!important;
+  box-shadow:none!important;
+}
+html body:has(.hero-section) .section-shell:not(.team-section-shell)::after,
+html body:has(.hero-section) .annual-team-unified::before,
+html body:has(.hero-section) .annual-team-unified::after,
+html body:has(.hero-section) #team.team-section-shell::before,
+html body:has(.hero-section) #team.team-section-shell::after{
+  display:none!important;
+  content:none!important;
+  background:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+html body:has(.hero-section) .annual-team-unified #team.team-section-shell{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}

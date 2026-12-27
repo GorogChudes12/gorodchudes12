@@ -8113,3 +8113,22 @@ body.admin-page .admin-tab[hidden],body.admin-page #adminHeaderTabs[hidden]{disp
  body.admin-page .admin-list-row:hover{border-color:rgba(184,148,72,.3)!important}
 }
 @media(prefers-reduced-motion:reduce){body.admin-page *{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Gallery editor proportions: balanced split on desktop, stacked on phones. */
+body.admin-page #tab-gallery>.admin-columns{display:grid!important;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)!important;gap:18px!important;align-items:start!important}
+body.admin-page #tab-gallery #galleryForm,body.admin-page #tab-gallery>.admin-columns>.admin-card{min-width:0!important;width:100%!important}
+body.admin-page #tab-gallery #galleryPreview{display:block;width:100%;max-width:100%;max-height:300px;object-fit:contain;margin:12px auto 2px;border-radius:14px;background:#f7f7f4}
+body.admin-page #tab-gallery .gallery-admin-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+body.admin-page #tab-gallery .gallery-admin-list>*{min-width:0;max-width:100%}
+body.admin-page #tab-gallery .gallery-admin-list img{display:block;width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;border-radius:12px}
+body.admin-page #tab-gallery .gallery-admin-list button{min-height:38px;border-radius:10px!important}
+@media(min-width:1100px){body.admin-page #tab-gallery .gallery-admin-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){
+ body.admin-page #tab-gallery>.admin-columns{display:flex!important;flex-direction:column!important;gap:12px!important}
+ body.admin-page #tab-gallery #galleryForm,body.admin-page #tab-gallery>.admin-columns>.admin-card{width:100%!important}
+ body.admin-page #tab-gallery .gallery-admin-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ body.admin-page #tab-gallery #galleryPreview{max-height:230px}
+}
+@media(max-width:360px){body.admin-page #tab-gallery .gallery-admin-list{grid-template-columns:1fr}}
+/* Keep the existing gallery action button styling unchanged. */

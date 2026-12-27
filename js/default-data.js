@@ -36,6 +36,12 @@ window.GOROD_DEFAULTS = {
     teamPageTitle:'Наша команда',
     teamPageText:'Знакомьтесь с командой ученического самоуправления «Город ЧУДЕС».',
     projectsPageTitle:'Наши проекты',
-    projectsPageText:'Школьные инициативы, проекты и мероприятия ученического самоуправления.'
+    projectsPageText:'Школьные инициативы, проекты и мероприятия ученического самоуправления.',
+    concertTitle:'Новогодний концерт «Город ЧУДЕС»',
+    concertDescription:'Приглашаем учеников, педагогов и гостей на праздничную программу. Вас ждут музыка, творческие номера, поздравления и новогоднее настроение!',
+    concertDate:'29 декабря 2026 года · 14:30',
+    concertLocation:'МБОУ СОШ №12, второй корпус',
+    concertNote:'Пусть Новый год принесёт нам чудо!',
+    concertPoster:'https://d2jqrm6oza8nb6.cloudfront.net/datasets/ca4bb312-c9ce-4096-9dff-63a69fbad03b.webp?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiYTA1MGIyYTMxY2RiYzliOCIsImJ1Y2tldCI6InJ1bndheS1kYXRhc2V0cyIsImV4cCI6MTc5ODUxMzU3MX0.AA10fy47dD5X7ACr-7NWVzikWDrTfC0k1hyzM6-5HEI'
   }
 };

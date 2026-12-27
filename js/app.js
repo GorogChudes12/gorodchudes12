@@ -112,6 +112,7 @@
   function renderHome() {
     if($('homeTitle'))$('homeTitle').innerHTML=esc(data.settings.homeTitle).replace('«Город ЧУДЕС»','<em>«Город ЧУДЕС»</em>');
     if($('homeText'))$('homeText').textContent=data.settings.homeText;
+    renderAnnualEvent();
     if($('joinDescription'))$('joinDescription').textContent=data.settings.joinDescription||defaults.settings.joinDescription;
     if($('joinStatusTitle'))$('joinStatusTitle').textContent=data.settings.joinOpen?'Набор открыт':'Набор временно закрыт';
     if($('joinStatusText'))$('joinStatusText').textContent=data.settings.joinOpen?'Оставь заявку и стань частью команды.':'Следи за обновлениями в наших сообществах.';
@@ -332,13 +333,18 @@
     if(others.length)html+=`<section class="team-group"><div class="section-heading"><div><span class="eyebrow">КОМАНДА</span><h2>Участники</h2></div><span class="count-pill">${others.length}</span></div><div class="people-grid">${others.map(card).join('')}</div></section>`;
     root.innerHTML=html||'<p class="empty-state">Состав команды скоро появится.</p>';
   }
+  function renderAnnualEvent(){const s=data.settings||{};const t=$('annualEventTitle'),l=document.querySelector('.annual-event-lead'),m=document.querySelector('.annual-event-motto');if(t)t.textContent=s.concertTitle||defaults.settings.concertTitle;if(l)l.textContent=s.concertDescription||defaults.settings.concertDescription;if(m)m.textContent=s.concertNote||defaults.settings.concertNote;const facts=document.querySelectorAll('.annual-event-fact b');if(facts[0])facts[0].textContent=s.concertDate||defaults.settings.concertDate;if(facts[1])facts[1].textContent=s.concertLocation||defaults.settings.concertLocation;const img=$('annualEventPosterImage');if(img&&s.concertPoster)img.src=s.concertPoster;}
+  function openContentDetail(o){const d=$('contentDetailDialog');if(!d)return;$('contentDetailTitle').textContent=o.title||'Подробнее';$('contentDetailDescription').textContent=o.description||'';$('contentDetailKicker').textContent=o.kicker||'ПОДРОБНОСТИ';const i=$('contentDetailImage');i.hidden=!o.image;i.src=o.image||'';i.alt=o.title||'';$('contentDetailMeta').textContent=o.meta||'';if(d.showModal)d.showModal();else d.setAttribute('open','');}
+  const detailDialog=$('contentDetailDialog');if(detailDialog){detailDialog.querySelector('.detail-dialog-close')?.addEventListener('click',()=>detailDialog.close());detailDialog.addEventListener('click',e=>{if(e.target===detailDialog)detailDialog.close();});}
+  $('openAnnualEventDetails')?.addEventListener('click',()=>openContentDetail({title:data.settings.concertTitle||defaults.settings.concertTitle,description:data.settings.concertDescription||defaults.settings.concertDescription,image:data.settings.concertPoster||defaults.settings.concertPoster,kicker:'НОВОГОДНИЙ КОНЦЕРТ',meta:[data.settings.concertDate||defaults.settings.concertDate,data.settings.concertLocation||defaults.settings.concertLocation,data.settings.concertNote||defaults.settings.concertNote].join(' · ')}));
   function renderProjects() {
     const root=$('projectGrid'); if(!root)return;
     root.innerHTML=data.projects.map(p=>{
       const upcoming=p.status==='Планируется';
-      return `<article class="event-row ${upcoming?'event-upcoming':''}"><span class="event-date">${upcoming?'СКОРО':esc(p.date||'Дата уточняется')}</span><div class="event-copy"><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p></div><span class="event-arrow" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></article>`;
+      return `<button type="button" class="event-row project-detail-card ${upcoming?'event-upcoming':''}" data-project-detail="${esc(p.id)}"><span class="event-date">${upcoming?'СКОРО':esc(p.date||'Дата уточняется')}</span><span class="event-copy">${p.image_url?`<img class="project-card-thumb" src="${esc(p.image_url)}" alt="" loading="lazy">`:''}<span class="project-card-text"><b>${esc(p.title)}</b><small>${esc(p.description)}</small></span></span><span class="event-arrow" aria-hidden="true">↗</span></button>`;
     }).join('');
     if($('projectEmpty'))$('projectEmpty').hidden=data.projects.length>0;
+    root.querySelectorAll('[data-project-detail]').forEach(card=>card.addEventListener('click',()=>{const p=data.projects.find(item=>item.id===card.dataset.projectDetail);if(p)openContentDetail({title:p.title,description:p.description,image:p.image_url,kicker:'ПРОЕКТ «ГОРОДА ЧУДЕС»',meta:[p.date,p.status].filter(Boolean).join(' · ')});}));
   }
 
   // Поиск по содержимому сайта и локальный центр новых публикаций.
@@ -911,11 +917,12 @@
       form.onsubmit=e=>{e.preventDefault();data.settings[key]=url.value.trim();save('Изображение обновлено.');};
     });
     $('homeTitleInput').value=data.settings.homeTitle;$('homeTextInput').value=data.settings.homeText;
+    $('concertTitleInput').value=data.settings.concertTitle||defaults.settings.concertTitle;$('concertDescriptionInput').value=data.settings.concertDescription||defaults.settings.concertDescription;$('concertDateInput').value=data.settings.concertDate||defaults.settings.concertDate;$('concertLocationInput').value=data.settings.concertLocation||defaults.settings.concertLocation;$('concertNoteInput').value=data.settings.concertNote||defaults.settings.concertNote;$('concertPosterInput').value=data.settings.concertPoster||defaults.settings.concertPoster;$('concertPosterPreview').src=$('concertPosterInput').value;$('concertPosterPreview').hidden=!$('concertPosterInput').value;$('concertPosterFile').onchange=e=>compressImage(e.target.files[0],url=>{$('concertPosterInput').value=url;$('concertPosterPreview').src=url;$('concertPosterPreview').hidden=false;});
     if($('joinOpenInput'))$('joinOpenInput').checked=!!data.settings.joinOpen;
     if($('joinDescriptionInput'))$('joinDescriptionInput').value=data.settings.joinDescription||defaults.settings.joinDescription;
     const textInputs={homeSectionTitleInput:'homeSectionTitle',committeesTitleInput:'committeesTitle',galleryTitleInput:'galleryTitle',teamPageTitleInput:'teamPageTitle',teamPageTextInput:'teamPageText',projectsPageTitleInput:'projectsPageTitle',projectsPageTextInput:'projectsPageText'};
     Object.entries(textInputs).forEach(([id,key])=>{if($(id))$(id).value=data.settings[key]||'';});
-    $('textsForm').onsubmit=e=>{e.preventDefault();data.settings.homeTitle=val('homeTitleInput');data.settings.homeText=val('homeTextInput');data.settings.joinOpen=$('joinOpenInput').checked;data.settings.joinDescription=val('joinDescriptionInput');
+    $('textsForm').onsubmit=e=>{e.preventDefault();data.settings.homeTitle=val('homeTitleInput');data.settings.homeText=val('homeTextInput');data.settings.concertTitle=val('concertTitleInput');data.settings.concertDescription=val('concertDescriptionInput');data.settings.concertDate=val('concertDateInput');data.settings.concertLocation=val('concertLocationInput');data.settings.concertNote=val('concertNoteInput');data.settings.concertPoster=val('concertPosterInput');data.settings.joinOpen=$('joinOpenInput').checked;data.settings.joinDescription=val('joinDescriptionInput');
       const textInputs={homeSectionTitleInput:'homeSectionTitle',committeesTitleInput:'committeesTitle',galleryTitleInput:'galleryTitle',teamPageTitleInput:'teamPageTitle',teamPageTextInput:'teamPageText',projectsPageTitleInput:'projectsPageTitle',projectsPageTextInput:'projectsPageText'};
       Object.entries(textInputs).forEach(([id,key])=>{if($(id))data.settings[key]=val(id);});
       save('Тексты сайта обновлены.');};

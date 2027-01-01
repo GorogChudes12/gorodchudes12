@@ -1,5 +1,34 @@
-const CACHE_NAME='gorod-chudes-pwa-v115';
-const APP_SHELL=['./','./index.html','./offline.html','./css/style.css?v=123','./js/supabase.js','./js/default-data.js','./js/app.js?v=46','./js/dock.js?v=9','./js/push-notifications.js?v=8','./js/liquid-glass-library.js?v=3','./manifest.webmanifest?v=3','./images/logo-no-fon.png?v=3'];
+'use strict';
+
+const CACHE_NAME='gorod-chudes-mobile-v3';
+const APP_SHELL=[
+  './',
+  './index.html',
+  './team.html',
+  './projects.html',
+  './ideas.html',
+  './faq.html',
+  './admin.html',
+  './offline.html',
+  './css/style.css?v=172',
+  './css/mobile-first-holiday.css?v=1',
+  './css/modern-overrides.css?v=1',
+  './js/supabase.js',
+  './js/default-data.js',
+  './js/app.js?v=48',
+  './js/dock.js?v=10',
+  './js/faq.js?v=5',
+  './js/push-notifications.js?v=8',
+  './js/pwa.js?v=1',
+  './manifest.webmanifest?v=3',
+  './images/logo-no-fon.png',
+  './images/logo-no-fon.png?v=3',
+  './images/new-year-hero.webp',
+  './images/vklogo.png',
+  './images/max-icon.png',
+  './images/IMG_6560.png',
+  './images/IMG_6561.png'
+];
 
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
@@ -12,7 +41,10 @@ self.addEventListener('install',event=>{
 self.addEventListener('activate',event=>{
   event.waitUntil((async()=>{
     const keys=await caches.keys();
-    await Promise.all(keys.filter(key=>key.startsWith('gorod-chudes-pwa-')&&key!==CACHE_NAME).map(key=>caches.delete(key)));
+    await Promise.all(
+      keys.filter(key=>key.startsWith('gorod-chudes-mobile-')&&key!==CACHE_NAME)
+        .map(key=>caches.delete(key))
+    );
     await self.clients.claim();
   })());
 });
@@ -22,28 +54,35 @@ self.addEventListener('fetch',event=>{
   if(request.method!=='GET'||request.headers.has('range'))return;
   const url=new URL(request.url);
   if(url.origin!==self.location.origin)return;
+
   if(request.mode==='navigate'){
     event.respondWith((async()=>{
       try{
         const response=await fetch(request);
-        if(response.ok){const cache=await caches.open(CACHE_NAME);cache.put(request,response.clone());}
+        if(response.ok){
+          const cache=await caches.open(CACHE_NAME);
+          await cache.put(request,response.clone());
+        }
         return response;
       }catch(error){
-        return await caches.match(request)||await caches.match('./index.html')||await caches.match('./offline.html');
+        return await caches.match(request)
+          ||await caches.match('./index.html')
+          ||await caches.match('./offline.html');
       }
     })());
     return;
   }
+
   if(/\.(?:mp4|webm|mov)$/i.test(url.pathname))return;
-  // JavaScript всегда сначала проверяем в сети: не оставляем посетителям
-  // устаревший скрипт, который может показывать пустые разделы.
+
+  // JavaScript stays network-first so visitors do not keep an outdated app bundle.
   if(/\.js$/i.test(url.pathname)){
     event.respondWith((async()=>{
       try{
         const response=await fetch(request,{cache:'no-store'});
         if(response.ok&&response.type==='basic'){
           const cache=await caches.open(CACHE_NAME);
-          cache.put(request,response.clone());
+          await cache.put(request,response.clone());
         }
         return response;
       }catch(error){
@@ -52,14 +91,20 @@ self.addEventListener('fetch',event=>{
     })());
     return;
   }
+
   event.respondWith((async()=>{
     const cached=await caches.match(request);
     if(cached)return cached;
     try{
       const response=await fetch(request);
-      if(response.ok&&response.type==='basic'){const cache=await caches.open(CACHE_NAME);cache.put(request,response.clone());}
+      if(response.ok&&response.type==='basic'){
+        const cache=await caches.open(CACHE_NAME);
+        await cache.put(request,response.clone());
+      }
       return response;
-    }catch(error){return cached||Response.error();}
+    }catch(error){
+      return cached||Response.error();
+    }
   })());
 });
 

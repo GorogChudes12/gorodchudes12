@@ -1,0 +1,1687 @@
+
+/* Gorod Chudes · unified minimal liquid-glass design.
+   CSS-only glass. No shaders, particles, decorative ornaments or background patterns. */
+
+:root{
+  --gc-bg:#f5f6f3;
+  --gc-ink:#343a35;
+  --gc-muted:#747b74;
+  --gc-line:rgba(70,84,72,.10);
+  --gc-glass:rgba(255,255,255,.68);
+  --gc-glass-strong:rgba(255,255,255,.84);
+  --gc-gold:#b99a62;
+  --gc-gold-soft:rgba(185,154,98,.12);
+  --gc-radius:22px;
+  --gc-shadow:0 8px 26px rgba(37,49,39,.045),inset 0 1px 0 rgba(255,255,255,.82);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body,body *{font-family:"Manrope",Arial,sans-serif!important}
+body{
+  color:var(--gc-ink)!important;
+  font-weight:400!important;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+body:not(.admin-page){
+  background:var(--gc-bg)!important;
+  background-color:var(--gc-bg)!important;
+  background-image:none!important;
+}
+body:not(.admin-page)::before,
+body:not(.admin-page)::after{display:none!important;content:none!important}
+body:not(.admin-page) :is(h1,h2,h3,h4,h5,strong,b){
+  font-weight:500!important;
+  letter-spacing:-.035em;
+}
+body:not(.admin-page) :is(p,li,label,small){font-weight:400}
+body:not(.admin-page) main,
+body:not(.admin-page) #home,
+body:not(.admin-page) section,
+body:not(.admin-page) .annual-team-unified,
+body:not(.admin-page) .section-shell,
+body:not(.admin-page) .page-main,
+body:not(.admin-page) .faq-main,
+body:not(.admin-page) .ideas-main{
+  background-color:transparent!important;
+  background-image:none!important;
+}
+body:not(.admin-page) main{overflow:visible!important}
+body:not(.admin-page) :is(.site-header,.page-intro,.faq-hero,.faq-group,.faq-item,.update-item,.ideas-intro,.idea-section,.ideas-form-section,.admin-login-card){
+  border:1px solid rgba(255,255,255,.82)!important;
+  background:var(--gc-glass)!important;
+  box-shadow:var(--gc-shadow)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(118%)!important;
+  backdrop-filter:blur(14px) saturate(118%)!important;
+}
+body:not(.admin-page) .site-header{
+  border-radius:20px!important;
+  padding:10px 16px!important;
+}
+body:not(.admin-page) .brand b{font-weight:600!important;letter-spacing:.015em!important}
+body:not(.admin-page) .brand small{font-weight:400!important;color:var(--gc-muted)!important}
+body:not(.admin-page) :is(.main-nav a,.subpage-nav a){
+  color:#626b62!important;
+  font-weight:500!important;
+  border-radius:12px!important;
+  transition:background .18s ease,color .18s ease!important;
+}
+body:not(.admin-page) :is(.main-nav a:hover,.main-nav a.active,.subpage-nav a:hover,.subpage-nav a.active){
+  background:rgba(185,154,98,.11)!important;
+  color:#80683d!important;
+}
+body:not(.admin-page) .eyebrow{
+  color:#a48855!important;
+  font-weight:600!important;
+  letter-spacing:.13em!important;
+}
+body:not(.admin-page) :is(.page-intro h1,.faq-hero h1,.ideas-intro h1,.section-heading h2,.annual-event-copy h2){
+  color:var(--gc-ink)!important;
+  font-weight:500!important;
+  letter-spacing:-.055em!important;
+  line-height:1.08!important;
+}
+body:not(.admin-page) :is(.page-intro h1 em,.faq-hero h1 em,.ideas-intro h1 em,.section-heading h2 em,.annual-event-copy h2 em){
+  color:var(--gc-gold)!important;
+  font-style:normal!important;
+}
+body:not(.admin-page) :is(.page-intro p,.faq-hero p,.ideas-intro p,.section-heading>p){
+  color:var(--gc-muted)!important;
+  line-height:1.65!important;
+  font-weight:400!important;
+}
+body:not(.admin-page) :is(.section-shell,.team-section-shell){
+  width:min(1160px,calc(100% - 44px))!important;
+  margin:48px auto!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+body:not(.admin-page) .section-heading{margin:0 0 20px!important}
+body:not(.admin-page) :is(.feature-card,.committee-card,.person-card,.project-card,.event-row,.gallery-item,.faq-item,.update-item,.idea-form,.ideas-form-section,.empty-state,.annual-event-inner){
+  border:1px solid rgba(255,255,255,.88)!important;
+  border-radius:20px!important;
+  background:var(--gc-glass)!important;
+  box-shadow:var(--gc-shadow)!important;
+  -webkit-backdrop-filter:blur(12px) saturate(116%)!important;
+  backdrop-filter:blur(12px) saturate(116%)!important;
+}
+body:not(.admin-page) :is(.feature-card,.committee-card,.person-card,.project-card,.event-row,.gallery-item,.faq-item,.update-item,.idea-form){
+  color:var(--gc-ink)!important;
+}
+body:not(.admin-page) :is(.feature-card h3,.committee-card h3,.person-card h3,.project-card h3,.event-row h3,.faq-item summary){
+  color:var(--gc-ink)!important;
+  font-weight:500!important;
+}
+body:not(.admin-page) :is(.feature-card p,.committee-card p,.person-card p,.project-card p,.event-row p,.gallery-item figcaption,.faq-item p,.update-item p){
+  color:var(--gc-muted)!important;
+  font-weight:400!important;
+  line-height:1.6!important;
+}
+body:not(.admin-page) :is(button,.button,.hero-primary,.soft-button){
+  font-family:"Manrope",Arial,sans-serif!important;
+  font-weight:500!important;
+  transition:transform .18s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease!important;
+}
+body:not(.admin-page) :is(button,.button):active{transform:scale(.985)}
+body:not(.admin-page) :is(input,textarea,select){
+  border:1px solid rgba(70,84,72,.14)!important;
+  border-radius:13px!important;
+  background:rgba(255,255,255,.82)!important;
+  box-shadow:none!important;
+  color:var(--gc-ink)!important;
+  font:400 15px "Manrope",Arial,sans-serif!important;
+}
+body:not(.admin-page) :is(input,textarea,select):focus{
+  outline:3px solid rgba(185,154,98,.13)!important;
+  border-color:rgba(185,154,98,.5)!important;
+}
+body:not(.admin-page) .hero-primary{
+  min-height:46px!important;
+  padding:0 20px!important;
+  border:1px solid rgba(255,255,255,.75)!important;
+  border-radius:999px!important;
+  background:rgba(255,255,255,.88)!important;
+  color:#826a43!important;
+  box-shadow:0 5px 16px rgba(25,34,27,.09)!important;
+}
+body:not(.admin-page) .site-footer{
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-top:1px solid var(--gc-line)!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  color:var(--gc-muted)!important;
+  font-weight:400!important;
+}
+body:not(.admin-page) .site-footer a{color:#94794c!important}
+
+/* Home hero: one clean photo area, with a quiet contrast wash. */
+body:not(.admin-page):has(.hero-section) .hero-section{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  width:min(1320px,calc(100% - 36px))!important;
+  min-height:630px!important;
+  margin:16px auto 42px!important;
+  padding:clamp(34px,6vw,76px)!important;
+  display:flex!important;
+  align-items:flex-end!important;
+  border:0!important;
+  border-radius:28px!important;
+  background:#263c32!important;
+  box-shadow:none!important;
+}
+body:not(.admin-page):has(.hero-section) .hero-section::before{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:-1!important;
+  display:block!important;
+  border:0!important;
+  border-radius:inherit!important;
+  background:linear-gradient(180deg,rgba(17,31,24,.04) 0%,rgba(17,31,24,.10) 38%,rgba(17,31,24,.76) 100%)!important;
+  box-shadow:none!important;
+}
+body:not(.admin-page):has(.hero-section) .hero-section::after{display:none!important;content:none!important}
+body:not(.admin-page):has(.hero-section) .hero-background-image{
+  position:absolute!important;
+  inset:0!important;
+  z-index:-2!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  object-position:center 42%!important;
+  background:#263c32!important;
+}
+body:not(.admin-page):has(.hero-section) .hero-copy{
+  width:min(680px,100%)!important;
+  max-width:680px!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+body:not(.admin-page):has(.hero-section) .hero-copy .eyebrow{color:#e6d3aa!important}
+body:not(.admin-page):has(.hero-section) .hero-copy h1{
+  color:#fff!important;
+  font-size:clamp(42px,6vw,74px)!important;
+  line-height:1.02!important;
+  font-weight:500!important;
+  letter-spacing:-.06em!important;
+  text-shadow:0 2px 12px rgba(0,0,0,.18)!important;
+}
+body:not(.admin-page):has(.hero-section) .hero-copy h1 em{color:#ecd7a8!important;font-style:normal!important}
+body:not(.admin-page):has(.hero-section) .hero-copy>p{
+  max-width:570px!important;
+  color:rgba(255,255,255,.9)!important;
+  font-size:15px!important;
+  line-height:1.65!important;
+  text-shadow:0 1px 5px rgba(0,0,0,.2)!important;
+}
+body:not(.admin-page):has(.hero-section) .hero-actions{display:flex!important;align-items:center!important;gap:14px!important}
+body:not(.admin-page):has(.hero-section) .hero-social-links{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:10px!important;
+  margin:0 0 0 -5px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+body:not(.admin-page):has(.hero-section) .hero-social-links a{
+  display:grid!important;
+  place-items:center!important;
+  width:38px!important;
+  height:38px!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:50%!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+body:not(.admin-page):has(.hero-section) .hero-social-links img{
+  display:block!important;
+  width:25px!important;
+  height:25px!important;
+  object-fit:contain!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+
+/* Minimal story circles: one photo, one fine ring. No bauble hooks or shine. */
+body:not(.admin-page):has(.hero-section) .stories-section{
+  display:block!important;
+  width:100%!important;
+  margin:0 0 14px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+body:not(.admin-page):has(.hero-section) .stories-rail{
+  display:flex!important;
+  align-items:flex-start!important;
+  gap:13px!important;
+  padding:4px 2px 8px!important;
+  overflow-x:auto!important;
+  background:transparent!important;
+  scrollbar-width:none!important;
+}
+body:not(.admin-page):has(.hero-section) .stories-rail::-webkit-scrollbar{display:none!important}
+body:not(.admin-page):has(.hero-section) .story-bubble,
+body:not(.admin-page):has(.hero-section) .memory-bubble{
+  position:relative!important;
+  display:flex!important;
+  flex:0 0 68px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:68px!important;
+  min-width:68px!important;
+  height:auto!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+body:not(.admin-page):has(.hero-section) .story-bubble::before,
+body:not(.admin-page):has(.hero-section) .story-bubble::after,
+body:not(.admin-page):has(.hero-section) .story-ring::before,
+body:not(.admin-page):has(.hero-section) .story-ring::after{
+  display:none!important;
+  content:none!important;
+  background:none!important;
+  box-shadow:none!important;
+}
+body:not(.admin-page):has(.hero-section) .story-ring,
+body:not(.admin-page):has(.hero-section) .story-ring.snow-globe,
+body:not(.admin-page):has(.hero-section) .memory-bubble .snow-globe{
+  position:relative!important;
+  display:block!important;
+  width:64px!important;
+  height:64px!important;
+  min-width:64px!important;
+  padding:3px!important;
+  overflow:hidden!important;
+  border:1.5px solid rgba(236,218,176,.9)!important;
+  border-radius:50%!important;
+  background:rgba(255,255,255,.14)!important;
+  box-shadow:0 0 0 1px rgba(255,255,255,.16)!important;
+  isolation:auto!important;
+}
+body:not(.admin-page):has(.hero-section) .story-ring img,
+body:not(.admin-page):has(.hero-section) .story-ring video,
+body:not(.admin-page):has(.hero-section) .memory-bubble .snow-globe img{
+  position:static!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  border:0!important;
+  border-radius:50%!important;
+  filter:none!important;
+  box-shadow:none!important;
+}
+body:not(.admin-page):has(.hero-section) .memory-bubble-title,
+body:not(.admin-page):has(.hero-section) .memory-story-count,
+body:not(.admin-page):has(.hero-section) .globe-snow{display:none!important}
+
+/* The poster is always visible on mobile. If the hosted image fails, show a local fallback. */
+body:not(.admin-page):has(.hero-section) .annual-team-unified,
+body:not(.admin-page):has(.hero-section) .annual-event-section{
+  width:100%!important;
+  margin:0 auto 34px!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+}
+body:not(.admin-page):has(.hero-section) .annual-team-unified::before,
+body:not(.admin-page):has(.hero-section) .annual-team-unified::after,
+body:not(.admin-page):has(.hero-section) #team.team-section-shell::before,
+body:not(.admin-page):has(.hero-section) #team.team-section-shell::after{
+  display:none!important;
+  content:none!important;
+  background:none!important;
+  box-shadow:none!important;
+}
+body:not(.admin-page):has(.hero-section) .annual-event-inner{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(270px,360px)!important;
+  align-items:center!important;
+  gap:clamp(24px,5vw,58px)!important;
+  width:min(1160px,calc(100% - 44px))!important;
+  margin:0 auto!important;
+  padding:clamp(22px,4vw,42px)!important;
+  border:1px solid rgba(255,255,255,.88)!important;
+  border-radius:24px!important;
+  background:var(--gc-glass)!important;
+  box-shadow:var(--gc-shadow)!important;
+  -webkit-backdrop-filter:blur(13px) saturate(118%)!important;
+  backdrop-filter:blur(13px) saturate(118%)!important;
+}
+body:not(.admin-page):has(.hero-section) .annual-event-copy h2{
+  margin:8px 0 14px!important;
+  font-size:clamp(30px,4vw,48px)!important;
+  font-weight:500!important;
+  color:var(--gc-ink)!important;
+}
+body:not(.admin-page):has(.hero-section) .annual-event-copy h2 em{color:var(--gc-gold)!important}
+body:not(.admin-page):has(.hero-section) :is(.annual-event-lead,.annual-event-motto){color:var(--gc-muted)!important;line-height:1.65!important}
+body:not(.admin-page):has(.hero-section) .annual-event-fact{
+  background:rgba(255,255,255,.48)!important;
+  border:1px solid rgba(255,255,255,.7)!important;
+  border-radius:14px!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+body:not(.admin-page):has(.hero-section) .annual-event-poster{
+  position:relative!important;
+  display:block!important;
+  width:100%!important;
+  max-width:360px!important;
+  min-height:0!important;
+  height:auto!important;
+  margin:0 auto!important;
+  padding:0!important;
+  overflow:hidden!important;
+  border:1px solid rgba(255,255,255,.9)!important;
+  border-radius:18px!important;
+  background:rgba(255,255,255,.55)!important;
+  box-shadow:0 8px 22px rgba(37,49,39,.07)!important;
+  cursor:pointer!important;
+  line-height:0!important;
+}
+body:not(.admin-page):has(.hero-section) #annualEventPosterImage{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  max-height:none!important;
+  min-height:0!important;
+  margin:0!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  border:0!important;
+  border-radius:17px!important;
+  background:transparent!important;
+}
+body:not(.admin-page):has(.hero-section) .poster-fallback{
+  position:relative!important;
+  display:block!important;
+  width:100%!important;
+  min-height:430px!important;
+  overflow:hidden!important;
+  background:#1d382d!important;
+}
+body:not(.admin-page):has(.hero-section) .poster-fallback[hidden]{display:none!important}
+body:not(.admin-page):has(.hero-section) .poster-fallback>img{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  opacity:.72!important;
+}
+body:not(.admin-page):has(.hero-section) .poster-fallback-copy{
+  position:absolute!important;
+  inset:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:flex-end!important;
+  align-items:flex-start!important;
+  gap:12px!important;
+  padding:24px!important;
+  background:linear-gradient(180deg,rgba(13,34,26,.06),rgba(13,34,26,.86))!important;
+  color:#fff!important;
+  text-align:left!important;
+  line-height:1.3!important;
+}
+body:not(.admin-page):has(.hero-section) .poster-fallback-copy>span:first-child{
+  color:#e7d3a6!important;
+  font-size:10px!important;
+  letter-spacing:.16em!important;
+  font-weight:600!important;
+}
+body:not(.admin-page):has(.hero-section) .poster-fallback-copy strong{
+  color:#fff!important;
+  font-size:clamp(25px,6vw,36px)!important;
+  font-weight:500!important;
+  line-height:1.05!important;
+  letter-spacing:-.05em!important;
+}
+body:not(.admin-page):has(.hero-section) .poster-fallback-copy>span:nth-child(3){
+  color:#f0d7a4!important;
+  font-size:15px!important;
+  font-weight:500!important;
+}
+body:not(.admin-page):has(.hero-section) .poster-fallback-copy small{color:rgba(255,255,255,.82)!important;font-size:12px!important}
+body:not(.admin-page):has(.hero-section) .poster-open-hint{
+  position:absolute!important;
+  left:9px!important;
+  right:9px!important;
+  bottom:9px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  padding:9px 11px!important;
+  border-radius:12px!important;
+  background:rgba(255,255,255,.78)!important;
+  color:#4b554b!important;
+  font-size:11px!important;
+  font-weight:500!important;
+  line-height:1.2!important;
+  -webkit-backdrop-filter:blur(10px)!important;
+  backdrop-filter:blur(10px)!important;
+}
+
+/* Team section without decorative backplates; people remain on light glass cards. */
+body:not(.admin-page):has(.hero-section) #team.team-section-shell,
+body.team-page .page-main{
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+body:not(.admin-page):has(.hero-section) #team.team-section-shell{
+  padding:0!important;
+  margin:44px auto!important;
+}
+body:not(.admin-page):has(.hero-section) #team.team-section-shell::before,
+body:not(.admin-page):has(.hero-section) #team.team-section-shell::after,
+body.team-page .page-main::before,
+body.team-page .page-main::after,
+body.team-page .page-intro::before,
+body.team-page .page-intro::after{
+  display:none!important;
+  content:none!important;
+  background:none!important;
+  box-shadow:none!important;
+}
+body:not(.admin-page) .people-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+body:not(.admin-page) .person-card{
+  min-width:0!important;
+  overflow:hidden!important;
+  padding:0!important;
+  border:1px solid rgba(255,255,255,.9)!important;
+  border-radius:19px!important;
+  background:rgba(255,255,255,.62)!important;
+  box-shadow:0 6px 20px rgba(37,49,39,.04)!important;
+  -webkit-backdrop-filter:blur(10px)!important;
+  backdrop-filter:blur(10px)!important;
+}
+body:not(.admin-page) .person-card::before,
+body:not(.admin-page) .person-card::after{display:none!important;content:none!important}
+body:not(.admin-page) .person-content{padding:20px!important;background:transparent!important;box-shadow:none!important}
+body:not(.admin-page) .person-content h3{font-size:19px!important;font-weight:500!important;color:var(--gc-ink)!important}
+body:not(.admin-page) .person-kicker,
+body:not(.admin-page) .person-meta,
+body:not(.admin-page) .person-content .person-role{color:#9a8056!important;font-weight:500!important}
+
+/* Subpages: simplified intro, FAQ, ideas and project cards. */
+body:not(.admin-page) :is(.page-intro,.faq-hero,.ideas-intro){
+  max-width:1160px!important;
+  margin:28px auto 30px!important;
+  padding:clamp(22px,4vw,38px)!important;
+  border-radius:24px!important;
+}
+body:not(.admin-page) .faq-hero-orb{display:none!important}
+body:not(.admin-page) .faq-group-icon{border-radius:13px!important;background:var(--gc-gold-soft)!important;box-shadow:none!important}
+body:not(.admin-page) .faq-item{padding:17px 19px!important}
+body:not(.admin-page) .ideas-form-section{padding:22px!important}
+body:not(.admin-page) .idea-form{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+body:not(.admin-page) .project-grid{gap:12px!important}
+body:not(.admin-page) .event-row{padding:17px 20px!important}
+body:not(.admin-page) .gallery-grid{gap:13px!important}
+body:not(.admin-page) .gallery-item{padding:8px!important}
+body:not(.admin-page) .gallery-item img{border-radius:14px!important}
+
+/* Navigation dock: soft frosted surface, without heavy shadow or bulky button plates. */
+body:not(.admin-page) .mobile-dock{
+  border:1px solid rgba(255,255,255,.85)!important;
+  background:rgba(255,255,255,.76)!important;
+  background-image:none!important;
+  box-shadow:0 6px 22px rgba(37,49,39,.07),inset 0 1px 0 rgba(255,255,255,.9)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(120%)!important;
+  backdrop-filter:blur(16px) saturate(120%)!important;
+}
+body:not(.admin-page) .dock-link{font-weight:500!important}
+body:not(.admin-page) .dock-link.is-active{
+  background:rgba(185,154,98,.10)!important;
+  color:#826b46!important;
+}
+body:not(.admin-page) .dock-link .dock-icon{filter:none!important}
+
+/* Mobile: same page canvas everywhere, compact layout and the poster near the top. */
+@media(max-width:700px){
+  html{scroll-padding-top:12px}
+  body:not(.admin-page){
+    background:var(--gc-bg)!important;
+    background-color:var(--gc-bg)!important;
+    background-image:none!important;
+    padding-bottom:calc(94px + env(safe-area-inset-bottom))!important;
+  }
+  body:not(.admin-page)::before,
+  body:not(.admin-page)::after{display:none!important;content:none!important}
+  body:not(.admin-page) :is(main,#home,.annual-team-unified,.annual-event-section,.section-shell,.page-main,.faq-main,.ideas-main,section){
+    background-color:transparent!important;
+    background-image:none!important;
+  }
+  body:not(.admin-page) .site-header{display:none!important}
+  body:not(.admin-page):has(.hero-section) .hero-section{
+    width:100%!important;
+    min-height:min(760px,88svh)!important;
+    margin:0 auto 32px!important;
+    padding:0!important;
+    border-radius:0 0 24px 24px!important;
+    align-items:flex-end!important;
+    background:#263c32!important;
+  }
+  body:not(.admin-page):has(.hero-section) .hero-section::before{
+    background:linear-gradient(180deg,rgba(17,31,24,.03) 0%,rgba(17,31,24,.10) 35%,rgba(17,31,24,.82) 100%)!important;
+  }
+  body:not(.admin-page):has(.hero-section) .hero-section::after{display:none!important;content:none!important}
+  body:not(.admin-page):has(.hero-section) .hero-background-image{
+    object-fit:cover!important;
+    object-position:center top!important;
+    background:#263c32!important;
+  }
+  body:not(.admin-page):has(.hero-section) .hero-copy{
+    width:100%!important;
+    max-width:none!important;
+    padding:0 20px 24px!important;
+    background:transparent!important;
+    border:0!important;
+    box-shadow:none!important;
+  }
+  body:not(.admin-page):has(.hero-section) .hero-copy h1{
+    font-size:clamp(35px,9vw,48px)!important;
+    margin:12px 0!important;
+    line-height:1.04!important;
+  }
+  body:not(.admin-page):has(.hero-section) .hero-copy>p{font-size:14px!important;line-height:1.55!important}
+  body:not(.admin-page):has(.hero-section) .hero-actions{
+    flex-wrap:wrap!important;
+    gap:10px!important;
+    margin-top:17px!important;
+  }
+  body:not(.admin-page):has(.hero-section) .hero-primary{min-height:44px!important;padding:0 17px!important}
+  body:not(.admin-page):has(.hero-section) .hero-social-links{
+    margin-left:-7px!important;
+    gap:7px!important;
+    background:transparent!important;
+    border:0!important;
+    box-shadow:none!important;
+    padding:0!important;
+  }
+  body:not(.admin-page):has(.hero-section) .hero-social-links a{
+    width:35px!important;height:35px!important;
+    border:0!important;background:transparent!important;box-shadow:none!important;
+  }
+  body:not(.admin-page):has(.hero-section) .hero-social-links img{width:24px!important;height:24px!important}
+  body:not(.admin-page):has(.hero-section) .stories-section{margin:0 0 12px!important}
+  body:not(.admin-page):has(.hero-section) .story-ring,
+  body:not(.admin-page):has(.hero-section) .story-ring.snow-globe,
+  body:not(.admin-page):has(.hero-section) .memory-bubble .snow-globe{
+    width:61px!important;height:61px!important;min-width:61px!important;
+    border-width:1.5px!important;padding:3px!important;
+    background:rgba(255,255,255,.12)!important;
+    box-shadow:none!important;
+  }
+  body:not(.admin-page):has(.hero-section) .story-bubble,
+  body:not(.admin-page):has(.hero-section) .memory-bubble{
+    flex-basis:65px!important;width:65px!important;min-width:65px!important;
+    margin:0!important;padding:0!important;
+  }
+  body:not(.admin-page) :is(.section-shell,.team-section-shell){
+    width:calc(100% - 30px)!important;
+    margin:36px auto!important;
+    padding:0!important;
+  }
+  body:not(.admin-page) .section-heading{display:block!important;margin-bottom:16px!important}
+  body:not(.admin-page) .section-heading h2{font-size:32px!important;margin:8px 0!important}
+  body:not(.admin-page) .section-heading>p{font-size:13px!important;margin:8px 0 0!important}
+  body:not(.admin-page) .annual-team-unified{margin:0 auto 34px!important;padding:0!important}
+  body:not(.admin-page) .annual-event-section{width:calc(100% - 24px)!important;margin:0 auto 28px!important;padding:0!important}
+  body:not(.admin-page) .annual-event-inner{
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;
+    gap:16px!important;width:100%!important;margin:0!important;padding:17px!important;
+    border-radius:21px!important;
+  }
+  body:not(.admin-page) .annual-event-poster{
+    order:-1!important;
+    width:min(100%,360px)!important;max-width:360px!important;
+    min-height:0!important;margin:0 auto!important;
+    border-radius:16px!important;
+  }
+  body:not(.admin-page) #annualEventPosterImage{width:100%!important;height:auto!important;max-height:none!important}
+  body:not(.admin-page) .poster-fallback{min-height:410px!important}
+  body:not(.admin-page) .annual-event-copy h2{font-size:29px!important;margin:8px 0!important}
+  body:not(.admin-page) .annual-event-facts{gap:9px!important;margin-top:14px!important}
+  body:not(.admin-page) .annual-event-fact{padding:8px!important}
+  body:not(.admin-page) .people-grid{grid-template-columns:1fr!important;gap:10px!important}
+  body:not(.admin-page) #team.team-section-shell{margin:34px auto!important;padding:0!important}
+  body:not(.admin-page) .person-card{border-radius:17px!important}
+  body:not(.admin-page) .person-content{padding:16px!important}
+  body:not(.admin-page) .committee-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+  body:not(.admin-page) .committee-card{padding:14px!important}
+  body:not(.admin-page) .committee-card h3{font-size:16px!important}
+  body:not(.admin-page) .project-grid{gap:9px!important}
+  body:not(.admin-page) .event-row{padding:14px!important;border-radius:16px!important}
+  body:not(.admin-page) .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+  body:not(.admin-page) .gallery-item{padding:6px!important;border-radius:14px!important}
+  body:not(.admin-page) .gallery-item img{height:138px!important}
+  body:not(.admin-page) :is(.page-intro,.faq-hero,.ideas-intro){
+    width:calc(100% - 28px)!important;
+    margin:14px auto 22px!important;
+    padding:20px!important;
+    border-radius:20px!important;
+  }
+  body:not(.admin-page) .faq-hero-orb{display:none!important}
+  body:not(.admin-page) .faq-group{width:calc(100% - 28px)!important;margin:12px auto!important}
+  body:not(.admin-page) .ideas-form-section{width:calc(100% - 28px)!important;margin:14px auto!important;padding:15px!important}
+  body:not(.admin-page) .idea-form{width:100%!important;padding:0!important}
+  body:not(.admin-page) .site-footer{padding:20px 16px calc(18px + env(safe-area-inset-bottom))!important}
+  body:not(.admin-page) .mobile-dock{
+    left:10px!important;right:10px!important;
+    bottom:calc(8px + env(safe-area-inset-bottom))!important;
+    width:auto!important;height:66px!important;min-height:66px!important;max-height:66px!important;
+    display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    align-items:center!important;gap:2px!important;padding:5px!important;
+    border-radius:21px!important;overflow:hidden!important;
+  }
+  body:not(.admin-page) .dock-link{height:54px!important;gap:3px!important;border-radius:15px!important}
+  body:not(.admin-page) .dock-link small{font-size:9px!important;font-weight:500!important}
+}
+@media(max-width:360px){
+  body:not(.admin-page) .committee-grid{grid-template-columns:1fr!important}
+  body:not(.admin-page):has(.hero-section) .hero-copy h1{font-size:34px!important}
+  body:not(.admin-page) .mobile-dock{left:7px!important;right:7px!important}
+}
+@media(min-width:701px){
+  body:not(.admin-page) .mobile-dock{display:none!important}
+  body:not(.admin-page) .hero-social-links{margin-left:0!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  body:not(.admin-page) *,body:not(.admin-page) *::before,body:not(.admin-page) *::after{
+    transition:none!important;animation:none!important;
+  }
+}
+
+
+/* Specificity guard for legacy Christmas-bauble selectors in the older stylesheet. */
+html body:has(.hero-section) .hero-section .stories-section .story-bubble{
+  margin-top:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+html body:has(.hero-section) .hero-section .stories-section .story-bubble::before,
+html body:has(.hero-section) .hero-section .stories-section .story-bubble::after,
+html body:has(.hero-section) .hero-section .stories-section .story-ring::before,
+html body:has(.hero-section) .hero-section .stories-section .story-ring::after{
+  display:none!important;
+  content:none!important;
+  background:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+html body:has(.hero-section) .hero-section .stories-section .story-ring,
+html body:has(.hero-section) .hero-section .stories-section .story-ring.snow-globe{
+  width:64px!important;
+  height:64px!important;
+  min-width:64px!important;
+  padding:3px!important;
+  border:1.5px solid rgba(236,218,176,.9)!important;
+  border-radius:50%!important;
+  background:rgba(255,255,255,.14)!important;
+  box-shadow:0 0 0 1px rgba(255,255,255,.16)!important;
+  overflow:hidden!important;
+}
+html body:has(.hero-section) .hero-section .stories-section .story-ring img,
+html body:has(.hero-section) .hero-section .stories-section .story-ring video{
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  border:0!important;
+  border-radius:50%!important;
+  filter:none!important;
+  box-shadow:none!important;
+}
+html body:has(.hero-section) .section-shell:not(.team-section-shell)::after,
+html body:has(.hero-section) .annual-team-unified::before,
+html body:has(.hero-section) .annual-team-unified::after,
+html body:has(.hero-section) #team.team-section-shell::before,
+html body:has(.hero-section) #team.team-section-shell::after{
+  display:none!important;
+  content:none!important;
+  background:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+html body:has(.hero-section) .annual-team-unified #team.team-section-shell{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+
+
+/* Focused refinements requested for the preview. Keep the existing team section untouched. */
+
+/* Homepage photo begins at the top edge; the header sits over the same photograph. */
+html body:has(.hero-section) .site-header{
+  position:absolute!important;
+  z-index:30!important;
+  top:0!important;
+  left:50%!important;
+  transform:translateX(-50%)!important;
+  width:min(1320px,calc(100% - 36px))!important;
+  margin:0!important;
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+html body:has(.hero-section) .site-header :is(.brand,.brand b,.brand small,.main-nav a,.header-tool-button,.social-links a){
+  color:#fff!important;
+  text-shadow:0 1px 5px rgba(0,0,0,.24)!important;
+}
+html body:has(.hero-section) .hero-section{
+  width:100%!important;
+  min-height:clamp(680px,100svh,940px)!important;
+  margin:0!important;
+  padding:clamp(150px,18vh,210px) clamp(22px,7vw,92px) 58px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+html body:has(.hero-section) .hero-background-image{
+  z-index:0!important;
+  object-fit:cover!important;
+  object-position:center 48%!important;
+  background:transparent!important;
+}
+html body:has(.hero-section) .hero-section::before{
+  z-index:1!important;
+  inset:0!important;
+  background:linear-gradient(180deg,rgba(13,28,23,.30) 0%,rgba(13,28,23,.12) 34%,rgba(13,28,23,.70) 100%)!important;
+}
+html body:has(.hero-section) .hero-section::after{display:none!important;content:none!important}
+html body:has(.hero-section) .hero-copy{z-index:2!important}
+html body:has(.hero-section) .hero-copy h1,
+html body:has(.hero-section) .hero-copy>p{ text-shadow:0 2px 10px rgba(0,0,0,.32)!important; }
+html body:has(.hero-section) .hero-copy h1{max-width:760px!important}
+html body:has(.hero-section) .stories-section{margin-bottom:18px!important}
+html body:has(.hero-section) .stories-rail{align-items:center!important;gap:14px!important}
+html body:has(.hero-section) .story-bubble,
+html body:has(.hero-section) .memory-bubble{flex-basis:70px!important;width:70px!important;min-width:70px!important}
+html body:has(.hero-section) .story-ring,
+html body:has(.hero-section) .story-ring.snow-globe,
+html body:has(.hero-section) .memory-bubble .snow-globe{
+  width:66px!important;height:66px!important;min-width:66px!important;
+  padding:3px!important;border:2px solid #fff!important;border-radius:50%!important;
+  background:transparent!important;box-shadow:none!important;overflow:hidden!important;
+}
+html body:has(.hero-section) .story-ring img,
+html body:has(.hero-section) .story-ring video,
+html body:has(.hero-section) .memory-bubble .snow-globe img{
+  width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important;
+}
+html body:has(.hero-section) .story-bubble :is(b,small,.memory-bubble-title,.memory-story-count){display:none!important}
+html body:has(.hero-section) .annual-event-inner{
+  grid-template-columns:minmax(0,1fr) minmax(300px,410px)!important;
+  gap:clamp(28px,5vw,64px)!important;
+  background:#fff!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  box-shadow:0 8px 26px rgba(37,49,39,.06)!important;
+}
+html body:has(.hero-section) .annual-event-poster{max-width:410px!important}
+html body:has(.hero-section) .poster-open-hint{
+  left:12px!important;right:12px!important;bottom:12px!important;
+  justify-content:center!important;gap:10px!important;
+  width:max-content!important;max-width:calc(100% - 24px)!important;
+  padding:11px 18px!important;border:1px solid rgba(255,255,255,.8)!important;
+  border-radius:999px!important;background:#fff!important;color:#294536!important;
+  font-size:13px!important;font-weight:700!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+html body:has(.hero-section) .poster-open-hint b{font-size:16px!important}
+
+/* Project cards are text-only; administrator photos stay inside the detail dialog. */
+html body .project-detail-card .event-copy{display:flex!important;align-items:center!important;min-width:0!important}
+html body .project-detail-card .project-card-text{display:flex!important;flex-direction:column!important;gap:5px!important;min-width:0!important}
+html body .project-detail-card .project-card-text b{font-size:15px!important;line-height:1.35!important}
+html body .project-detail-card .project-card-text small{font-size:12px!important;line-height:1.5!important}
+html body .project-detail-card.is-archived{
+  background:#e9e4d9!important;border-color:#d8d0c0!important;color:#45483f!important;
+}
+html body .project-detail-card.is-archived .event-date,
+html body .project-detail-card.is-archived .project-card-text b{color:#555347!important}
+html body .project-detail-card.is-archived .project-card-text small{color:#716d60!important}
+html body .project-archive-toggle{min-height:44px!important;padding:0 18px!important;border-radius:999px!important}
+
+/* FAQ: restore the previous plain light page treatment, retaining all content and accordions. */
+html body.faq-page{
+  background:#fff!important;background-image:none!important;background-color:#fff!important;
+}
+html body.faq-page::before,html body.faq-page::after{display:none!important;content:none!important}
+html body.faq-page .faq-main{margin-top:42px!important}
+html body.faq-page .faq-hero{
+  background:#fbf8f0!important;border:1px solid #eee8da!important;
+  box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+html body.faq-page .faq-group{background:transparent!important}
+html body.faq-page .faq-item,
+html body.faq-page .update-item{
+  background:#fff!important;border:1px solid #eeeae2!important;
+  box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+html body.faq-page .faq-item summary{color:#284536!important}
+html body.faq-page .faq-item p,html body.faq-page .update-item p{color:#62675f!important}
+
+/* Ideas form: transparent surface, distinct fields and a restrained focus state. */
+html body.ideas-page .ideas-form-section{
+  background:transparent!important;background-image:none!important;
+  border:0!important;box-shadow:none!important;padding:12px 0!important;
+}
+html body.ideas-page .idea-form{
+  background:transparent!important;background-image:none!important;
+  border:0!important;box-shadow:none!important;padding:clamp(18px,3vw,30px)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+html body.ideas-page .idea-form label{color:#62563d!important;font-weight:600!important}
+html body.ideas-page .idea-form :is(input,textarea,select){
+  background:rgba(255,255,255,.46)!important;
+  color:#343a32!important;border:1px solid rgba(150,133,98,.38)!important;
+  border-radius:13px!important;box-shadow:none!important;
+}
+html body.ideas-page .idea-form :is(input,textarea,select):focus{
+  outline:none!important;border-color:#b99a55!important;
+  box-shadow:0 0 0 3px rgba(185,154,85,.14)!important;
+}
+html body.ideas-page .idea-form :is(input,textarea,select)::placeholder{color:#8b877b!important}
+
+/* Simple, opaque navigation matching the earlier non-glass dock. */
+html body nav.mobile-dock,
+html body nav.mobile-dock.glass-panel{
+  background:#fff!important;background-color:#fff!important;background-image:none!important;
+  opacity:1!important;filter:none!important;-webkit-filter:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  box-shadow:0 4px 14px rgba(48,39,22,.08)!important;
+  border:1px solid #eeeae2!important;animation:none!important;transition:none!important;
+}
+html body nav.mobile-dock::before,html body nav.mobile-dock::after,
+html body nav.mobile-dock>.dock-lens,html body nav.mobile-dock>.liquid-shader-canvas,
+html body nav.mobile-dock>canvas{display:none!important;content:none!important}
+html body nav.mobile-dock *,html body nav.mobile-dock *::before,html body nav.mobile-dock *::after{
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  animation:none!important;transition:none!important;text-shadow:none!important;
+}
+html body nav.mobile-dock>.dock-link,
+html body nav.mobile-dock>.dock-link:hover,
+html body nav.mobile-dock>.dock-link:focus-visible{
+  background:transparent!important;background-color:transparent!important;background-image:none!important;
+  box-shadow:none!important;filter:none!important;transform:none!important;
+}
+html body nav.mobile-dock>.dock-link.is-active{
+  background:#f0ede7!important;background-color:#f0ede7!important;background-image:none!important;
+  border:1px solid #ebe6dc!important;box-shadow:none!important;
+}
+html body nav.mobile-dock .dock-icon.dock-image img{filter:none!important;-webkit-filter:none!important}
+
+/* Keep the directions heading on the same typographic scale as the team heading. */
+html body:has(.hero-section) #committeesSection .section-heading h2{
+  font-family:inherit!important;font-size:clamp(32px,4.4vw,54px)!important;
+  font-weight:500!important;line-height:1.02!important;letter-spacing:-.045em!important;
+  margin:10px 0 0!important;color:var(--gc-ink)!important;
+}
+@media(max-width:700px){
+  html body:has(.hero-section) .site-header{width:calc(100% - 24px)!important}
+  html body:has(.hero-section) .hero-section{
+    min-height:min(820px,100svh)!important;
+    padding:138px 18px 34px!important;
+  }
+  html body:has(.hero-section) .hero-background-image{object-position:67% center!important}
+  html body:has(.hero-section) .hero-copy{padding:0 4px!important}
+  html body:has(.hero-section) .stories-rail{gap:11px!important}
+  html body:has(.hero-section) .story-bubble,
+  html body:has(.hero-section) .memory-bubble{flex-basis:62px!important;width:62px!important;min-width:62px!important}
+  html body:has(.hero-section) .story-ring,
+  html body:has(.hero-section) .story-ring.snow-globe,
+  html body:has(.hero-section) .memory-bubble .snow-globe{
+    width:58px!important;height:58px!important;min-width:58px!important;
+  }
+  html body:has(.hero-section) .annual-event-inner{
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;
+    gap:18px!important;padding:20px!important;
+  }
+  html body:has(.hero-section) .annual-event-poster{width:min(100%,390px)!important;max-width:390px!important}
+  html body:has(.hero-section) .annual-event-copy h2{font-size:clamp(28px,8vw,36px)!important}
+  html body.faq-page .faq-main{margin-top:24px!important}
+  html body.faq-page .faq-hero{padding:22px!important}
+  html body.ideas-page .ideas-form-section{padding:0!important}
+  html body.ideas-page .idea-form{padding:8px 0!important}
+}
+
+
+/* Homepage: clean white canvas, no decorative branch overlays or glass panels. */
+html,body{background:#fff!important;background-image:none!important}
+html body:has(.hero-section){background:#fff!important;background-image:none!important}
+html body:has(.hero-section)::before,
+html body:has(.hero-section)::after,
+html body:has(.hero-section) .hero-section::after{display:none!important;content:none!important}
+html body:has(.hero-section) .hero-section{
+  position:relative!important;isolation:isolate!important;
+  background:#fff!important;background-image:none!important;
+  border-radius:0!important;box-shadow:none!important;
+  width:100%!important;margin:0!important;
+}
+html body:has(.hero-section) .hero-background-image{
+  display:block!important;position:absolute!important;
+  inset:0 0 auto!important;width:100%!important;height:clamp(340px,72vw,720px)!important;
+  object-fit:cover!important;object-position:center top!important;
+  border-radius:0!important;box-shadow:none!important;
+}
+html body:has(.hero-section) .hero-section::before{
+  display:block!important;content:""!important;position:absolute!important;
+  inset:0 0 auto!important;height:clamp(340px,72vw,720px)!important;
+  background:linear-gradient(180deg,rgba(0,0,0,.06),rgba(0,0,0,.2) 58%,#fff 100%)!important;
+  pointer-events:none!important;
+}
+html body:has(.hero-section) .hero-copy{position:relative!important;z-index:2!important}
+html body:has(.hero-section) .stories-section{background:transparent!important;box-shadow:none!important}
+html body:has(.hero-section) .story-bubble,
+html body:has(.hero-section) .memory-bubble{background:transparent!important;box-shadow:none!important}
+html body:has(.hero-section) .story-ring,
+html body:has(.hero-section) .memory-bubble .snow-globe{
+  background:#fff!important;border:2px solid #fff!important;box-shadow:0 1px 5px rgba(0,0,0,.12)!important;
+}
+html body:has(.hero-section) .site-header{
+  background:transparent!important;background-image:none!important;
+  box-shadow:none!important;border:0!important;
+}
+
+
+/* Final override: remove the branch photograph completely from the homepage. */
+html body:has(.hero-section){background:#fff!important;background-image:none!important}
+html body:has(.hero-section) .site-header{
+  position:relative!important;top:auto!important;left:auto!important;
+  transform:none!important;width:min(1320px,calc(100% - 36px))!important;
+  margin:0 auto!important;padding:14px 0!important;
+  background:#fff!important;background-image:none!important;
+  border:0!important;box-shadow:none!important;
+}
+html body:has(.hero-section) .site-header :is(.brand,.brand b,.brand small,.main-nav a,.header-tool-button,.social-links a){
+  color:#34443a!important;text-shadow:none!important;
+}
+html body:has(.hero-section) .hero-section{
+  min-height:0!important;height:auto!important;padding:34px 22px 48px!important;
+  background:#fff!important;background-image:none!important;
+}
+html body:has(.hero-section) .hero-background-image{display:none!important}
+html body:has(.hero-section) .hero-section::before,
+html body:has(.hero-section) .hero-section::after{display:none!important;content:none!important}
+html body:has(.hero-section) .hero-copy,
+html body:has(.hero-section) .hero-copy h1,
+html body:has(.hero-section) .hero-copy>p{color:#283b30!important;text-shadow:none!important}
+html body:has(.hero-section) .hero-copy h1 em{color:#b18a3d!important}
+html body:has(.hero-section) .stories-section,
+html body:has(.hero-section) .stories-rail,
+html body:has(.hero-section) .story-bubble,
+html body:has(.hero-section) .memory-bubble{
+  background:transparent!important;background-image:none!important;
+  border:0!important;box-shadow:none!important;filter:none!important;
+}
+html body:has(.hero-section) .story-ring,
+html body:has(.hero-section) .memory-bubble .snow-globe{
+  background:#fff!important;border:1.5px solid #d8d2c5!important;box-shadow:none!important;
+}
+html body:has(.hero-section) .annual-event-inner{background:#fff!important;box-shadow:none!important}
+@media(max-width:700px){
+  html body:has(.hero-section) .site-header{width:calc(100% - 28px)!important;padding:10px 0!important}
+  html body:has(.hero-section) .hero-section{min-height:0!important;padding:22px 18px 34px!important}
+}
+
+
+/* Latest mobile refinements from the supplied screenshots. */
+
+/* Team cards: narrower visual weight, smaller type and calmer hierarchy. */
+html body:has(.hero-section) .leadership-grid,
+html body:has(.hero-section) .people-grid{
+  gap:12px!important;
+}
+html body:has(.hero-section) .person-card{
+  min-height:150px!important;
+  border-radius:17px!important;
+}
+html body:has(.hero-section) .person-content{
+  padding:17px 18px!important;
+}
+html body:has(.hero-section) .person-kicker{
+  font-family:Manrope, sans-serif!important;
+  font-size:8px!important;letter-spacing:.12em!important;
+  font-weight:600!important;margin-bottom:12px!important;
+}
+html body:has(.hero-section) .person-content h3{
+  font-family:Manrope, sans-serif!important;
+  font-size:14px!important;line-height:1.42!important;
+  font-weight:500!important;letter-spacing:-.02em!important;
+}
+html body:has(.hero-section) .person-content .person-meta,
+html body:has(.hero-section) .person-bio{
+  font-family:Manrope,sans-serif!important;font-size:10px!important;
+  line-height:1.45!important;font-weight:400!important;
+}
+@media(max-width:700px){
+  html body:has(.hero-section) .leadership-grid,
+  html body:has(.hero-section) .people-grid{grid-template-columns:1fr!important;gap:9px!important}
+  html body:has(.hero-section) .person-card{min-height:112px!important}
+  html body:has(.hero-section) .person-content{padding:14px 16px!important}
+  html body:has(.hero-section) .person-kicker{margin-bottom:8px!important}
+  html body:has(.hero-section) .person-content h3{font-size:13px!important}
+}
+
+/* Social links belong beside the hero action on mobile, not in the header. */
+@media(max-width:700px){
+  html body:has(.hero-section) .site-header>.social-links{display:none!important}
+  html body:has(.hero-section) .hero-social-links{
+    display:flex!important;align-items:center!important;gap:12px!important;
+    margin-left:0!important;
+  }
+  html body:has(.hero-section) .hero-social-links a{
+    width:35px!important;height:35px!important;min-width:35px!important;
+    display:grid!important;place-items:center!important;
+    background:transparent!important;border:0!important;
+    box-shadow:none!important;border-radius:0!important;
+  }
+  html body:has(.hero-section) .hero-social-links img{
+    width:100%!important;height:100%!important;object-fit:contain!important;
+  }
+}
+
+/* Remove the redundant caption laid over the concert poster. */
+html body:has(.hero-section) .poster-open-hint{display:none!important}
+
+/* FAQ background follows the warm, soft cream-peach treatment in the reference. */
+html body.faq-page{
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(255,244,218,.95) 0%,rgba(255,244,218,0) 48%),
+    radial-gradient(ellipse at 92% 38%,rgba(247,220,192,.65) 0%,rgba(247,220,192,0) 52%),
+    linear-gradient(145deg,#f8e6d3 0%,#f7eadb 48%,#fbf3e8 100%)!important;
+  background-attachment:fixed!important;
+}
+html body.faq-page::before{
+  display:none!important;content:none!important;
+}
+html body.faq-page .faq-main{margin-top:30px!important}
+html body.faq-page .faq-hero{
+  background:linear-gradient(135deg,rgba(255,246,231,.84),rgba(247,225,202,.72))!important;
+  border:1px solid rgba(255,255,255,.75)!important;
+  box-shadow:0 10px 28px rgba(113,83,47,.045)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+html body.faq-page .faq-item,
+html body.faq-page .update-item{
+  background:rgba(255,249,240,.72)!important;
+  border:1px solid rgba(255,255,255,.82)!important;
+  box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+
+/* Ideas page: replace the stark white form surface with the same warm peach backdrop. */
+html body.ideas-page{
+  min-height:100vh!important;
+  background:
+    radial-gradient(ellipse at 10% 0%,rgba(255,246,224,.96) 0%,rgba(255,246,224,0) 48%),
+    radial-gradient(ellipse at 90% 45%,rgba(245,218,190,.70) 0%,rgba(245,218,190,0) 52%),
+    linear-gradient(145deg,#f7e3ce 0%,#f8eadb 52%,#fbf2e7 100%)!important;
+  background-attachment:fixed!important;
+}
+html body.ideas-page .ideas-intro{
+  background:linear-gradient(135deg,rgba(255,246,231,.62),rgba(247,225,202,.42))!important;
+  border:1px solid rgba(255,255,255,.78)!important;
+  border-radius:22px!important;padding:24px!important;
+}
+html body.ideas-page .ideas-form-section,
+html body.ideas-page .idea-section{
+  background:transparent!important;background-image:none!important;
+  border:0!important;box-shadow:none!important;
+}
+html body.ideas-page .idea-form{
+  background:linear-gradient(145deg,rgba(255,246,231,.64),rgba(247,225,202,.52))!important;
+  background-image:linear-gradient(145deg,rgba(255,246,231,.64),rgba(247,225,202,.52))!important;
+  border:1px solid rgba(255,255,255,.84)!important;
+  border-radius:22px!important;box-shadow:none!important;
+  padding:clamp(16px,3vw,26px)!important;
+}
+html body.ideas-page .idea-form :is(input,textarea,select){
+  background:rgba(255,255,255,.34)!important;
+  border:1px solid rgba(154,139,112,.30)!important;
+  color:#343a32!important;box-shadow:none!important;
+}
+html body.ideas-page .idea-form :is(input,textarea,select):focus{
+  background:rgba(255,255,255,.52)!important;
+  border-color:#b99a55!important;
+  box-shadow:0 0 0 3px rgba(185,154,85,.12)!important;
+}
+html body.ideas-page .idea-form button{
+  width:100%!important;justify-content:center!important;
+  background:#e9cf79!important;color:#665321!important;
+}
+html body.ideas-page .idea-form-notice{color:#8e8067!important}
+@media(max-width:700px){
+  html body.ideas-page .ideas-intro{width:calc(100% - 24px)!important;margin:24px auto 16px!important;padding:20px 16px!important}
+  html body.ideas-page .ideas-form-section{width:calc(100% - 16px)!important;margin:12px auto!important}
+  html body.ideas-page .idea-form{padding:14px 12px!important;gap:12px!important}
+  html body.ideas-page .idea-form label:nth-child(3){grid-column:1/-1!important}
+}
+
+
+/* Cache-busted mobile corrections. These selectors match the actual page markup. */
+@media(max-width:700px){
+  html body:has(.hero-section) .team-section-shell .team-group{margin:0 0 16px!important}
+  html body:has(.hero-section) .team-section-shell .leadership-group{margin:0 0 16px!important}
+  html body:has(.hero-section) .team-section-shell .people-grid{display:grid!important;grid-template-columns:1fr!important;gap:7px!important}
+  html body:has(.hero-section) .team-section-shell .person-card{
+    display:flex!important;min-height:0!important;height:auto!important;
+    padding:0!important;border-radius:13px!important;
+  }
+  html body:has(.hero-section) .team-section-shell .person-content{
+    width:100%!important;padding:10px 13px!important;gap:0!important;
+  }
+  html body:has(.hero-section) .team-section-shell .person-kicker{
+    font-family:Manrope,sans-serif!important;font-size:7px!important;
+    line-height:1.2!important;letter-spacing:.1em!important;
+    margin:0 0 5px!important;font-weight:600!important;
+  }
+  html body:has(.hero-section) .team-section-shell .person-content h3{
+    font-family:Manrope,sans-serif!important;font-size:12px!important;
+    line-height:1.28!important;letter-spacing:-.02em!important;
+    font-weight:500!important;margin:0 0 3px!important;
+  }
+  html body:has(.hero-section) .team-section-shell .person-content .person-meta{
+    font-family:Manrope,sans-serif!important;font-size:9px!important;
+    line-height:1.25!important;font-weight:400!important;margin:2px 0!important;
+  }
+  html body:has(.hero-section) .team-section-shell .person-bio{
+    font-family:Manrope,sans-serif!important;font-size:9px!important;
+    line-height:1.35!important;margin:3px 0 0!important;
+  }
+  html body:has(.hero-section) .team-section-shell .section-heading{
+    margin-bottom:16px!important;gap:5px!important;
+  }
+  html body:has(.hero-section) .team-section-shell .section-heading h2{
+    font-size:clamp(31px,9vw,38px)!important;
+  }
+  html body:has(.hero-section) .team-section-shell .section-heading p{
+    font-size:11px!important;line-height:1.45!important;
+  }
+
+  /* Keep the existing VK/MAX artwork and place it immediately beside the CTA. */
+  html body:has(.hero-section) .hero-actions{
+    display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+    gap:10px!important;
+  }
+  html body:has(.hero-section) .hero-social-links{
+    display:flex!important;flex-direction:row!important;align-items:center!important;
+    gap:9px!important;margin:0!important;padding:0!important;
+  }
+  html body:has(.hero-section) .hero-social-links a{
+    display:grid!important;place-items:center!important;
+    width:34px!important;height:34px!important;min-width:34px!important;
+    padding:0!important;border:0!important;border-radius:0!important;
+    background:transparent!important;box-shadow:none!important;
+  }
+  html body:has(.hero-section) .hero-social-links img{
+    display:block!important;width:100%!important;height:100%!important;
+    object-fit:contain!important;
+  }
+}
+
+/* Remove only the redundant poster caption; retain the poster and its click action. */
+html body:has(.hero-section) .annual-event-poster .poster-open-hint{display:none!important}
+
+/* FAQ page: warm cream/peach background treatment. */
+html body.faq-page{
+  background:linear-gradient(145deg,#f8e6d3 0%,#f4dfca 45%,#fbf1e5 100%)!important;
+  background-image:
+    radial-gradient(ellipse at 12% 0%,rgba(255,244,218,.95) 0%,transparent 48%),
+    radial-gradient(ellipse at 92% 38%,rgba(247,220,192,.65) 0%,transparent 52%),
+    linear-gradient(145deg,#f8e6d3 0%,#f4dfca 45%,#fbf1e5 100%)!important;
+}
+html body.faq-page .faq-hero{
+  background:rgba(255,245,230,.58)!important;
+  border:1px solid rgba(255,255,255,.82)!important;
+  box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+html body.faq-page .faq-hero:before,html body.faq-page .faq-hero:after{display:none!important}
+html body.faq-page .faq-page .faq-item,
+html body.faq-page .faq-item,
+html body.faq-page .update-item{
+  background:rgba(255,249,241,.72)!important;
+  border:1px solid rgba(255,255,255,.82)!important;
+  box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+
+/* The ideas form sits on the same soft peach background, not a white card. */
+html body.ideas-page{
+  background:linear-gradient(145deg,#f7e3ce 0%,#f5dfca 48%,#fbf1e6 100%)!important;
+  background-image:
+    radial-gradient(ellipse at 10% 0%,rgba(255,246,224,.96) 0%,transparent 48%),
+    radial-gradient(ellipse at 90% 45%,rgba(245,218,190,.70) 0%,transparent 52%),
+    linear-gradient(145deg,#f7e3ce 0%,#f5dfca 48%,#fbf1e6 100%)!important;
+}
+html body.ideas-page .ideas-intro{
+  background:rgba(255,246,231,.42)!important;
+  border:1px solid rgba(255,255,255,.82)!important;box-shadow:none!important;
+}
+html body.ideas-page .idea-section,
+html body.ideas-page .ideas-form-section{background:transparent!important;border:0!important;box-shadow:none!important}
+html body.ideas-page form#publicIdeaForm.idea-form{
+  background:rgba(255,245,229,.48)!important;background-image:none!important;
+  border:1px solid rgba(255,255,255,.88)!important;border-radius:20px!important;
+  box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+html body.ideas-page form#publicIdeaForm.idea-form :is(input,textarea,select){
+  background:rgba(255,255,255,.30)!important;
+  border:1px solid rgba(150,133,98,.32)!important;
+  box-shadow:none!important;color:#343a32!important;
+}
+html body.ideas-page form#publicIdeaForm.idea-form button{
+  width:100%!important;justify-self:stretch!important;justify-content:center!important;
+  background:#e9cf79!important;color:#665321!important;
+}
+
+
+/* Correction: team cards should be narrower, not shorter. */
+@media(max-width:700px){
+  html body:has(.hero-section) .team-section-shell .people-grid{
+    width:min(88%,350px)!important;
+    max-width:350px!important;
+    margin-left:auto!important;margin-right:auto!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:10px!important;
+  }
+  html body:has(.hero-section) .team-section-shell .person-card{
+    width:100%!important;min-height:135px!important;height:auto!important;
+    padding:0!important;
+  }
+  html body:has(.hero-section) .team-section-shell .person-content{
+    padding:20px!important;
+  }
+  html body:has(.hero-section) .team-section-shell .person-kicker{
+    font-size:9px!important;margin-bottom:10px!important;
+  }
+  html body:has(.hero-section) .team-section-shell .person-content h3{
+    font-size:15px!important;line-height:1.4!important;
+  }
+}
+
+/* The section titles share the typography and gold accent of "Наша команда". */
+html body:has(.hero-section) .section-heading h2,
+html body.faq-page .faq-group-heading h2,
+html body.ideas-page .ideas-intro h1{
+  font-family:Manrope,sans-serif!important;
+  font-weight:700!important;
+  letter-spacing:-.065em!important;
+  line-height:1.02!important;
+  color:#292a25!important;
+}
+html body:has(.hero-section) .section-heading h2 em,
+html body.faq-page .faq-group-heading h2 em,
+html body.ideas-page .ideas-intro h1 em{
+  color:#b18a3d!important;font-style:normal!important;
+}
+html body:has(.hero-section) .section-heading h2{font-size:clamp(34px,8.5vw,44px)!important}
+html body.faq-page .faq-group-heading h2{font-size:clamp(27px,6vw,36px)!important}
+html body.ideas-page .ideas-intro h1{font-size:clamp(36px,9vw,48px)!important}
+
+
+
+
+/* Restore the homepage's existing hero image. Only FAQ and Ideas use the newly uploaded background. */
+html body:has(.hero-section) .hero-background-image{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+}
+html body:has(.hero-section) .hero-section::before{
+  display:block!important;
+}
+html body:has(.hero-section) .hero-section{
+  background:transparent!important;
+}
+
+/* User-uploaded background for FAQ and Ideas pages. */
+html body.faq-page,
+html body.ideas-page{
+  min-height:100vh!important;
+  background-color:#f6eadb!important;
+  background-image:
+    linear-gradient(180deg,rgba(255,249,239,.42),rgba(255,249,239,.56)),
+    url("../images/5285098369338518518.jpg")!important;
+  background-position:center center!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+  background-attachment:fixed!important;
+}
+html body.faq-page .faq-hero,
+html body.faq-page .faq-group,
+html body.faq-page .faq-item,
+html body.faq-page .update-item,
+html body.ideas-page .ideas-intro,
+html body.ideas-page form#publicIdeaForm.idea-form{
+  background:rgba(255,250,242,.78)!important;
+  border:1px solid rgba(255,255,255,.82)!important;
+  box-shadow:0 8px 26px rgba(70,50,26,.06)!important;
+  -webkit-backdrop-filter:blur(8px)!important;
+  backdrop-filter:blur(8px)!important;
+}
+html body.ideas-page .idea-section,
+html body.ideas-page .ideas-form-section{
+  background:transparent!important;
+}
+@media(max-width:700px){
+  html body.faq-page,
+  html body.ideas-page{
+    background-attachment:scroll!important;
+    background-position:center top!important;
+    background-size:cover!important;
+  }
+}
+
+
+/* Concert poster: the artwork is the entire card. Only the single CTA sits over it. */
+html body:has(.hero-section) .annual-event-section,
+html body:has(.hero-section) .annual-event-inner{
+  display:flex!important;justify-content:center!important;align-items:center!important;
+}
+html body:has(.hero-section) .annual-event-inner{width:100%!important}
+html body:has(.hero-section) .annual-event-poster{
+  position:relative!important;display:block!important;overflow:hidden!important;
+  width:min(100%,440px)!important;max-width:440px!important;
+  margin:0 auto!important;padding:0!important;border:0!important;
+  border-radius:24px!important;background:transparent!important;
+  box-shadow:0 18px 48px rgba(30,28,20,.16)!important;
+  cursor:pointer!important;line-height:0!important;
+}
+html body:has(.hero-section) .annual-event-poster>img{
+  display:block!important;width:100%!important;height:auto!important;
+  object-fit:contain!important;border:0!important;border-radius:inherit!important;
+}
+html body:has(.hero-section) .annual-event-poster .poster-fallback{display:none!important}
+html body:has(.hero-section) .annual-event-poster .poster-more-button{
+  position:absolute!important;left:50%!important;bottom:16px!important;
+  transform:translateX(-50%)!important;z-index:3!important;
+  display:inline-flex!important;align-items:center!important;gap:9px!important;
+  min-height:42px!important;padding:0 22px!important;border-radius:999px!important;
+  color:#fff!important;font:700 13px/1 Manrope,sans-serif!important;
+  background:linear-gradient(135deg,rgba(255,255,255,.32),rgba(255,255,255,.12))!important;
+  border:1px solid rgba(255,255,255,.72)!important;
+  box-shadow:0 8px 26px rgba(16,18,26,.18),inset 0 1px 0 rgba(255,255,255,.72)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(190%)!important;
+  backdrop-filter:blur(24px) saturate(190%)!important;
+  white-space:nowrap!important;line-height:1!important;
+}
+html body:has(.hero-section) .annual-event-poster .poster-more-button span{font-size:16px!important}
+html body:has(.hero-section) .annual-event-poster:hover .poster-more-button{background:rgba(255,255,255,.38)!important}
+
+/* Liquid-glass surface for every modal/dialog window across the site. */
+html body dialog[open],
+html body .detail-dialog,
+html body .site-search-dialog,
+html body .notification-center,
+html body .admin-login-card,
+html body .push-invite{
+  color:#292a25!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.68),rgba(255,255,255,.28) 48%,rgba(255,255,255,.42))!important;
+  border:1px solid rgba(255,255,255,.82)!important;
+  box-shadow:0 24px 80px rgba(25,27,32,.18),inset 0 1px 0 rgba(255,255,255,.92),inset 0 -1px 0 rgba(255,255,255,.28)!important;
+  -webkit-backdrop-filter:blur(34px) saturate(190%) contrast(1.04)!important;
+  backdrop-filter:blur(34px) saturate(190%) contrast(1.04)!important;
+}
+html body dialog::backdrop{
+  background:rgba(28,30,35,.30)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(125%)!important;
+  backdrop-filter:blur(16px) saturate(125%)!important;
+}
+html body .detail-dialog{
+  width:min(720px,calc(100vw - 32px))!important;
+  max-height:min(86dvh,900px)!important;
+  overflow:auto!important;border-radius:28px!important;padding:0!important;
+}
+html body .detail-dialog .detail-dialog-body{padding:30px!important}
+html body .detail-dialog .detail-dialog-close{
+  position:sticky!important;top:12px!important;float:right!important;
+  z-index:5!important;margin:12px 12px -48px 0!important;
+  width:40px!important;height:40px!important;border-radius:50%!important;
+  color:#34352f!important;background:rgba(255,255,255,.34)!important;
+  border:1px solid rgba(255,255,255,.78)!important;
+  -webkit-backdrop-filter:blur(18px)!important;backdrop-filter:blur(18px)!important;
+}
+html body .site-search-overlay,
+html body .notification-overlay{
+  background:rgba(26,28,32,.26)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(145%)!important;
+  backdrop-filter:blur(18px) saturate(145%)!important;
+}
+@media(max-width:700px){
+  html body:has(.hero-section) .annual-event-poster{
+    width:min(calc(100vw - 34px),420px)!important;
+    max-width:420px!important;border-radius:19px!important;
+  }
+  html body:has(.hero-section) .annual-event-poster .poster-more-button{
+    min-height:40px!important;padding:0 20px!important;bottom:12px!important;font-size:12px!important;
+  }
+  html body .detail-dialog{width:calc(100vw - 22px)!important;border-radius:23px!important}
+  html body .detail-dialog .detail-dialog-body{padding:22px!important}
+}
+
+
+/* FIX: show every story circle without clipping the horizontal rail. */
+html body .stories-section{
+  display:block!important;visibility:visible!important;overflow:visible!important;
+  width:100%!important;max-width:100%!important;
+}
+html body .stories-rail{
+  display:grid!important;
+  grid-template-columns:repeat(auto-fit,minmax(72px,1fr))!important;
+  justify-items:center!important;align-items:start!important;
+  gap:12px 8px!important;
+  width:100%!important;max-width:100%!important;
+  overflow:visible!important;overflow-x:visible!important;
+  padding:10px 4px 14px!important;
+  margin:0!important;
+}
+html body .memory-bubble{
+  display:flex!important;flex:initial!important;
+  width:100%!important;max-width:88px!important;min-width:0!important;
+  align-items:center!important;justify-content:flex-start!important;
+}
+html body .memory-bubble .story-ring,
+html body .memory-bubble .story-ring.snow-globe{
+  width:68px!important;height:68px!important;min-width:68px!important;
+  flex:0 0 68px!important;display:block!important;overflow:hidden!important;
+}
+html body .memory-bubble-title{
+  width:100%!important;max-width:88px!important;white-space:normal!important;
+}
+
+/* FIX: poster section was inheriting layout rules from the old two-column block. */
+html body .annual-team-unified,
+html body .annual-event-section,
+html body .annual-event-inner{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  height:auto!important;max-height:none!important;min-height:0!important;
+  overflow:visible!important;
+}
+html body .annual-event-section{
+  width:min(100% - 28px,480px)!important;
+  margin:26px auto 34px!important;padding:0!important;
+  border:0!important;border-radius:24px!important;
+  background:transparent!important;box-shadow:none!important;
+}
+html body .annual-event-section::before,
+html body .annual-event-section::after{display:none!important;content:none!important}
+html body .annual-event-inner{
+  width:100%!important;max-width:100%!important;margin:0 auto!important;
+  display:flex!important;justify-content:center!important;align-items:center!important;
+}
+html body .annual-event-poster{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  position:relative!important;z-index:2!important;
+  width:100%!important;max-width:440px!important;height:auto!important;
+  max-height:none!important;min-height:0!important;
+  margin:0 auto!important;padding:0!important;
+  overflow:hidden!important;border:1px solid rgba(255,255,255,.82)!important;
+  border-radius:24px!important;background:transparent!important;
+  transform:none!important;box-shadow:0 18px 48px rgba(35,40,36,.12)!important;
+  line-height:0!important;cursor:pointer!important;
+}
+html body .annual-event-poster>img{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  width:100%!important;height:auto!important;max-height:none!important;
+  object-fit:contain!important;border-radius:inherit!important;
+}
+html body .annual-event-poster .poster-more-button{
+  display:inline-flex!important;visibility:visible!important;opacity:1!important;
+}
+@media(max-width:700px){
+  html body .annual-event-section{width:calc(100% - 28px)!important;margin:20px auto 28px!important}
+  html body .annual-event-poster{width:100%!important;max-width:420px!important;border-radius:19px!important}
+  html body .stories-rail{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px 6px!important}
+  html body .memory-bubble{max-width:100%!important}
+}
+
+/* FULL LIQUID GLASS: FAQ and Ideas, including every card, control and navigation surface. */
+html body.faq-page,
+html body.ideas-page{
+  background-color:#f6eadb!important;
+  background-image:
+    linear-gradient(180deg,rgba(255,249,239,.28),rgba(255,249,239,.38)),
+    url("../images/5285098369338518518.jpg")!important;
+  background-size:cover!important;background-position:center top!important;
+  background-repeat:no-repeat!important;background-attachment:fixed!important;
+}
+html body.faq-page :is(.site-header,.faq-hero,.faq-group,.faq-group-heading,
+.faq-item,.update-item,.mobile-dock,.site-footer),
+html body.ideas-page :is(.site-header,.ideas-intro,.idea-form,.ideas-form-section,
+.idea-section,.mobile-dock,.site-footer){
+  background:linear-gradient(145deg,
+    rgba(255,255,255,.62) 0%,
+    rgba(255,255,255,.30) 48%,
+    rgba(255,255,255,.44) 100%)!important;
+  background-image:linear-gradient(145deg,
+    rgba(255,255,255,.62) 0%,
+    rgba(255,255,255,.30) 48%,
+    rgba(255,255,255,.44) 100%)!important;
+  border:1px solid rgba(255,255,255,.82)!important;
+  box-shadow:0 14px 40px rgba(53,45,34,.075),
+    inset 0 1px 0 rgba(255,255,255,.92),
+    inset 0 -1px 0 rgba(255,255,255,.24)!important;
+  -webkit-backdrop-filter:blur(26px) saturate(175%) contrast(1.03)!important;
+  backdrop-filter:blur(26px) saturate(175%) contrast(1.03)!important;
+}
+html body.faq-page .faq-main,
+html body.ideas-page .ideas-main{
+  background:transparent!important;background-image:none!important;
+}
+html body.faq-page .faq-group{
+  padding:clamp(16px,3vw,26px)!important;
+  border-radius:24px!important;margin:22px auto!important;
+}
+html body.faq-page .faq-hero,
+html body.ideas-page .ideas-intro{
+  border-radius:26px!important;
+}
+html body.faq-page .faq-item,
+html body.faq-page .update-item{
+  border-radius:18px!important;margin:10px 0!important;
+  padding:17px 19px!important;
+}
+html body.faq-page .faq-item[open]{
+  background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,255,255,.38))!important;
+}
+html body.ideas-page .ideas-intro{
+  padding:clamp(20px,4vw,34px)!important;
+  margin:22px auto 20px!important;
+}
+html body.ideas-page .idea-form{
+  padding:clamp(18px,4vw,30px)!important;
+  border-radius:24px!important;gap:16px!important;
+}
+html body.ideas-page .idea-form :is(input,textarea,select){
+  width:100%!important;min-height:48px!important;
+  color:#30362f!important;
+  background:rgba(255,255,255,.36)!important;
+  border:1px solid rgba(255,255,255,.78)!important;
+  border-radius:14px!important;
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.5)!important;
+  -webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important;
+}
+html body.ideas-page .idea-form textarea{min-height:140px!important;padding:14px!important}
+html body.ideas-page .idea-form :is(input,textarea,select):focus{
+  outline:none!important;border-color:rgba(180,147,80,.72)!important;
+  box-shadow:0 0 0 3px rgba(185,154,98,.14),inset 0 1px 2px rgba(255,255,255,.55)!important;
+}
+html body.ideas-page .idea-form button.hero-primary{
+  border:1px solid rgba(255,255,255,.76)!important;
+  border-radius:999px!important;
+  background:linear-gradient(135deg,rgba(245,222,157,.88),rgba(223,194,117,.76))!important;
+  box-shadow:0 8px 22px rgba(151,119,53,.12),inset 0 1px 0 rgba(255,255,255,.78)!important;
+  -webkit-backdrop-filter:blur(18px)!important;backdrop-filter:blur(18px)!important;
+}
+html body.faq-page .faq-group-heading,
+html body.faq-page .faq-group-icon{
+  background:rgba(255,255,255,.26)!important;
+  border:1px solid rgba(255,255,255,.62)!important;
+  border-radius:16px!important;
+  -webkit-backdrop-filter:blur(18px)!important;backdrop-filter:blur(18px)!important;
+}
+html body.faq-page .faq-item summary,
+html body.faq-page .update-item :is(h3,p,time),
+html body.ideas-page .ideas-intro :is(h1,p),
+html body.ideas-page .idea-form :is(label,.idea-form-notice){
+  color:#343a35!important;
+}
+html body.faq-page .faq-item summary::marker{color:#b99a62!important}
+@media(max-width:700px){
+  html body.faq-page,html body.ideas-page{background-attachment:scroll!important}
+  html body.faq-page .faq-group{padding:14px!important}
+  html body.ideas-page .ideas-intro{margin:18px auto 16px!important}
+  html body.ideas-page .ideas-form-section{width:calc(100% - 22px)!important}
+}

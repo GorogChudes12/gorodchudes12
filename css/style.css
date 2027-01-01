@@ -4942,3 +4942,3308 @@ html body nav.mobile-dock .dock-icon.dock-image img{filter:none!important;-webki
 @media(prefers-reduced-motion:reduce){
  html body nav.mobile-dock>.dock-link{transition:none!important}
 }
+
+
+/* Featured annual event — New Year concert 2026 */
+.annual-event-section{position:relative;isolation:isolate;width:min(1240px,calc(100% - 44px));margin:28px auto 44px;padding:clamp(22px,4vw,48px);overflow:hidden;border:1px solid rgba(208,177,93,.28);border-radius:30px;background:radial-gradient(ellipse at 12% 0%,rgba(255,230,167,.22),transparent 42%),linear-gradient(125deg,#101d39 0%,#172b4c 54%,#263d5a 100%);box-shadow:0 22px 60px rgba(18,34,61,.13);color:#fff}
+.annual-event-section:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.22;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:27px 27px;mask-image:linear-gradient(90deg,#000,transparent 72%)}
+.annual-event-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,390px);align-items:center;gap:clamp(24px,5vw,62px);max-width:1120px;margin:auto}
+.annual-event-copy{min-width:0}.annual-event-kicker{display:inline-flex;align-items:center;gap:9px;color:#f6d47c;font-size:11px;font-weight:850;letter-spacing:.13em}.annual-event-kicker span{font-size:19px}.annual-event-copy h2{max-width:650px;margin:17px 0 12px;color:#fff;font-size:clamp(30px,4.2vw,52px);line-height:1.08;letter-spacing:-.045em}.annual-event-copy h2 em{color:#f5d17b;font-style:normal}.annual-event-lead{max-width:580px;margin:0;color:rgba(255,255,255,.82);font-size:15px;line-height:1.7}.annual-event-motto{margin:15px 0 23px;color:#f6d98d;font-family:Georgia,serif;font-size:clamp(17px,2vw,23px);font-style:italic}.annual-event-facts{display:grid;gap:12px;margin:0 0 24px}.annual-event-fact{display:flex;align-items:center;gap:13px}.annual-event-fact-icon{display:grid;place-items:center;width:42px;height:42px;flex:none;border:1px solid rgba(246,212,124,.42);border-radius:14px;background:rgba(255,255,255,.07);font-size:19px}.annual-event-fact small{display:block;margin-bottom:3px;color:#f0d48a;font-size:9px;font-weight:800;letter-spacing:.14em}.annual-event-fact b{display:block;color:#fff;font-size:14px;line-height:1.4}.annual-event-cta{display:inline-flex;align-items:center;gap:20px;min-height:48px;padding:0 21px;border:1px solid rgba(255,224,153,.65);border-radius:14px;background:linear-gradient(135deg,#f5d889,#d8ad4c);color:#302514;font-size:12px;font-weight:850;box-shadow:0 8px 24px rgba(221,177,78,.2)}.annual-event-poster{position:relative;display:block;width:100%;max-width:390px;margin:auto;overflow:hidden;border:1px solid rgba(255,255,255,.32);border-radius:20px;background:#0d1830;box-shadow:0 18px 48px rgba(0,0,0,.32);transform:rotate(1deg)}.annual-event-poster img{display:block;width:100%;height:auto;max-height:560px;object-fit:contain}.annual-event-poster-hint{position:absolute;right:10px;bottom:10px;padding:9px 12px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(12,24,46,.78);color:#fff;font-size:10px;font-weight:750;opacity:0;transition:opacity .2s}.annual-event-poster:hover .annual-event-poster-hint,.annual-event-poster:focus-visible .annual-event-poster-hint{opacity:1}
+@media(max-width:700px){.annual-event-section{width:calc(100% - 26px);margin:18px auto 30px;padding:23px 17px;border-radius:23px}.annual-event-inner{grid-template-columns:1fr;gap:22px}.annual-event-copy h2{font-size:34px;margin-top:12px}.annual-event-lead{font-size:13px}.annual-event-motto{font-size:19px;margin:12px 0 19px}.annual-event-fact b{font-size:12px}.annual-event-poster{width:min(100%,360px);transform:none;border-radius:16px}.annual-event-poster img{max-height:none}.annual-event-poster-hint{opacity:1}.annual-event-cta{width:100%;justify-content:center}}
+
+
+
+/* Seasonal New Year styling — subtle, static decorations across the whole site. */
+:root{--winter-navy:#172b49;--winter-gold:#c79b3b;--winter-ice:#e8f0f7}
+.site-header{border-top:2px solid transparent;background-image:linear-gradient(rgba(255,255,255,.72),rgba(255,255,255,.72)),linear-gradient(100deg,#d9b45c,#fff1c8,#9ebbd5,#d9b45c);background-origin:border-box;background-clip:padding-box,border-box}
+.site-header .brand b{color:#24344b}
+.site-header .main-nav a.active,.site-header .main-nav a:hover{color:#a87922}
+.hero-section{background-color:#f5d875;background-image:radial-gradient(circle at 8% 12%,rgba(255,255,255,.45) 0 1px,transparent 2px),radial-gradient(circle at 82% 24%,rgba(255,255,255,.42) 0 1.5px,transparent 2.5px),radial-gradient(circle at 58% 78%,rgba(255,255,255,.34) 0 1px,transparent 2px),linear-gradient(112deg,#f6dc82 0%,#edc65d 58%,#f8e6b3 100%);background-size:39px 39px,57px 57px,47px 47px,auto}
+.hero-section .hero-copy:after{content:"✦  ❄  ✧";position:absolute;right:0;top:-35px;color:rgba(255,255,255,.8);font-size:clamp(20px,3vw,34px);letter-spacing:13px;pointer-events:none}
+.section-heading h2 em,.page-intro h1 em{color:#a87922}
+.feature-card,.committee-card,.person-card,.project-card,.gallery-item{border-color:rgba(198,166,91,.2)}
+.feature-card,.committee-card,.person-card,.project-card{box-shadow:0 12px 32px rgba(34,48,68,.055)}
+.feature-index,.committee-card small,.person-content .person-role,.person-meta{color:#9a7629!important}
+.count-pill,.status-pill{background:rgba(210,179,105,.18);color:#795c20}
+.faq-page .faq-hero{background:radial-gradient(circle at 92% 18%,rgba(225,237,247,.7),transparent 30%),linear-gradient(125deg,#fff,#fbf7eb 60%,#f2f6fa)}
+.faq-page .faq-hero-orb{background:linear-gradient(145deg,#f6e5b3,#d8e6f1)!important;color:#876722}
+.ideas-page .ideas-intro .eyebrow,.faq-page .eyebrow{color:#9a7629}
+.ideas-page .ideas-intro h1 em{color:#a87922}
+.site-footer{border-top-color:rgba(190,164,103,.28)}
+@media(max-width:700px){.hero-section .hero-copy:after{right:4px;top:-22px;font-size:19px;letter-spacing:7px}.site-header{background-image:linear-gradient(rgba(255,255,255,.78),rgba(255,255,255,.78)),linear-gradient(100deg,#d9b45c,#fff1c8,#9ebbd5,#d9b45c)}}
+@media(prefers-reduced-motion:reduce){.feature-card,.committee-card,.main-nav a{transition:none!important}}
+
+
+/* New Year feature — refined poster layout */
+.annual-event-section{
+  width:min(1320px,calc(100% - 44px));
+  margin:34px auto 58px;
+  padding:clamp(28px,5vw,62px);
+  border:1px solid rgba(238,207,139,.42);
+  border-radius:34px;
+  background:
+    radial-gradient(ellipse at 82% 12%,rgba(221,185,111,.18),transparent 30%),
+    radial-gradient(ellipse at 8% 100%,rgba(90,128,165,.18),transparent 34%),
+    linear-gradient(132deg,#101b32 0%,#172b49 52%,#203b57 100%);
+  box-shadow:0 28px 75px rgba(17,31,53,.17),inset 0 1px 0 rgba(255,255,255,.12);
+}
+.annual-event-section:before{
+  opacity:.2;
+  background-image:
+    radial-gradient(circle,rgba(255,255,255,.95) 1px,transparent 1.6px),
+    radial-gradient(circle,rgba(241,207,132,.8) 1px,transparent 1.8px);
+  background-size:39px 39px,67px 67px;
+  background-position:0 0,17px 23px;
+  mask-image:linear-gradient(110deg,#000,transparent 82%);
+}
+.annual-event-inner{
+  max-width:1160px;
+  grid-template-columns:minmax(0,1.04fr) minmax(310px,.86fr);
+  gap:clamp(34px,6vw,82px);
+}
+.annual-event-copy{position:relative;z-index:1;padding:8px 0}
+.annual-event-kicker{
+  padding:9px 14px;
+  border:1px solid rgba(242,211,143,.28);
+  border-radius:999px;
+  background:rgba(255,255,255,.065);
+  color:#f5d995;
+  font-size:10px;
+  letter-spacing:.16em;
+}
+.annual-event-kicker span{color:#ffe7a9}
+.annual-event-copy h2{
+  max-width:610px;
+  margin:23px 0 15px;
+  font-size:clamp(38px,4.7vw,62px);
+  line-height:1.02;
+  letter-spacing:-.06em;
+}
+.annual-event-copy h2 em{
+  display:inline-block;
+  color:#f3d28a;
+  text-shadow:0 5px 25px rgba(242,202,122,.14);
+}
+.annual-event-lead{max-width:510px;font-size:15px;line-height:1.8;color:rgba(255,255,255,.78)}
+.annual-event-motto{
+  margin:20px 0 27px;
+  color:#f4d99e;
+  font-size:clamp(18px,2vw,24px);
+}
+.annual-event-facts{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:11px;
+  margin-bottom:27px;
+}
+.annual-event-fact{
+  align-items:flex-start;
+  min-height:86px;
+  padding:14px;
+  gap:11px;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:17px;
+  background:rgba(255,255,255,.065);
+}
+.annual-event-fact-icon{
+  width:36px;height:36px;
+  border-color:rgba(246,212,124,.28);
+  border-radius:12px;
+  background:rgba(246,212,124,.1);
+  font-size:16px;
+}
+.annual-event-fact small{font-size:8px;letter-spacing:.16em}
+.annual-event-fact b{font-size:12px;line-height:1.5}
+.annual-event-cta{
+  min-height:52px;
+  padding:0 23px;
+  gap:26px;
+  border:1px solid rgba(255,237,192,.8);
+  border-radius:15px;
+  background:linear-gradient(135deg,#f8e3ad 0%,#dfb95f 100%);
+  box-shadow:0 10px 28px rgba(220,177,88,.22),inset 0 1px 0 rgba(255,255,255,.65);
+  transition:transform .2s,box-shadow .2s;
+}
+.annual-event-cta:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(220,177,88,.3)}
+.annual-event-poster{
+  width:100%;
+  max-width:430px;
+  padding:9px;
+  border:1px solid rgba(255,255,255,.48);
+  border-radius:25px;
+  background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.055));
+  box-shadow:0 30px 65px rgba(0,0,0,.32),0 0 0 7px rgba(255,255,255,.035);
+  transform:rotate(0);
+  transition:transform .25s,box-shadow .25s;
+}
+.annual-event-poster:hover{
+  transform:translateY(-4px) rotate(-.35deg);
+  box-shadow:0 36px 75px rgba(0,0,0,.36),0 0 0 7px rgba(255,255,255,.05);
+}
+.annual-event-poster img{
+  width:100%;
+  max-height:650px;
+  border-radius:17px;
+  object-fit:contain;
+  background:#101a2b;
+}
+.annual-event-poster-hint{
+  right:18px;bottom:18px;
+  padding:10px 15px;
+  border:1px solid rgba(255,255,255,.3);
+  background:rgba(13,25,45,.88);
+  box-shadow:0 8px 22px rgba(0,0,0,.22);
+  opacity:1;
+}
+@media(max-width:800px){
+  .annual-event-section{width:calc(100% - 24px);margin:20px auto 38px;padding:24px 18px;border-radius:25px}
+  .annual-event-inner{grid-template-columns:1fr;gap:24px}
+  .annual-event-poster{order:-1;width:min(100%,390px);padding:7px;border-radius:20px}
+  .annual-event-poster img{border-radius:14px;max-height:none}
+  .annual-event-copy{padding:0}
+  .annual-event-kicker{font-size:9px}
+  .annual-event-copy h2{font-size:clamp(35px,10vw,46px);margin:18px 0 12px}
+  .annual-event-lead{font-size:13px}
+  .annual-event-motto{font-size:19px;margin:14px 0 20px}
+  .annual-event-facts{grid-template-columns:1fr;gap:9px;margin-bottom:20px}
+  .annual-event-fact{min-height:0;padding:12px}
+  .annual-event-fact b{font-size:12px}
+  .annual-event-cta{width:100%;justify-content:center}
+  .annual-event-poster-hint{right:13px;bottom:13px;font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  .annual-event-poster,.annual-event-cta{transition:none}
+}
+
+
+/* Consistent minimal line icons */
+.ui-icon{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.annual-event-kicker .ui-icon{width:17px;height:17px}
+.annual-event-fact-icon .ui-icon{width:19px;height:19px}
+.faq-group-icon{display:grid;place-items:center}
+.faq-group-icon .ui-icon{width:21px;height:21px}
+.event-arrow .ui-icon{width:19px;height:19px}
+
+.story-heart-icon{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:fill .18s,transform .18s}
+.story-heart-icon.is-liked{fill:currentColor;transform:scale(1.06)}
+
+
+/* Winter holiday finish — quiet snow, warm lights and evergreen accents. */
+:root{
+  --holiday-red:#d94b50;
+  --holiday-green:#315d50;
+  --holiday-gold:#c9a04b;
+}
+.story-heart-icon.is-liked{
+  fill:#e34850!important;
+  stroke:#e34850!important;
+}
+.story-like-button.is-liked{color:#e34850!important}
+.site-header{
+  position:relative;
+  border-bottom:1px solid rgba(201,160,75,.22);
+  box-shadow:0 8px 26px rgba(32,49,67,.045);
+}
+.site-header:after{
+  content:"";
+  position:absolute;
+  left:clamp(16px,4vw,54px);right:clamp(16px,4vw,54px);bottom:-2px;
+  height:3px;pointer-events:none;opacity:.82;
+  background:
+    radial-gradient(circle at 3% 50%,#d94b50 0 2px,transparent 3px),
+    radial-gradient(circle at 16% 50%,#d6b45e 0 2px,transparent 3px),
+    radial-gradient(circle at 29% 50%,#4f806b 0 2px,transparent 3px),
+    radial-gradient(circle at 42% 50%,#d94b50 0 2px,transparent 3px),
+    radial-gradient(circle at 55% 50%,#d6b45e 0 2px,transparent 3px),
+    radial-gradient(circle at 68% 50%,#4f806b 0 2px,transparent 3px),
+    radial-gradient(circle at 81% 50%,#d94b50 0 2px,transparent 3px),
+    radial-gradient(circle at 94% 50%,#d6b45e 0 2px,transparent 3px);
+}
+.hero-section{
+  background-image:
+    radial-gradient(circle at 8% 12%,rgba(255,255,255,.62) 0 1px,transparent 2px),
+    radial-gradient(circle at 82% 24%,rgba(255,255,255,.56) 0 1.5px,transparent 2.5px),
+    radial-gradient(circle at 58% 78%,rgba(255,255,255,.5) 0 1px,transparent 2px),
+    radial-gradient(ellipse at 92% 8%,rgba(255,255,255,.24),transparent 28%),
+    linear-gradient(112deg,#f6dc82 0%,#edc65d 58%,#f8e6b3 100%);
+}
+.hero-section:before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.24;
+  background-image:radial-gradient(circle,rgba(255,255,255,.95) 0 1px,transparent 1.7px);
+  background-size:43px 43px;background-position:11px 8px;
+  mask-image:linear-gradient(120deg,#000,transparent 78%);
+}
+.hero-section .hero-copy:after{
+  content:"";position:absolute;right:0;top:-28px;width:86px;height:34px;
+  pointer-events:none;opacity:.9;letter-spacing:0;font-size:0;
+  background:
+    radial-gradient(circle at 8px 16px,#fff8df 0 3px,transparent 4px),
+    radial-gradient(circle at 30px 8px,#fff 0 2px,transparent 3px),
+    radial-gradient(circle at 52px 17px,#fff1c5 0 3px,transparent 4px),
+    radial-gradient(circle at 75px 7px,#fff 0 2px,transparent 3px);
+}
+.section-shell{
+  position:relative;
+}
+.section-shell:not(.team-section-shell):before{
+  content:"";position:absolute;top:10px;right:clamp(14px,3vw,34px);
+  width:58px;height:58px;pointer-events:none;opacity:.42;
+  background:
+    radial-gradient(circle at 50% 50%,rgba(204,174,103,.2) 0 2px,transparent 3px),
+    radial-gradient(circle at 50% 4px,rgba(204,174,103,.35) 0 1.5px,transparent 2.5px),
+    radial-gradient(circle at 50% 54px,rgba(204,174,103,.35) 0 1.5px,transparent 2.5px),
+    radial-gradient(circle at 4px 50%,rgba(204,174,103,.35) 0 1.5px,transparent 2.5px),
+    radial-gradient(circle at 54px 50%,rgba(204,174,103,.35) 0 1.5px,transparent 2.5px);
+}
+.site-footer{
+  background:linear-gradient(135deg,#172b49,#203b57);
+  color:rgba(255,255,255,.86);
+  border-top:1px solid rgba(224,190,115,.45);
+}
+.site-footer a{color:#f0d99e}
+.annual-event-section:after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.16;
+  background:radial-gradient(circle at 20% 12%,#fff 0 1px,transparent 2px),
+             radial-gradient(circle at 68% 38%,#fff 0 1px,transparent 2px),
+             radial-gradient(circle at 42% 82%,#fff 0 1px,transparent 2px);
+  background-size:71px 71px,89px 89px,103px 103px;
+}
+.annual-event-inner{position:relative;z-index:1}
+@media(max-width:700px){
+ .site-header:after{left:16px;right:16px}
+ .hero-section .hero-copy:after{top:-18px;right:3px}
+ .section-shell:not(.team-section-shell):before{width:42px;height:42px;right:12px;opacity:.3}
+}
+
+
+/* Homepage holiday photograph hero background */
+.hero-section{
+  min-height: min(790px, calc(100svh - 76px));
+  grid-template-columns:minmax(0,1fr);
+  align-items:center;
+  padding:clamp(72px,10vw,128px) max(7vw,32px);
+  background-color:#5a4328;
+  background-image:
+    linear-gradient(90deg,rgba(24,25,27,.72) 0%,rgba(24,25,27,.48) 48%,rgba(24,25,27,.12) 100%),
+    url("../images/new-year-hero.webp");
+  background-size:cover;
+  background-position:center 47%;
+}
+.hero-section:before,.hero-section:after{display:none}
+.hero-copy{max-width:760px}
+.hero-copy .eyebrow{color:#f4d99e}
+.hero-copy h1,.hero-copy h1 em{color:#fff}
+.hero-copy h1 em{text-shadow:0 3px 22px rgba(0,0,0,.2)}
+.hero-copy>p{color:rgba(255,255,255,.9);text-shadow:0 1px 10px rgba(0,0,0,.16)}
+.hero-primary{background:#f1d18a;color:#342918;box-shadow:0 10px 28px rgba(0,0,0,.16)}
+.hero-primary:hover{background:#ffe5a9}
+.hero-section .hero-copy:after{opacity:.75}
+@media(max-width:700px){
+  .hero-section{
+    min-height: min(760px, calc(100svh - 64px));
+    padding:76px 24px 92px;
+    background-image:
+      linear-gradient(180deg,rgba(24,25,27,.12) 0%,rgba(24,25,27,.38) 42%,rgba(24,25,27,.72) 100%),
+      url("../images/new-year-hero.webp");
+    background-position:center center;
+  }
+  .hero-copy{max-width:100%}
+  .hero-copy h1{font-size:clamp(42px,11vw,62px)}
+  .hero-copy>p{font-size:14px}
+}
+
+
+/* Robust image layer for the homepage holiday hero */
+.hero-section{
+  position:relative;
+  isolation:isolate;
+  display:block;
+  min-height:min(790px,calc(100svh - 76px));
+  padding:clamp(72px,10vw,128px) max(7vw,32px);
+  background:#473a2d;
+}
+.hero-background-image{
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 47%;
+}
+.hero-section:before{
+  content:"";
+  display:block;
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  border-radius:0;
+  background:linear-gradient(90deg,rgba(24,25,27,.70) 0%,rgba(24,25,27,.43) 48%,rgba(24,25,27,.10) 100%);
+}
+.hero-section:after{display:none}
+.hero-copy{position:relative;z-index:1;max-width:760px}
+@media(max-width:700px){
+  .hero-section{min-height:min(760px,calc(100svh - 64px));padding:76px 24px 92px}
+  .hero-background-image{object-position:center center}
+  .hero-section:before{background:linear-gradient(180deg,rgba(24,25,27,.10) 0%,rgba(24,25,27,.36) 42%,rgba(24,25,27,.72) 100%)}
+  .hero-copy{max-width:100%}
+}
+
+
+/* Refined homepage composition: readable hero and warm, cohesive event feature */
+.hero-section{
+  min-height:clamp(650px, min(82vh, 860px), 860px);
+  display:flex;
+  align-items:center;
+  padding:clamp(64px,8vw,112px) max(6vw,28px);
+}
+.hero-background-image{
+  object-position:center 44%;
+  filter:saturate(.94);
+}
+.hero-section:before{
+  z-index:0;
+  background:
+    linear-gradient(90deg,rgba(18,23,29,.82) 0%,rgba(18,23,29,.70) 43%,rgba(18,23,29,.28) 100%),
+    linear-gradient(0deg,rgba(18,23,29,.26),transparent 48%);
+}
+.hero-copy{
+  z-index:1;
+  width:min(760px,100%);
+  max-width:760px;
+  padding:clamp(26px,4vw,48px);
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:28px;
+  background:linear-gradient(135deg,rgba(22,28,34,.78),rgba(22,28,34,.58));
+  box-shadow:0 24px 70px rgba(0,0,0,.24);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+.hero-copy .eyebrow{
+  display:inline-flex;
+  color:#f7d995;
+  letter-spacing:.14em;
+}
+.hero-copy h1{
+  color:#fff;
+  text-wrap:balance;
+  text-shadow:0 2px 20px rgba(0,0,0,.28);
+}
+.hero-copy h1 em{color:#f5d58d}
+.hero-copy>p{
+  max-width:590px;
+  color:rgba(255,255,255,.94);
+  font-size:clamp(14px,1.3vw,16px);
+  line-height:1.8;
+  text-shadow:none;
+}
+.hero-primary{
+  background:#f4d58e;
+  color:#2b2924;
+}
+.hero-social-links a{
+  border-color:rgba(255,255,255,.4);
+  background:rgba(255,255,255,.92);
+}
+.annual-event-section{
+  width:min(1240px,calc(100% - 44px));
+  margin:clamp(26px,4vw,48px) auto clamp(44px,6vw,76px);
+  padding:clamp(24px,4vw,50px);
+  border:1px solid #eadbb8;
+  border-radius:30px;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(238,211,154,.25),transparent 38%),
+    linear-gradient(135deg,#fffdf8 0%,#fbf5e9 100%);
+  box-shadow:0 20px 55px rgba(83,65,35,.09);
+  color:#292a28;
+}
+.annual-event-section:before{
+  opacity:.22;
+  background-image:radial-gradient(#c9aa6b 1px,transparent 1.5px);
+  mask-image:linear-gradient(90deg,transparent,#000 100%);
+}
+.annual-event-kicker{color:#9a7629}
+.annual-event-kicker .ui-icon{color:#b48b36}
+.annual-event-copy h2{color:#282a2b}
+.annual-event-copy h2 em{color:#a67d2b}
+.annual-event-lead{color:#5d5a52}
+.annual-event-motto{color:#9a7629}
+.annual-event-fact-icon{
+  color:#9a7629;
+  border:1px solid #e8d8b3;
+  background:#fffaf0;
+}
+.annual-event-fact small{color:#98752c}
+.annual-event-fact b{color:#30312f}
+.annual-event-poster{
+  max-width:370px;
+  border:7px solid #fff;
+  border-radius:20px;
+  background:#fff;
+  box-shadow:0 18px 42px rgba(69,53,28,.17),0 0 0 1px #e8dcc5;
+  transform:none;
+}
+.annual-event-poster img{max-height:540px;object-fit:contain}
+.annual-event-poster-hint{display:none!important}
+@media(max-width:700px){
+  .hero-section{
+    min-height: min(760px,calc(100svh - 64px));
+    padding:54px 16px 76px;
+  }
+  .hero-background-image{object-position:38% center}
+  .hero-section:before{
+    background:
+      linear-gradient(180deg,rgba(18,23,29,.18) 0%,rgba(18,23,29,.56) 40%,rgba(18,23,29,.82) 100%),
+      linear-gradient(90deg,rgba(18,23,29,.18),rgba(18,23,29,.08));
+  }
+  .hero-copy{
+    width:100%;
+    padding:24px 20px 26px;
+    border-radius:23px;
+    background:rgba(20,27,34,.76);
+    backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);
+  }
+  .hero-copy h1{font-size:clamp(38px,10vw,54px);line-height:1.05;margin:20px 0 17px}
+  .hero-copy>p{font-size:13px;line-height:1.7}
+  .hero-section .hero-copy:after{display:none}
+  .annual-event-section{
+    width:calc(100% - 28px);
+    margin:20px auto 34px;
+    padding:22px 17px;
+    border-radius:23px;
+  }
+  .annual-event-inner{gap:20px}
+  .annual-event-copy h2{font-size:clamp(30px,8.5vw,38px)}
+  .annual-event-poster{width:min(100%,340px);border-width:5px;border-radius:17px}
+}
+
+
+/* Cozy Christmas theme — strong contrast, evergreen details and warm paper surfaces. */
+:root{
+  --holiday-pine:#183d32;
+  --holiday-pine-deep:#102b25;
+  --holiday-cream:#fffaf0;
+  --holiday-gold:#e5c27b;
+  --holiday-red:#a94743;
+}
+html,body{
+  background-color:#fbf8f0!important;
+}
+body{
+  background-image:
+    radial-gradient(ellipse at 4% 12%,rgba(226,203,157,.15),transparent 30%),
+    radial-gradient(ellipse at 96% 58%,rgba(196,216,198,.18),transparent 32%),
+    linear-gradient(180deg,#fffdf8 0%,#f8f5ec 100%)!important;
+  color:#26352e;
+}
+.site-header{
+  background:rgba(255,252,244,.96)!important;
+  border:1px solid rgba(201,177,128,.42)!important;
+  box-shadow:0 8px 26px rgba(48,57,43,.08)!important;
+}
+.site-header:after{
+  height:4px;
+  opacity:.95;
+}
+.brand b{color:#244536}
+.brand small{color:#777365}
+.main-nav a{color:#58675d}
+.main-nav a:hover,.main-nav a.active{color:#a34843}
+.eyebrow{color:#8d6a35}
+.section-shell{
+  position:relative;
+  border-radius:26px;
+}
+.section-shell:not(.team-section-shell):after{
+  content:"";
+  position:absolute;
+  top:15px;right:24px;
+  width:29px;height:40px;
+  pointer-events:none;
+  opacity:.16;
+  background:#315b48;
+  clip-path:polygon(50% 0,8% 42%,30% 42%,0 72%,39% 72%,25% 100%,75% 100%,61% 72%,100% 72%,70% 42%,92% 42%);
+}
+.feature-card,.committee-card,.person-card,.project-card,.gallery-item,
+.faq-item,.update-item,.idea-form,.faq-hero,.motto{
+  border:1px solid rgba(197,177,135,.34)!important;
+  background:linear-gradient(145deg,rgba(255,254,249,.98),rgba(249,245,233,.96))!important;
+  box-shadow:0 12px 32px rgba(61,67,48,.065)!important;
+}
+.feature-index,.committee-card small,.person-content .person-role,
+.person-meta,.project-top>span:first-child,.card-link{
+  color:#426a50!important;
+}
+.section-heading h2,.page-intro h1,.faq-group-heading h2,
+.ideas-intro h1,.project-card h2,.person-content h3{
+  color:#213c30;
+}
+.section-heading h2 em,.page-intro h1 em,.ideas-intro h1 em,
+.faq-group-heading h2 em{color:#a34c43!important}
+.feature-card h3,.committee-card h3{color:#294a39}
+.feature-card p,.committee-card p,.page-intro p,
+.faq-group-heading p,.ideas-intro p{color:#64685e}
+.count-pill,.status-pill{
+  background:#e9f0e5!important;
+  color:#315b43!important;
+}
+.site-footer{
+  background:linear-gradient(135deg,#17392f,#102b25)!important;
+  border:1px solid rgba(220,192,132,.35)!important;
+  border-radius:20px!important;
+  padding:22px!important;
+  color:rgba(255,250,238,.84)!important;
+  box-shadow:0 12px 35px rgba(25,49,39,.12)!important;
+}
+.site-footer a,.site-footer .beta-credit{color:#f0d99e!important}
+.mobile-dock{
+  border-color:#e8dfce!important;
+  box-shadow:0 7px 25px rgba(56,48,31,.13)!important;
+}
+.mobile-dock .dock-link{color:#8b7745!important}
+.mobile-dock .dock-link.is-active{
+  background:#f4eee1!important;
+  color:#315b43!important;
+}
+.faq-hero{
+  background:
+    radial-gradient(circle at 88% 18%,rgba(227,204,151,.32),transparent 30%),
+    linear-gradient(130deg,#fffdf7,#f3f0e4)!important;
+}
+.faq-hero h1,.faq-hero h1 em{color:#244536}
+.faq-hero h1 em{color:#a34c43}
+.faq-hero p,.faq-item p,.update-item p{color:#5d645d}
+.faq-group-icon{
+  background:#e8eee3!important;
+  color:#315b43!important;
+  border:1px solid #d6e0d1!important;
+}
+.faq-item summary{color:#284536}
+.update-item time{color:#9b7540}
+.ideas-page .ideas-intro h1{color:#244536}
+.ideas-page .idea-form label{color:#35513f}
+.ideas-page .idea-form input,.ideas-page .idea-form textarea,
+.ideas-page .idea-form select{
+  border-color:#dfd5bd!important;
+  background:#fffdf8!important;
+}
+.hero-primary{
+  background:#244b39!important;
+  color:#fffaf0!important;
+  box-shadow:0 8px 20px rgba(22,57,42,.18)!important;
+}
+.hero-primary span{color:#f1d89e}
+
+/* Main hero: nearly opaque forest-green panel so every line stays readable. */
+.hero-section{
+  min-height:clamp(650px, min(82vh, 860px), 860px)!important;
+  padding:clamp(48px,7vw,92px) max(6vw,28px)!important;
+  align-items:center!important;
+}
+.hero-background-image{
+  object-position:center 45%!important;
+  filter:saturate(.88) brightness(.88)!important;
+}
+.hero-section:before{
+  z-index:0!important;
+  background:linear-gradient(90deg,rgba(10,25,20,.48) 0%,rgba(10,25,20,.24) 62%,rgba(10,25,20,.08) 100%)!important;
+}
+.hero-copy{
+  width:min(760px,100%)!important;
+  max-width:760px!important;
+  padding:clamp(28px,4.2vw,52px)!important;
+  border:1px solid rgba(238,216,169,.62)!important;
+  border-radius:30px!important;
+  background:linear-gradient(145deg,rgba(15,48,38,.97),rgba(20,57,44,.94))!important;
+  box-shadow:0 28px 80px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.13)!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+.hero-copy .eyebrow{
+  color:#f0d49a!important;
+  text-shadow:none!important;
+  letter-spacing:.16em;
+}
+.hero-copy h1,.hero-copy h1 em{
+  color:#fffaf0!important;
+  text-shadow:none!important;
+}
+.hero-copy h1 em{color:#f0d49a!important}
+.hero-copy>p{
+  color:#f5f0e4!important;
+  text-shadow:none!important;
+  opacity:1!important;
+}
+.hero-social-links a{
+  border:1px solid rgba(255,255,255,.55)!important;
+  box-shadow:0 4px 12px rgba(0,0,0,.18)!important;
+}
+.hero-primary{
+  background:#f0d49a!important;
+  color:#20382c!important;
+}
+.hero-primary span{color:#20382c!important}
+@media(max-width:700px){
+  .hero-section{
+    min-height:clamp(650px,calc(100svh - 64px),820px)!important;
+    padding:48px 16px 70px!important;
+  }
+  .hero-background-image{object-position:38% center!important}
+  .hero-section:before{
+    background:linear-gradient(180deg,rgba(10,25,20,.16) 0%,rgba(10,25,20,.32) 35%,rgba(10,25,20,.62) 100%)!important;
+  }
+  .hero-copy{
+    width:100%!important;
+    padding:25px 20px 27px!important;
+    border-radius:24px!important;
+    background:rgba(15,48,38,.97)!important;
+  }
+  .hero-copy h1{
+    font-size:clamp(36px,9.5vw,52px)!important;
+    line-height:1.08!important;
+    margin:20px 0 18px!important;
+  }
+  .hero-copy>p{font-size:13px!important;line-height:1.72!important}
+  .hero-copy .eyebrow{font-size:9px!important;letter-spacing:.13em!important}
+}
+
+/* A warmer concert card that belongs to the same Christmas palette. */
+.annual-event-section{
+  background:
+    radial-gradient(ellipse at 92% 8%,rgba(223,193,129,.22),transparent 32%),
+    linear-gradient(135deg,#fffdf7 0%,#f6f0e2 100%)!important;
+  border:1px solid #e6d7b8!important;
+  box-shadow:0 22px 58px rgba(55,63,43,.11)!important;
+  color:#273a2e!important;
+}
+.annual-event-section:before{
+  opacity:.13!important;
+  background-image:radial-gradient(circle,#9eaa8e 1px,transparent 1.7px)!important;
+}
+.annual-event-copy h2{color:#244536!important}
+.annual-event-copy h2 em{color:#a34c43!important}
+.annual-event-kicker,.annual-event-fact small{color:#8c6b36!important}
+.annual-event-lead{color:#5c645b!important}
+.annual-event-motto{color:#a34c43!important}
+.annual-event-fact-icon{
+  color:#315b43!important;
+  border-color:#dfd2b5!important;
+  background:#fffaf0!important;
+}
+.annual-event-fact b{color:#263c30!important}
+.annual-event-poster{
+  border:7px solid #fffdf8!important;
+  border-radius:22px!important;
+  box-shadow:0 18px 42px rgba(54,48,34,.18),0 0 0 1px #e2d5ba!important;
+}
+@media(max-width:700px){
+  .annual-event-section{
+    width:calc(100% - 28px)!important;
+    margin:22px auto 36px!important;
+    padding:22px 17px!important;
+    border-radius:24px!important;
+  }
+  .annual-event-poster{width:min(100%,340px)!important}
+}
+
+
+/* Remove hero panel and use readable warm-ivory lettering with dark edge contrast. */
+.hero-copy{
+ width:min(820px,100%)!important;max-width:820px!important;
+ padding:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+.hero-copy .eyebrow{
+ color:#fff1c8!important;
+ text-shadow:0 1px 3px rgba(18,39,29,.98),0 0 12px rgba(18,39,29,.75)!important;
+}
+.hero-copy h1,.hero-copy h1 em{
+ color:#fff4d8!important;
+ -webkit-text-stroke:.35px rgba(30,43,32,.7);
+ text-shadow:0 2px 5px rgba(16,35,27,.98),0 0 13px rgba(16,35,27,.85),0 0 25px rgba(16,35,27,.55)!important;
+}
+.hero-copy h1 em{color:#f3d28e!important}
+.hero-copy>p{
+ color:#fff8e9!important;
+ text-shadow:0 1px 4px rgba(16,35,27,.98),0 0 12px rgba(16,35,27,.9),0 0 22px rgba(16,35,27,.58)!important;
+}
+@media(max-width:700px){
+ .hero-copy{width:100%!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+ .hero-copy h1{color:#fff4d8!important;text-shadow:0 2px 5px rgba(16,35,27,.98),0 0 14px rgba(16,35,27,.92),0 0 26px rgba(16,35,27,.65)!important}
+ .hero-copy>p{color:#fff8e9!important;text-shadow:0 1px 4px rgba(16,35,27,.98),0 0 14px rgba(16,35,27,.9)!important}
+}
+
+/* Replace the unwanted red accent with muted gold throughout the site. */
+:root{--holiday-red:#b18a43!important}
+.section-heading h2 em,.page-intro h1 em,.faq-group-heading h2 em,
+.ideas-intro h1 em,.annual-event-copy h2 em,.annual-event-motto,.faq-hero h1 em{
+ color:#a98543!important;
+}
+.annual-event-motto{color:#8e713d!important}
+
+/* Tiny, soft white snowfall on every page; no interaction or heavy effects. */
+body:before,body:after{
+ content:"";position:fixed;inset:-100vh 0 0;z-index:850;pointer-events:none;
+ background-repeat:repeat;opacity:.46;will-change:background-position;
+}
+body:before{
+ background-image:
+ radial-gradient(1.25px 1.25px at 18px 26px,rgba(255,255,255,.95) 98%,transparent),
+ radial-gradient(1.5px 1.5px at 94px 82px,rgba(255,255,255,.88) 98%,transparent),
+ radial-gradient(1px 1px at 154px 148px,rgba(255,255,255,.92) 98%,transparent),
+ radial-gradient(1.3px 1.3px at 232px 38px,rgba(255,255,255,.9) 98%,transparent);
+ background-size:280px 230px;animation:holiday-snow-fall 25s linear infinite;
+}
+body:after{
+ opacity:.3;
+ background-image:
+ radial-gradient(1px 1px at 42px 62px,rgba(255,255,255,.95) 98%,transparent),
+ radial-gradient(1.2px 1.2px at 132px 118px,rgba(255,255,255,.9) 98%,transparent),
+ radial-gradient(1px 1px at 210px 24px,rgba(255,255,255,.95) 98%,transparent);
+ background-size:340px 270px;animation:holiday-snow-fall 34s linear infinite;
+}
+@keyframes holiday-snow-fall{from{background-position:0 0}to{background-position:24px 100vh}}
+@media(prefers-reduced-motion:reduce){body:before,body:after{animation:none!important;inset:0!important}}
+
+
+/* Homepage hero uses the newly supplied warm Christmas background. */
+.hero-section{
+  background:#f6e8d0!important;
+  overflow:hidden!important;
+}
+.hero-background-image{
+  z-index:0!important;
+  object-fit:cover!important;
+  object-position:center 48%!important;
+  filter:none!important;
+}
+.hero-section:before{
+  z-index:1!important;
+  background:linear-gradient(90deg,rgba(255,247,229,.10) 0%,rgba(255,247,229,.04) 48%,rgba(255,247,229,0) 100%)!important;
+}
+.hero-copy{
+  z-index:2!important;
+  color:#382714!important;
+  text-shadow:none!important;
+}
+.hero-copy .eyebrow{
+  color:#76501e!important;
+  text-shadow:none!important;
+}
+.hero-copy h1,.hero-copy h1 em{
+  color:#382714!important;
+  -webkit-text-stroke:0!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.35)!important;
+}
+.hero-copy h1 em{color:#98651e!important}
+.hero-copy>p{
+  color:#493721!important;
+  text-shadow:none!important;
+}
+.hero-primary{
+  background:#d99b24!important;
+  color:#2e210f!important;
+  box-shadow:0 7px 18px rgba(134,88,22,.18)!important;
+}
+.hero-social-links a{
+  background:rgba(255,252,244,.94)!important;
+  border:1px solid rgba(164,119,48,.25)!important;
+}
+@media(max-width:700px){
+  .hero-section{
+    min-height:clamp(650px,calc(100svh - 64px),820px)!important;
+    padding:48px 20px 70px!important;
+  }
+  .hero-background-image{object-position:37% center!important}
+  .hero-section:before{
+    background:linear-gradient(180deg,rgba(255,247,229,.04),rgba(255,247,229,.18))!important;
+  }
+  .hero-copy{max-width:100%!important}
+  .hero-copy .eyebrow,.hero-copy h1,.hero-copy h1 em,.hero-copy>p{
+    color:#382714!important;text-shadow:0 1px 2px rgba(255,255,255,.62)!important;
+  }
+  .hero-copy h1 em{color:#98651e!important}
+}
+
+
+/* Mobile crop: shift the Christmas photo to the right so the tree remains visible beside the copy. */
+@media(max-width:700px){
+  .hero-section{
+    align-items:flex-start!important;
+    justify-content:flex-start!important;
+  }
+  .hero-background-image{
+    object-position:88% center!important;
+  }
+  .hero-copy{
+    width:min(78%,340px)!important;
+    max-width:78%!important;
+    margin-right:auto!important;
+  }
+}
+@media(max-width:390px){
+  .hero-copy{width:74%!important;max-width:74%!important}
+  .hero-background-image{object-position:91% center!important}
+}
+
+
+/* Mobile hero readability: keep the tree visible, but give every text line strong contrast without a text panel. */
+@media(max-width:700px){
+  .hero-section{
+    position:relative!important;
+    isolation:isolate!important;
+    min-height:760px!important;
+    padding:64px 22px 96px!important;
+    align-items:flex-start!important;
+    justify-content:flex-start!important;
+    background:#344331!important;
+  }
+  .hero-background-image{
+    position:absolute!important;
+    inset:0!important;
+    width:100%!important;
+    height:100%!important;
+    object-fit:cover!important;
+    object-position:84% center!important;
+    z-index:-2!important;
+  }
+  .hero-section:before{
+    content:""!important;
+    display:block!important;
+    position:absolute!important;
+    inset:0!important;
+    z-index:-1!important;
+    background:linear-gradient(90deg,rgba(24,35,27,.70) 0%,rgba(24,35,27,.45) 52%,rgba(24,35,27,.12) 100%),linear-gradient(0deg,rgba(24,35,27,.24),rgba(24,35,27,.08))!important;
+  }
+  .hero-copy{
+    position:relative!important;
+    z-index:3!important;
+    width:100%!important;
+    max-width:540px!important;
+    margin:0!important;
+    color:#fff9e9!important;
+  }
+  .hero-copy .eyebrow{
+    color:#f5d58b!important;
+    font-weight:800!important;
+    text-shadow:0 2px 8px rgba(0,0,0,.9)!important;
+  }
+  .hero-copy h1,.hero-copy h1 em,.hero-copy>p{
+    color:#fffaf0!important;
+    text-shadow:0 2px 5px rgba(0,0,0,.95),0 0 16px rgba(0,0,0,.55)!important;
+  }
+  .hero-copy h1 em{color:#ffe0a0!important}
+  .hero-copy>p{font-weight:600!important}
+  .hero-primary{
+    background:#f0c66f!important;
+    color:#302414!important;
+    text-shadow:none!important;
+  }
+}
+@media(max-width:390px){
+  .hero-section{min-height:740px!important;padding:54px 18px 88px!important}
+  .hero-background-image{object-position:86% center!important}
+  .hero-copy h1{font-size:clamp(38px,11vw,48px)!important}
+}
+
+
+/* Stronger contrast for the school identification line in the mobile hero. */
+@media(max-width:700px){
+  .hero-copy>.eyebrow{
+    display:inline-block!important;
+    color:#fff9e9!important;
+    font-size:12px!important;
+    line-height:1.5!important;
+    font-weight:900!important;
+    letter-spacing:.12em!important;
+    text-shadow:0 2px 3px #172318,0 0 9px rgba(0,0,0,.95)!important;
+    -webkit-text-stroke:.25px rgba(30,38,25,.75)!important;
+    opacity:1!important;
+  }
+}
+
+.hero-primary .button-icon{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;flex:none}
+.hero-primary .button-icon svg{display:block;width:18px;height:18px}
+
+
+/* Новогодний фон страницы «Наша команда». */
+body:has(#teamGroups){
+  background-color:#f8f1e5!important;
+  background-image:url("../images/E0A48794-C83E-4231-93F9-AC12F90612A9.png")!important;
+  background-size:cover!important;
+  background-position:center top!important;
+  background-repeat:no-repeat!important;
+  background-attachment:fixed!important;
+}
+body:has(#teamGroups) .page-main{background:transparent!important}
+body:has(#teamGroups) .page-intro{background:rgba(255,251,242,.62);border:1px solid rgba(255,255,255,.72);border-radius:22px;padding:24px 28px;margin-bottom:26px}
+body:has(#teamGroups) .person-card{
+  background:rgba(255,253,248,.91)!important;
+  border:1px solid rgba(255,255,255,.96)!important;
+  box-shadow:0 12px 34px rgba(91,67,28,.09)!important;
+}
+body:has(#teamGroups) .team-group .section-heading{
+  display:inline-flex;padding:10px 16px;border-radius:14px;
+  background:rgba(255,251,242,.82);border:1px solid rgba(255,255,255,.8);
+}
+@media(max-width:700px){
+  body:has(#teamGroups){background-attachment:scroll!important;background-position:center top!important;background-size:auto 100vh!important}
+  body:has(#teamGroups) .page-intro{padding:18px 16px;margin-bottom:20px}
+}
+
+
+/* Надёжное подключение фона команды отдельным классом страницы. */
+html body.team-page{
+  background:#f8f1e5 url("../images/E0A48794-C83E-4231-93F9-AC12F90612A9.png") center top / cover no-repeat!important;
+  background-attachment:fixed!important;
+}
+html body.team-page .page-main{background:transparent!important}
+html body.team-page .page-intro{
+  background:rgba(255,251,242,.78)!important;
+  border:1px solid rgba(255,255,255,.9)!important;
+  border-radius:22px!important;
+  padding:24px 28px!important;
+  box-shadow:0 12px 34px rgba(91,67,28,.07)!important;
+}
+html body.team-page .person-card{
+  background:rgba(255,253,248,.96)!important;
+  border:1px solid rgba(255,255,255,.98)!important;
+  box-shadow:0 12px 34px rgba(91,67,28,.10)!important;
+}
+html body.team-page .team-group .section-heading{
+  display:inline-flex!important;padding:10px 16px!important;border-radius:14px!important;
+  background:rgba(255,251,242,.9)!important;border:1px solid rgba(255,255,255,.9)!important;
+}
+@media(max-width:700px){
+  html body.team-page{background-attachment:scroll!important;background-position:center top!important;background-size:auto 100vh!important}
+  html body.team-page .page-intro{padding:18px 16px!important}
+}
+
+
+/* Новогодний фон именно секции команды на главной странице. */
+html body #team.team-section-shell{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  padding:34px 30px 42px!important;
+  border-radius:28px!important;
+  background-color:#f7eee0!important;
+  background-image:url("../images/E0A48794-C83E-4231-93F9-AC12F90612A9.png")!important;
+  background-size:cover!important;
+  background-position:center top!important;
+  background-repeat:no-repeat!important;
+  box-shadow:0 16px 42px rgba(89,65,28,.08)!important;
+}
+html body #team.team-section-shell>.section-heading,
+html body #team.team-section-shell>#teamGroups{
+  position:relative!important;
+  z-index:1!important;
+}
+html body #team.team-section-shell>.section-heading{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:20px!important;
+  padding:17px 20px!important;
+  margin-bottom:22px!important;
+  border-radius:18px!important;
+  background:rgba(255,251,242,.88)!important;
+  border:1px solid rgba(255,255,255,.92)!important;
+}
+html body #team.team-section-shell .person-card{
+  background:rgba(255,253,248,.95)!important;
+  border:1px solid rgba(255,255,255,.98)!important;
+  box-shadow:0 12px 34px rgba(91,67,28,.10)!important;
+}
+html body #team.team-section-shell .team-group .section-heading{
+  padding:10px 15px!important;
+  border-radius:14px!important;
+  background:rgba(255,251,242,.9)!important;
+  border:1px solid rgba(255,255,255,.9)!important;
+}
+@media(max-width:700px){
+  html body #team.team-section-shell{
+    width:calc(100% - 20px)!important;
+    padding:22px 14px 28px!important;
+    border-radius:22px!important;
+    background-position:center top!important;
+    background-size:auto 100%!important;
+  }
+  html body #team.team-section-shell>.section-heading{
+    display:block!important;
+    padding:14px!important;
+  }
+}
+
+
+/* Final override: make the team artwork a real foreground layer behind content. */
+html body #team.team-section-shell{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  background:#f7eee0!important;
+}
+html body #team.team-section-shell::before{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:-1!important;
+  display:block!important;
+  background-image:url("../images/E0A48794-C83E-4231-93F9-AC12F90612A9.png")!important;
+  background-size:cover!important;
+  background-position:center top!important;
+  background-repeat:no-repeat!important;
+  opacity:1!important;
+  pointer-events:none!important;
+}
+html body #team.team-section-shell>.section-heading,
+html body #team.team-section-shell>#teamGroups{position:relative!important;z-index:2!important}
+html body #team.team-section-shell>.section-heading{
+  background:rgba(255,251,242,.96)!important;
+  border:1px solid #fff!important;
+}
+html body #team.team-section-shell .person-card{
+  background:rgba(255,253,248,.98)!important;
+}
+
+/* Desktop hero: high-contrast copy on an opaque evergreen panel. */
+@media(min-width:701px){
+  html body .hero-section .hero-copy{
+    background:#173d30!important;
+    border:2px solid #e8cf91!important;
+    box-shadow:0 20px 60px rgba(0,0,0,.32)!important;
+    padding:clamp(30px,4vw,54px)!important;
+    border-radius:28px!important;
+  }
+  html body .hero-section .hero-copy .eyebrow,
+  html body .hero-section .hero-copy h1,
+  html body .hero-section .hero-copy h1 em,
+  html body .hero-section .hero-copy>p{
+    color:#fff9eb!important;
+    opacity:1!important;
+    text-shadow:0 1px 2px rgba(0,0,0,.28)!important;
+  }
+  html body .hero-section .hero-copy h1 em{color:#f3d89e!important}
+  html body .hero-section .hero-copy .hero-primary{
+    background:#f3d89e!important;color:#173d30!important;
+  }
+}
+@media(max-width:700px){
+  html body #team.team-section-shell::before{
+    background-size:auto 100%!important;
+    background-position:center top!important;
+  }
+}
+
+
+/* Final visual correction: visible winter branches on mobile, clean desktop hero. */
+html body #team.team-section-shell{
+  background:transparent!important;
+}
+html body #team.team-section-shell::before{
+  z-index:0!important;
+  background-size:cover!important;
+  background-position:center top!important;
+}
+html body #team.team-section-shell>.section-heading,
+html body #team.team-section-shell>#teamGroups{
+  position:relative!important;
+  z-index:1!important;
+}
+html body #team.team-section-shell>.section-heading,
+html body #team.team-section-shell .team-group .section-heading{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+html body #team.team-section-shell .person-card{
+  background:rgba(255,253,248,.94)!important;
+}
+@media(max-width:700px){
+  html body #team.team-section-shell::before{
+    background-size:100% auto!important;
+    background-position:center top!important;
+  }
+}
+@media(min-width:701px){
+  html body .hero-section .hero-copy{
+    background:transparent!important;
+    border:0!important;
+    box-shadow:none!important;
+    border-radius:0!important;
+    padding:0!important;
+    width:min(620px,48vw)!important;
+    max-width:620px!important;
+    margin-left:clamp(28px,6vw,104px)!important;
+    margin-right:auto!important;
+    text-align:left!important;
+    align-self:center!important;
+  }
+  html body .hero-section .hero-copy .eyebrow,
+  html body .hero-section .hero-copy h1,
+  html body .hero-section .hero-copy h1 em,
+  html body .hero-section .hero-copy>p{
+    color:#171713!important;
+    text-shadow:none!important;
+    -webkit-text-stroke:0!important;
+    opacity:1!important;
+  }
+  html body .hero-section .hero-copy h1 em{color:#171713!important}
+  html body .hero-section .hero-copy .eyebrow{
+    background:transparent!important;
+    border:0!important;
+    padding:0!important;
+  }
+}
+
+
+/* Team section: full-width festive backdrop and unmistakable heading. */
+html body #team.team-section-shell{
+  width:100%!important;
+  max-width:none!important;
+  margin:76px 0!important;
+  padding:clamp(34px,5vw,66px) clamp(22px,7vw,110px) 56px!important;
+  border-radius:0!important;
+  overflow:hidden!important;
+  background-color:#f8f1e5!important;
+  box-shadow:none!important;
+}
+html body #team.team-section-shell::before{
+  inset:0!important;
+  z-index:0!important;
+  background-size:cover!important;
+  background-position:center top!important;
+  background-repeat:no-repeat!important;
+}
+html body #team.team-section-shell>.section-heading{
+  display:flex!important;
+  min-height:150px!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  padding:12px 0 28px!important;
+  margin:0 0 30px!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+html body #team.team-section-shell>.section-heading .eyebrow{
+  color:#80601a!important;
+  font-weight:900!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.9)!important;
+}
+html body #team.team-section-shell>.section-heading h2{
+  display:block!important;
+  margin:12px 0 0!important;
+  color:#24231f!important;
+  font-size:clamp(42px,5vw,64px)!important;
+  line-height:1.08!important;
+  font-weight:800!important;
+  letter-spacing:-.055em!important;
+  text-shadow:0 2px 12px rgba(255,250,238,.85)!important;
+}
+html body #team.team-section-shell>.section-heading h2 em{
+  color:#8a671b!important;
+}
+html body #team.team-section-shell>.section-heading>p{
+  color:#38352e!important;
+  font-size:15px!important;
+  font-weight:600!important;
+  text-shadow:0 1px 10px rgba(255,250,238,.95)!important;
+}
+html body #team.team-section-shell>#teamGroups,
+html body #team.team-section-shell>.section-heading{
+  position:relative!important;
+  z-index:1!important;
+}
+html body #team.team-section-shell .person-card{
+  background:rgba(255,253,248,.96)!important;
+  border:1px solid rgba(255,255,255,.98)!important;
+}
+@media(max-width:700px){
+  html body #team.team-section-shell{
+    width:100%!important;
+    margin:48px 0!important;
+    padding:30px 18px 36px!important;
+    border-radius:0!important;
+    background-position:center top!important;
+    background-size:100% auto!important;
+  }
+  html body #team.team-section-shell::before{
+    background-size:100% auto!important;
+    background-position:center top!important;
+  }
+  html body #team.team-section-shell>.section-heading{
+    display:block!important;
+    min-height:170px!important;
+    padding:18px 4px 24px!important;
+    margin-bottom:22px!important;
+  }
+  html body #team.team-section-shell>.section-heading h2{
+    font-size:clamp(40px,11vw,52px)!important;
+    line-height:1.08!important;
+  }
+  html body #team.team-section-shell>.section-heading>p{
+    margin-top:12px!important;
+    font-size:13px!important;
+  }
+}
+
+
+/* Team section: centered title and complete, uncropped winter artwork. */
+html body #team.team-section-shell{
+  position:relative!important;
+  isolation:isolate!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:64px 0!important;
+  padding:clamp(54px,7vw,92px) clamp(20px,6vw,88px) 64px!important;
+  overflow:hidden!important;
+  border-radius:0!important;
+  background-color:#f8f1e6!important;
+  box-shadow:none!important;
+}
+html body #team.team-section-shell::before{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:0!important;
+  background-image:url("../images/E0A48794-C83E-4231-93F9-AC12F90612A9.png")!important;
+  background-repeat:no-repeat!important;
+  background-position:center center!important;
+  background-size:100% 100%!important;
+  opacity:1!important;
+  pointer-events:none!important;
+}
+html body #team.team-section-shell>.section-heading{
+  position:relative!important;
+  z-index:2!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:12px!important;
+  min-height:190px!important;
+  margin:0 auto 34px!important;
+  padding:18px 12px 30px!important;
+  text-align:center!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+html body #team.team-section-shell>.section-heading>div{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+}
+html body #team.team-section-shell>.section-heading .eyebrow{
+  color:#80601a!important;
+  font-size:12px!important;
+  font-weight:850!important;
+  letter-spacing:.18em!important;
+  text-align:center!important;
+  text-shadow:0 1px 5px rgba(255,255,255,.95)!important;
+}
+html body #team.team-section-shell>.section-heading h2{
+  display:block!important;
+  margin:8px 0 0!important;
+  color:#29271f!important;
+  font-size:clamp(46px,6vw,76px)!important;
+  line-height:1.04!important;
+  font-weight:850!important;
+  letter-spacing:-.055em!important;
+  text-align:center!important;
+  text-shadow:0 2px 16px rgba(255,252,244,.98),0 1px 2px rgba(255,255,255,.95)!important;
+}
+html body #team.team-section-shell>.section-heading h2 em{
+  color:#987326!important;
+  font-style:normal!important;
+}
+html body #team.team-section-shell>.section-heading>p{
+  max-width:520px!important;
+  margin:0!important;
+  color:#39352c!important;
+  font-size:15px!important;
+  font-weight:650!important;
+  text-align:center!important;
+  text-shadow:0 1px 8px rgba(255,255,255,.98)!important;
+}
+html body #team.team-section-shell>#teamGroups{
+  position:relative!important;
+  z-index:1!important;
+}
+html body #team.team-section-shell .person-card{
+  background:rgba(255,253,248,.96)!important;
+  border:1px solid rgba(255,255,255,.98)!important;
+}
+@media(max-width:700px){
+  html body #team.team-section-shell{
+    margin:42px 0!important;
+    padding:38px 16px 38px!important;
+  }
+  html body #team.team-section-shell::before{
+    background-size:100% 100%!important;
+    background-position:center center!important;
+  }
+  html body #team.team-section-shell>.section-heading{
+    min-height:158px!important;
+    margin-bottom:22px!important;
+    padding:14px 4px 22px!important;
+    gap:10px!important;
+  }
+  html body #team.team-section-shell>.section-heading .eyebrow{
+    font-size:10px!important;
+    letter-spacing:.13em!important;
+  }
+  html body #team.team-section-shell>.section-heading h2{
+    font-size:clamp(39px,10.5vw,54px)!important;
+    line-height:1.06!important;
+  }
+  html body #team.team-section-shell>.section-heading>p{
+    font-size:13px!important;
+  }
+}
+
+
+/* Harmonized team backdrop: preserve image proportions, soften section edges,
+   and let the profile cards reveal some of the festive artwork. */
+html body #team.team-section-shell{
+  background:linear-gradient(180deg,#fff 0%,#fbf7ef 7%,#f8f1e6 50%,#fbf7ef 93%,#fff 100%)!important;
+  padding-top:clamp(62px,8vw,104px)!important;
+  padding-bottom:clamp(58px,7vw,88px)!important;
+}
+html body #team.team-section-shell::before{
+  inset:0!important;
+  background-image:
+    linear-gradient(180deg,
+      #fff 0%,
+      rgba(255,255,255,.82) 5%,
+      rgba(255,255,255,.18) 19%,
+      rgba(255,255,255,.10) 76%,
+      rgba(255,255,255,.78) 94%,
+      #fff 100%),
+    url("../images/E0A48794-C83E-4231-93F9-AC12F90612A9.png")!important;
+  background-repeat:no-repeat,no-repeat!important;
+  background-position:center center,center center!important;
+  background-size:100% 100%,cover!important;
+  opacity:1!important;
+}
+html body #team.team-section-shell .person-card{
+  background:rgba(255,252,245,.76)!important;
+  border:1px solid rgba(255,255,255,.84)!important;
+  box-shadow:0 12px 34px rgba(91,67,28,.10)!important;
+  -webkit-backdrop-filter:blur(7px)!important;
+  backdrop-filter:blur(7px)!important;
+}
+html body #team.team-section-shell .team-group .section-heading{
+  background:rgba(255,252,245,.58)!important;
+  border:1px solid rgba(255,255,255,.62)!important;
+  border-radius:18px!important;
+  box-shadow:0 8px 24px rgba(91,67,28,.05)!important;
+}
+@media(max-width:700px){
+  html body #team.team-section-shell{
+    padding-top:48px!important;
+    padding-bottom:48px!important;
+  }
+  html body #team.team-section-shell::before{
+    background-size:100% 100%,auto 100%!important;
+    background-position:center center,center center!important;
+  }
+  html body #team.team-section-shell .person-card{
+    background:rgba(255,252,245,.82)!important;
+    -webkit-backdrop-filter:blur(5px)!important;
+    backdrop-filter:blur(5px)!important;
+  }
+}
+
+
+/* One continuous festive backdrop for the annual concert poster and the team. */
+html body .annual-team-unified{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  margin:34px 0 64px!important;
+  padding:44px 0 0!important;
+  background-color:#f8f1e6!important;
+  background-image:
+    linear-gradient(180deg,rgba(255,251,242,.12) 0%,rgba(255,251,242,.08) 48%,rgba(255,255,255,.32) 100%),
+    url("../images/E0A48794-C83E-4231-93F9-AC12F90612A9.png")!important;
+  background-repeat:no-repeat,no-repeat!important;
+  background-position:center center,center center!important;
+  background-size:cover,cover!important;
+}
+html body .annual-team-unified .annual-event-section{
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:30px clamp(22px,6vw,88px) 48px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+html body .annual-team-unified .annual-event-section:before{display:none!important}
+html body .annual-team-unified .annual-event-inner{
+  max-width:1240px!important;
+  margin:0 auto!important;
+  padding:clamp(22px,3vw,42px)!important;
+  gap:clamp(28px,5vw,68px)!important;
+  border:1px solid rgba(255,255,255,.72)!important;
+  border-radius:30px!important;
+  background:rgba(255,251,242,.68)!important;
+  box-shadow:0 18px 48px rgba(79,65,38,.08)!important;
+  -webkit-backdrop-filter:blur(4px)!important;
+  backdrop-filter:blur(4px)!important;
+}
+html body .annual-team-unified #team.team-section-shell{
+  margin:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+html body .annual-team-unified #team.team-section-shell:before{
+  display:none!important;
+  content:none!important;
+}
+html body .annual-team-unified #team.team-section-shell .person-card{
+  background:rgba(255,252,245,.82)!important;
+}
+@media(max-width:700px){
+  html body .annual-team-unified{
+    margin:24px 0 42px!important;
+    padding:24px 0 0!important;
+    background-position:center center,center center!important;
+    background-size:cover,auto 100%!important;
+  }
+  html body .annual-team-unified .annual-event-section{
+    padding:14px 14px 28px!important;
+  }
+  html body .annual-team-unified .annual-event-inner{
+    padding:20px 16px!important;
+    gap:22px!important;
+    border-radius:24px!important;
+    background:rgba(255,251,242,.78)!important;
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+  }
+  html body .annual-team-unified #team.team-section-shell{
+    margin:0!important;
+    padding-top:40px!important;
+    padding-bottom:40px!important;
+  }
+}
+
+
+/* Seamless transition from the hero into the shared poster-and-team backdrop. */
+html body .hero-section{
+  margin-bottom:0!important;
+}
+html body .annual-team-unified{
+  margin-top:0!important;
+  padding-top:0!important;
+  background-color:#f8f1e6!important;
+  background-image:
+    linear-gradient(180deg,rgba(248,241,230,.08) 0%,rgba(248,241,230,.42) 58px,rgba(248,241,230,.88) 142px,rgba(248,241,230,.18) 230px),
+    url("../images/E0A48794-C83E-4231-93F9-AC12F90612A9.png")!important;
+  background-repeat:no-repeat,no-repeat!important;
+  background-position:center top,center center!important;
+  background-size:100% 250px,cover!important;
+}
+html body .annual-team-unified .annual-event-section{
+  padding-top:34px!important;
+}
+@media(max-width:700px){
+  html body .annual-team-unified{
+    margin-top:0!important;
+    padding-top:0!important;
+    background-image:
+      linear-gradient(180deg,rgba(248,241,230,.10) 0%,rgba(248,241,230,.55) 72px,rgba(248,241,230,.92) 160px,rgba(248,241,230,.20) 245px),
+      url("../images/E0A48794-C83E-4231-93F9-AC12F90612A9.png")!important;
+    background-size:100% 265px,auto 100%!important;
+    background-position:center top,center center!important;
+  }
+  html body .annual-team-unified .annual-event-section{
+    padding-top:18px!important;
+  }
+}
+
+
+/* Separate white event area from the festive team backdrop, following the repository reference. */
+html body .annual-team-unified{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  margin:0!important;
+  padding:0!important;
+  background:#fff!important;
+}
+html body .hero-section{
+  margin-bottom:0!important;
+  background:#fff!important;
+}
+html body .hero-background-image,
+html body .hero-section:before{
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 76%,rgba(0,0,0,.72) 86%,transparent 100%)!important;
+  mask-image:linear-gradient(to bottom,#000 0%,#000 76%,rgba(0,0,0,.72) 86%,transparent 100%)!important;
+}
+html body .annual-team-unified .annual-event-section{
+  margin:0!important;
+  padding:42px clamp(22px,6vw,88px) 58px!important;
+  background:#fff!important;
+}
+html body .annual-team-unified .annual-event-inner{
+  background:#fffaf0!important;
+  border:1px solid #f0e5d2!important;
+  box-shadow:0 12px 36px rgba(111,83,35,.07)!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+html body .annual-team-unified #team.team-section-shell{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  margin:0!important;
+  padding:clamp(62px,8vw,104px) clamp(20px,6vw,88px) clamp(58px,7vw,88px)!important;
+  background:#f8f1e6!important;
+}
+html body .annual-team-unified #team.team-section-shell:before{
+  display:block!important;
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:0!important;
+  background-image:
+    linear-gradient(180deg,#fff 0%,rgba(255,255,255,.94) 5%,rgba(255,255,255,.62) 14%,rgba(255,255,255,.10) 30%,rgba(255,255,255,.08) 78%,rgba(255,255,255,.55) 94%,#fff 100%),
+    url("../images/E0A48794-C83E-4231-93F9-AC12F90612A9.png")!important;
+  background-repeat:no-repeat,no-repeat!important;
+  background-position:center top,center center!important;
+  background-size:100% 100%,cover!important;
+  opacity:1!important;
+  pointer-events:none!important;
+}
+html body .annual-team-unified #team.team-section-shell>.section-heading,
+html body .annual-team-unified #team.team-section-shell>#teamGroups{
+  position:relative!important;
+  z-index:1!important;
+}
+html body .annual-team-unified #team.team-section-shell .person-card{
+  background:rgba(255,252,245,.82)!important;
+}
+@media(max-width:700px){
+  html body .annual-team-unified .annual-event-section{
+    padding:28px 14px 42px!important;
+  }
+  html body .annual-team-unified .annual-event-inner{
+    background:#fffaf0!important;
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+  }
+  html body .annual-team-unified #team.team-section-shell{
+    margin:0!important;
+    padding:46px 16px 48px!important;
+  }
+  html body .annual-team-unified #team.team-section-shell:before{
+    background-size:100% 100%,auto 100%!important;
+    background-position:center top,center center!important;
+  }
+}
+
+
+/* Light, translucent cards throughout the site: a restrained glass-like finish. */
+html body .person-card,
+html body .committee-grid > *,
+html body .project-grid > *,
+html body .gallery-grid > *,
+html body .faq-item,
+html body .update-item,
+html body .idea-section,
+html body .ideas-form-section,
+html body .annual-event-inner,
+html body .annual-event-fact,
+html body .story-viewer-card{
+  background:rgba(255,252,245,.58)!important;
+  border:1px solid rgba(255,255,255,.72)!important;
+  box-shadow:0 10px 28px rgba(89,68,34,.055)!important;
+  -webkit-backdrop-filter:blur(6px)!important;
+  backdrop-filter:blur(6px)!important;
+}
+html body .person-card,
+html body .committee-grid > *,
+html body .project-grid > *,
+html body .gallery-grid > *,
+html body .faq-item,
+html body .update-item,
+html body .idea-section,
+html body .ideas-form-section{
+  background-color:rgba(255,252,245,.54)!important;
+}
+@media(max-width:700px){
+  html body .person-card,
+  html body .committee-grid > *,
+  html body .project-grid > *,
+  html body .gallery-grid > *,
+  html body .faq-item,
+  html body .update-item,
+  html body .idea-section,
+  html body .ideas-form-section,
+  html body .annual-event-inner,
+  html body .annual-event-fact{
+    background:rgba(255,252,245,.66)!important;
+    -webkit-backdrop-filter:blur(3px)!important;
+    backdrop-filter:blur(3px)!important;
+    box-shadow:0 6px 18px rgba(89,68,34,.045)!important;
+  }
+}
+
+
+/* Stories: keep the story rail buttons white; gold remains only in the ring accent. */
+html body:has(.hero-section) .hero-section .stories-section button,
+html body:has(.hero-section) .hero-section .stories-section .story-bubble{
+  background:rgba(255,255,255,.94)!important;
+  background-image:none!important;
+  color:#fff!important;
+  border:1px solid rgba(255,255,255,.92)!important;
+  box-shadow:0 4px 14px rgba(62,48,20,.10)!important;
+}
+html body:has(.hero-section) .hero-section .stories-section .story-bubble{
+  padding:0!important;
+}
+html body:has(.hero-section) .hero-section .stories-section .story-ring{
+  background:linear-gradient(145deg,#fff3bd 0%,#d6a928 28%,#9a6b08 58%,#ffe9a0 82%,#b78312 100%)!important;
+  border:0!important;
+}
+html body:has(.hero-section) .hero-section .stories-section .story-bubble:focus-visible{
+  outline:2px solid #fff!important;
+  outline-offset:4px!important;
+}
+
+/* Warm gold emphasis for the name in the homepage hero. */
+html body:has(.hero-section) .hero-section .hero-copy h1 em{
+  color:#b4862d!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.42)!important;
+}
+@media(max-width:700px){
+  html body:has(.hero-section) .hero-section .hero-copy h1 em{
+    color:#b4862d!important;
+    text-shadow:0 1px 2px rgba(255,255,255,.55)!important;
+  }
+}
+
+
+/* Final winter-site polish: consistent section proportions, shared festive backdrop,
+   circular story covers, and neutral story-player controls. */
+html body:has(.hero-section),
+html body.team-page,
+html body.projects-page,
+html body.faq-page,
+html body.ideas-page{
+  background-color:#f8f2e8!important;
+  background-image:url("../images/E0A48794-C83E-4231-93F9-AC12F90612A9.png")!important;
+  background-repeat:no-repeat!important;
+  background-position:center top!important;
+  background-size:100% auto!important;
+  background-attachment:scroll!important;
+}
+html body:has(.hero-section) #committeesSection,
+html body:has(.hero-section) #projects,
+html body:has(.hero-section) #gallery{
+  background:transparent!important;
+}
+html body:has(.hero-section) #committeesSection,
+html body:has(.hero-section) #projects,
+html body:has(.hero-section) #gallery{
+  width:min(1220px,calc(100% - 48px))!important;
+  max-width:1220px!important;
+  margin:clamp(48px,6vw,82px) auto!important;
+  padding:clamp(12px,2vw,24px) 0!important;
+}
+html body:has(.hero-section) .annual-team-unified{
+  background:#fff!important;
+}
+html body:has(.hero-section) .annual-team-unified .annual-event-section{
+  background:#fff!important;
+}
+html body:has(.hero-section) .annual-team-unified #team.team-section-shell{
+  background:#f8f2e8!important;
+}
+html body:has(.hero-section) .annual-team-unified #team.team-section-shell::before{
+  background-image:
+    linear-gradient(180deg,#fff 0%,rgba(255,255,255,.88) 7%,rgba(255,255,255,.22) 22%,rgba(255,255,255,.08) 78%,rgba(255,255,255,.72) 96%,#fff 100%),
+    url("../images/E0A48794-C83E-4231-93F9-AC12F90612A9.png")!important;
+  background-size:100% 100%,cover!important;
+  background-position:center center,center center!important;
+}
+
+/* Story circles: no square button plate around the circular gold ring. */
+html body:has(.hero-section) .hero-section .stories-section .stories-rail{
+  display:flex!important;align-items:center!important;gap:12px!important;
+  flex-wrap:wrap!important;
+}
+html body:has(.hero-section) .hero-section .stories-section .story-bubble,
+html body:has(.hero-section) .hero-section .stories-section button.story-bubble{
+  display:block!important;
+  width:78px!important;height:78px!important;min-width:78px!important;
+  padding:0!important;margin:0!important;
+  border:0!important;border-radius:50%!important;
+  background:transparent!important;background-color:transparent!important;
+  background-image:none!important;box-shadow:none!important;
+  outline:0!important;appearance:none!important;-webkit-appearance:none!important;
+  overflow:visible!important;
+}
+html body:has(.hero-section) .hero-section .stories-section .story-bubble::before,
+html body:has(.hero-section) .hero-section .stories-section .story-bubble::after{
+  content:none!important;display:none!important;
+}
+html body:has(.hero-section) .hero-section .stories-section .story-ring{
+  display:block!important;width:100%!important;height:100%!important;
+  padding:3px!important;border-radius:50%!important;overflow:hidden!important;
+  background:linear-gradient(145deg,#fff3bd 0%,#d6a928 28%,#9a6b08 58%,#ffe9a0 82%,#b78312 100%)!important;
+  border:0!important;box-shadow:0 0 0 1px rgba(183,131,18,.24),0 4px 14px rgba(102,77,0,.15)!important;
+}
+html body:has(.hero-section) .hero-section .stories-section .story-ring img,
+html body:has(.hero-section) .hero-section .stories-section .story-ring video{
+  display:block!important;width:100%!important;height:100%!important;
+  border:0!important;border-radius:50%!important;object-fit:cover!important;
+}
+
+/* The story viewer controls stay white/neutral in every state, never gold. */
+html body .story-viewer .story-topbar .story-sound-toggle,
+html body .story-viewer .story-topbar .story-pause-toggle,
+html body .story-viewer .story-topbar .story-close,
+html body .story-viewer .story-arrow{
+  color:#fff!important;
+  background:rgba(255,255,255,.14)!important;
+  background-image:none!important;
+  border:1px solid rgba(255,255,255,.58)!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+html body .story-viewer .story-topbar .story-sound-toggle:hover,
+html body .story-viewer .story-topbar .story-pause-toggle:hover,
+html body .story-viewer .story-topbar .story-close:hover,
+html body .story-viewer .story-arrow:hover,
+html body .story-viewer .story-topbar .story-sound-toggle:focus,
+html body .story-viewer .story-topbar .story-pause-toggle:focus{
+  color:#fff!important;background:rgba(255,255,255,.24)!important;
+  border-color:rgba(255,255,255,.8)!important;
+}
+html body .story-viewer .story-topbar .story-sound-toggle svg,
+html body .story-viewer .story-topbar .story-pause-toggle svg{
+  color:#fff!important;stroke:#fff!important;
+}
+html body .story-viewer .story-topbar .story-sound-toggle svg *,
+html body .story-viewer .story-topbar .story-pause-toggle svg *{
+  stroke:#fff!important;fill:none!important;
+}
+
+/* Consistent gutters and card sizing across desktop and mobile. */
+html body:has(.hero-section) .committee-grid,
+html body:has(.hero-section) .project-grid,
+html body:has(.hero-section) .gallery-grid{
+  align-items:stretch!important;
+}
+html body:has(.hero-section) .committee-card,
+html body:has(.hero-section) .project-card,
+html body:has(.hero-section) .gallery-item{
+  min-width:0!important;max-width:100%!important;
+}
+html body:has(.hero-section) .gallery-item img{
+  width:100%!important;max-width:100%!important;object-fit:cover!important;
+}
+@media(max-width:700px){
+  html body:has(.hero-section),
+  html body.team-page,
+  html body.projects-page,
+  html body.faq-page,
+  html body.ideas-page{
+    background-size:auto 100vh!important;background-position:center top!important;
+  }
+  html body:has(.hero-section) #committeesSection,
+  html body:has(.hero-section) #projects,
+  html body:has(.hero-section) #gallery{
+    width:calc(100% - 28px)!important;
+    margin:42px auto!important;padding:8px 0!important;
+  }
+  html body:has(.hero-section) .hero-section{
+    grid-template-columns:minmax(0,1fr)!important;
+    min-width:0!important;
+  }
+  html body:has(.hero-section) .hero-copy,
+  html body:has(.hero-section) .hero-copy h1,
+  html body:has(.hero-section) .hero-copy>p{
+    max-width:100%!important;min-width:0!important;overflow-wrap:anywhere!important;
+  }
+  html body:has(.hero-section) .hero-section .stories-section .story-bubble{
+    width:70px!important;height:70px!important;min-width:70px!important;
+  }
+  html body:has(.hero-section) .annual-team-unified .annual-event-section{
+    padding:28px 14px 36px!important;
+  }
+}
+
+
+/* Christmas ornament story covers + completely unboxed viewer controls. */
+html body .story-viewer .story-topbar .story-sound-toggle,
+html body .story-viewer .story-topbar .story-pause-toggle,
+html body .story-viewer .story-topbar .story-close{
+  color:#fff!important;
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-color:transparent!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  outline:0!important;
+}
+html body .story-viewer .story-topbar .story-sound-toggle:hover,
+html body .story-viewer .story-topbar .story-pause-toggle:hover,
+html body .story-viewer .story-topbar .story-close:hover,
+html body .story-viewer .story-topbar .story-sound-toggle:focus,
+html body .story-viewer .story-topbar .story-pause-toggle:focus,
+html body .story-viewer .story-topbar .story-close:focus,
+html body .story-viewer .story-topbar .story-sound-toggle:active,
+html body .story-viewer .story-topbar .story-pause-toggle:active,
+html body .story-viewer .story-topbar .story-close:active{
+  color:#fff!important;
+  background:transparent!important;
+  background-color:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  outline:0!important;
+}
+html body .story-viewer .story-topbar .story-sound-toggle svg,
+html body .story-viewer .story-topbar .story-pause-toggle svg,
+html body .story-viewer .story-topbar .story-close{
+  color:#fff!important;
+  filter:drop-shadow(0 1px 3px rgba(0,0,0,.42))!important;
+}
+
+/* Turn each story thumbnail into a small hanging Christmas bauble. */
+html body:has(.hero-section) .hero-section .stories-section .story-bubble{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:visible!important;
+  margin-top:10px!important;
+}
+html body:has(.hero-section) .hero-section .stories-section .story-bubble::before{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  z-index:4!important;
+  left:50%!important;
+  top:-10px!important;
+  width:10px!important;
+  height:8px!important;
+  transform:translateX(-50%)!important;
+  border:2px solid #b88928!important;
+  border-bottom:0!important;
+  border-radius:8px 8px 0 0!important;
+  background:transparent!important;
+  box-shadow:0 -1px 2px rgba(255,255,255,.55)!important;
+  pointer-events:none!important;
+}
+html body:has(.hero-section) .hero-section .stories-section .story-bubble::after{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  z-index:3!important;
+  left:50%!important;
+  top:-3px!important;
+  width:18px!important;
+  height:9px!important;
+  transform:translateX(-50%)!important;
+  border:1px solid #9a6b16!important;
+  border-radius:4px 4px 2px 2px!important;
+  background:linear-gradient(90deg,#9b701d 0%,#fff0b0 28%,#d4a638 58%,#fff0b0 78%,#9b701d 100%)!important;
+  box-shadow:0 1px 3px rgba(67,45,7,.28)!important;
+  pointer-events:none!important;
+}
+html body:has(.hero-section) .hero-section .stories-section .story-ring{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  border-radius:50%!important;
+  box-shadow:
+    inset 0 0 0 2px rgba(255,239,180,.82),
+    inset 0 -7px 12px rgba(74,48,5,.22),
+    0 0 0 1px rgba(151,105,19,.55),
+    0 5px 13px rgba(76,53,13,.22)!important;
+}
+html body:has(.hero-section) .hero-section .stories-section .story-ring::after{
+  content:""!important;
+  position:absolute!important;
+  inset:3px!important;
+  z-index:2!important;
+  border-radius:50%!important;
+  pointer-events:none!important;
+  background:
+    radial-gradient(ellipse at 28% 17%,rgba(255,255,255,.58) 0%,rgba(255,255,255,.20) 14%,transparent 34%),
+    linear-gradient(145deg,rgba(255,255,255,.22),transparent 42%,rgba(75,48,5,.16) 100%)!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.42)!important;
+}
+html body:has(.hero-section) .hero-section .stories-section .story-ring img,
+html body:has(.hero-section) .hero-section .stories-section .story-ring video{
+  position:relative!important;
+  z-index:1!important;
+  border-radius:50%!important;
+}
+
+
+/* Final detail: a proper hanging Christmas bauble for every story. */
+html body:has(.hero-section) .hero-section .stories-section .story-bubble{
+  margin-top:20px!important;
+}
+html body:has(.hero-section) .hero-section .stories-section .story-bubble::before{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  z-index:5!important;
+  left:50%!important;
+  top:-21px!important;
+  width:9px!important;
+  height:16px!important;
+  transform:translateX(-50%)!important;
+  border:1.5px solid #b88928!important;
+  border-bottom:0!important;
+  border-radius:7px 7px 0 0!important;
+  background:transparent!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7)!important;
+  pointer-events:none!important;
+}
+html body:has(.hero-section) .hero-section .stories-section .story-bubble::after{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  z-index:5!important;
+  left:50%!important;
+  top:-7px!important;
+  width:15px!important;
+  height:8px!important;
+  transform:translateX(-50%)!important;
+  border:1px solid #9a6b16!important;
+  border-radius:3px 3px 2px 2px!important;
+  background:linear-gradient(90deg,#8d6417 0%,#fff0b0 25%,#d4a638 52%,#fff4c9 76%,#9b701d 100%)!important;
+  box-shadow:0 1px 3px rgba(67,45,7,.28),inset 0 1px 1px rgba(255,255,255,.7)!important;
+  pointer-events:none!important;
+}
+html body:has(.hero-section) .hero-section .stories-section .story-ring{
+  background:linear-gradient(145deg,#fff8d8 0%,#e8c45b 18%,#a97919 43%,#f9e6a1 68%,#bd8b25 100%)!important;
+  box-shadow:
+    inset 0 0 0 2px rgba(255,247,211,.9),
+    inset 0 -8px 13px rgba(74,48,5,.24),
+    0 0 0 1px rgba(151,105,19,.58),
+    0 6px 15px rgba(76,53,13,.2)!important;
+}
+
+/* Restore the footer to a simple text-only ending, without a rectangular panel. */
+html body .site-footer{
+  display:flex!important;
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-top:1px solid rgba(154,139,112,.25)!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  padding:22px 4px!important;
+  color:#9A8B70!important;
+}
+html body .site-footer > span,
+html body .site-footer .beta-credit{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  color:#9A8B70!important;
+  font-weight:600!important;
+}
+html body .site-footer a,
+html body .site-footer a.admin-entry{
+  color:#9A8B70!important;
+}
+@media(max-width:700px){
+  html body .site-footer{
+    padding:18px 2px!important;
+  }
+}
+
+
+/* Hero CTA: soft translucent white with champagne-gold label and arrow. */
+html body:has(.hero-section) .hero-section .hero-copy .hero-actions > .hero-primary{
+  background:rgba(255,255,255,.82)!important;
+  background-color:rgba(255,255,255,.82)!important;
+  background-image:none!important;
+  color:#b4862d!important;
+  border:1px solid rgba(255,255,255,.96)!important;
+  box-shadow:0 7px 22px rgba(49,39,19,.13),inset 0 1px 0 rgba(255,255,255,.98)!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  text-shadow:none!important;
+}
+html body:has(.hero-section) .hero-section .hero-copy .hero-actions > .hero-primary .button-icon,
+html body:has(.hero-section) .hero-section .hero-copy .hero-actions > .hero-primary .button-icon svg{
+  color:#b4862d!important;
+}
+html body:has(.hero-section) .hero-section .hero-copy .hero-actions > .hero-primary:hover{
+  background:rgba(255,255,255,.94)!important;
+  color:#9d7425!important;
+  border-color:#fff!important;
+  box-shadow:0 9px 25px rgba(49,39,19,.16)!important;
+}
+html body:has(.hero-section) .hero-section .hero-copy .hero-actions > .hero-primary:active{
+  background:rgba(255,255,255,.88)!important;
+  transform:scale(.98);
+}
+
+
+/* Hero CTA: lighter, more transparent matte white finish. */
+html body:has(.hero-section) .hero-section .hero-copy .hero-actions > .hero-primary{
+  background:rgba(255,255,255,.52)!important;
+  background-color:rgba(255,255,255,.52)!important;
+  background-image:none!important;
+  color:#b4862d!important;
+  border:1px solid rgba(255,255,255,.72)!important;
+  box-shadow:0 4px 14px rgba(49,39,19,.08)!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+html body:has(.hero-section) .hero-section .hero-copy .hero-actions > .hero-primary .button-icon,
+html body:has(.hero-section) .hero-section .hero-copy .hero-actions > .hero-primary .button-icon svg{
+  color:#b4862d!important;
+}
+html body:has(.hero-section) .hero-section .hero-copy .hero-actions > .hero-primary:hover{
+  background:rgba(255,255,255,.64)!important;
+  background-color:rgba(255,255,255,.64)!important;
+  color:#9d7425!important;
+  border-color:rgba(255,255,255,.82)!important;
+  box-shadow:0 5px 16px rgba(49,39,19,.10)!important;
+}
+html body:has(.hero-section) .hero-section .hero-copy .hero-actions > .hero-primary:active{
+  background:rgba(255,255,255,.58)!important;
+  background-color:rgba(255,255,255,.58)!important;
+}
+
+
+/* Restore the site's original champagne-and-gold palette; remove evergreen UI colors. */
+:root{
+  --holiday-pine:#8f6a24;
+  --holiday-pine-deep:#6f501b;
+  --holiday-cream:#fffaf0;
+  --holiday-gold:#d6ad52;
+  --holiday-red:#b4862d;
+}
+html,body{
+  background-color:#fbf8f0!important;
+  color:#302719!important;
+}
+body{
+  background-image:
+    radial-gradient(ellipse at 4% 12%,rgba(226,203,157,.18),transparent 30%),
+    radial-gradient(ellipse at 96% 58%,rgba(220,190,126,.13),transparent 32%),
+    linear-gradient(180deg,#fffdf8 0%,#f8f5ec 100%)!important;
+}
+.site-header{
+  border-color:rgba(201,177,128,.48)!important;
+  box-shadow:0 8px 26px rgba(117,87,35,.09)!important;
+}
+.brand b,.section-heading h2,.page-intro h1,.faq-group-heading h2,
+.ideas-intro h1,.project-card h2,.person-content h3,
+.faq-hero h1,.faq-item summary,.ideas-page .ideas-intro h1{
+  color:#493719!important;
+}
+.brand small,.main-nav a,.feature-card p,.committee-card p,
+.page-intro p,.faq-group-heading p,.ideas-intro p,
+.faq-hero p,.faq-item p,.update-item p{
+  color:#76694f!important;
+}
+.main-nav a:hover,.main-nav a.active,
+.section-heading h2 em,.page-intro h1 em,.ideas-intro h1 em,
+.faq-group-heading h2 em,.faq-hero h1 em{
+  color:#b4862d!important;
+}
+.eyebrow,.feature-index,.committee-card small,.person-content .person-role,
+.person-meta,.project-top>span:first-child,.card-link,
+.annual-event-kicker,.annual-event-fact small,.update-item time{
+  color:#a17a2e!important;
+}
+.section-shell:not(.team-section-shell):after{
+  background:#d6ad52!important;
+  opacity:.22!important;
+}
+.feature-card,.committee-card,.person-card,.project-card,.gallery-item,
+.faq-item,.update-item,.idea-form,.faq-hero,.motto{
+  border-color:rgba(197,177,135,.38)!important;
+  box-shadow:0 12px 32px rgba(117,87,35,.07)!important;
+}
+.feature-index,.committee-card small,.person-content .person-role,
+.person-meta,.project-top>span:first-child,.card-link,
+.annual-event-fact-icon,.faq-group-icon{
+  color:#a17a2e!important;
+}
+.count-pill,.status-pill,.faq-group-icon{
+  background:#f6edda!important;
+  color:#9b7428!important;
+  border-color:#e7d5ad!important;
+}
+.mobile-dock .dock-link{color:#987c43!important}
+.mobile-dock .dock-link.is-active{
+  background:#f7efdE!important;
+  color:#a87920!important;
+}
+.faq-hero h1,.faq-hero h1 em,.faq-item summary,
+.ideas-page .idea-form label{color:#59451f!important}
+.faq-group-icon{
+  background:#f7efdf!important;
+  border-color:#eadbbd!important;
+}
+.ideas-page .idea-form input,.ideas-page .idea-form textarea,
+.ideas-page .idea-form select{
+  border-color:#dfd5bd!important;
+}
+.hero-section:before{
+  background:linear-gradient(90deg,rgba(74,49,12,.25) 0%,rgba(74,49,12,.12) 62%,rgba(74,49,12,.03) 100%)!important;
+}
+.hero-copy{
+  border-color:rgba(222,190,119,.62)!important;
+  background:linear-gradient(145deg,rgba(255,250,238,.91),rgba(248,238,214,.88))!important;
+  box-shadow:0 24px 64px rgba(75,53,18,.18),inset 0 1px 0 rgba(255,255,255,.82)!important;
+}
+.hero-copy .eyebrow{color:#987126!important}
+.hero-copy h1,.hero-copy h1 em{color:#493719!important}
+.hero-copy h1 em{color:#b4862d!important}
+.hero-copy>p{color:#594b34!important}
+.hero-primary{
+  background:linear-gradient(135deg,#f6e5b7,#d9b45e)!important;
+  color:#594019!important;
+  border-color:rgba(255,255,255,.86)!important;
+  box-shadow:0 8px 20px rgba(158,123,33,.16)!important;
+}
+.hero-primary span{color:#8e681e!important}
+.annual-event-section{
+  border-color:#e6d7b8!important;
+  box-shadow:0 22px 58px rgba(117,87,35,.09)!important;
+  color:#493719!important;
+}
+.annual-event-copy h2,.annual-event-copy h2 em,
+.annual-event-motto{color:#a87920!important}
+.annual-event-fact-icon{
+  color:#a87920!important;
+  border-color:#dfd2b5!important;
+  background:#fffaf0!important;
+}
+.annual-event-fact b{color:#493719!important}
+.annual-event-section:before{
+  background-image:radial-gradient(circle,#d2b56f 1px,transparent 1.7px)!important;
+}
+.site-footer{
+  background:transparent!important;
+  color:#9a8b70!important;
+  border-color:rgba(154,139,112,.25)!important;
+}
+.site-footer a,.site-footer .beta-credit{color:#9a8b70!important}
+@media(max-width:700px){
+  .hero-section:before{
+    background:linear-gradient(180deg,rgba(83,57,18,.04) 0%,rgba(83,57,18,.10) 40%,rgba(83,57,18,.22) 100%)!important;
+  }
+  .hero-copy{
+    background:rgba(255,250,238,.91)!important;
+  }
+  .hero-copy h1,.hero-copy h1 em{color:#493719!important}
+  .hero-copy>p{color:#594b34!important}
+}
+
+
+/* Remove the fade between the homepage hero and the concert poster section. */
+html body:has(.hero-section) .hero-background-image,
+html body:has(.hero-section) .hero-section:before{
+  -webkit-mask-image:none!important;
+  mask-image:none!important;
+  -webkit-mask:none!important;
+  mask:none!important;
+}
+html body:has(.hero-section) .hero-section{
+  -webkit-mask-image:none!important;
+  mask-image:none!important;
+  margin-bottom:0!important;
+}
+html body:has(.hero-section) .annual-team-unified{
+  margin-top:0!important;
+  padding-top:0!important;
+  background:#fff!important;
+  background-image:none!important;
+}
+html body:has(.hero-section) .annual-team-unified .annual-event-section{
+  margin-top:0!important;
+  border-top:0!important;
+}
+
+
+/* Hero background framing: anchor the photo to its top edge on every screen. */
+html body:has(.hero-section) .hero-section{
+  overflow:hidden!important;
+}
+html body:has(.hero-section) .hero-section .hero-background-image{
+  object-fit:cover!important;
+  object-position:center top!important;
+}
+@media(max-width:700px){
+  html body:has(.hero-section) .hero-section .hero-background-image{
+    object-position:center top!important;
+  }
+}
+
+
+/* Show the complete homepage hero artwork: never crop the top or bottom. */
+html body:has(.hero-section) .hero-section{background-color:#f7f0df!important}
+html body:has(.hero-section) .hero-section .hero-background-image{
+  object-fit:contain!important;
+  object-position:center top!important;
+  background-color:#f7f0df!important;
+}
+@media(max-width:700px){
+  html body:has(.hero-section) .hero-section .hero-background-image{
+    object-fit:contain!important;
+    object-position:center top!important;
+  }
+}
+
+
+/* Hero: gently zoom the Christmas artwork while keeping its snowy lower edge visible. */
+html body:has(.hero-section) .hero-section{
+  min-height:clamp(760px,88vh,980px)!important;
+  overflow:hidden!important;
+  background-color:#f7f0df!important;
+}
+html body:has(.hero-section) .hero-section .hero-background-image{
+  object-fit:cover!important;
+  object-position:center bottom!important;
+  transform:scale(1.10)!important;
+  transform-origin:center bottom!important;
+}
+@media(max-width:700px){
+  html body:has(.hero-section) .hero-section{
+    min-height:clamp(820px,112svh,1040px)!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-background-image{
+    object-fit:cover!important;
+    object-position:88% bottom!important;
+    transform:scale(1.08)!important;
+    transform-origin:88% bottom!important;
+  }
+}
+
+
+/* Requested soft blush background for the concert poster section. */
+html body:has(.hero-section) .annual-team-unified .annual-event-section{
+  background-color:#faf4f3!important;
+}
+@media(max-width:700px){
+  html body:has(.hero-section) .annual-team-unified .annual-event-section{
+    background-color:#faf4f3!important;
+  }
+}
+
+
+/* Reuse the exact festive backdrop from "Наша команда" for directions,
+   projects and gallery, while keeping each section's existing content/cards. */
+html body:has(.hero-section) #committeesSection,
+html body:has(.hero-section) #projects,
+html body:has(.hero-section) #gallery{
+  position:relative!important;
+  isolation:isolate!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:64px 0!important;
+  padding:clamp(54px,7vw,92px) clamp(20px,6vw,88px) 64px!important;
+  overflow:hidden!important;
+  border-radius:0!important;
+  background:linear-gradient(180deg,#fff 0%,#fbf7ef 7%,#f8f1e6 50%,#fbf7ef 93%,#fff 100%)!important;
+  box-shadow:none!important;
+}
+html body:has(.hero-section) #committeesSection::before,
+html body:has(.hero-section) #projects::before,
+html body:has(.hero-section) #gallery::before{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:0!important;
+  pointer-events:none!important;
+  background-image:
+    linear-gradient(180deg,
+      #fff 0%,
+      rgba(255,255,255,.82) 5%,
+      rgba(255,255,255,.18) 19%,
+      rgba(255,255,255,.10) 76%,
+      rgba(255,255,255,.78) 94%,
+      #fff 100%),
+    url("../images/E0A48794-C83E-4231-93F9-AC12F90612A9.png")!important;
+  background-repeat:no-repeat,no-repeat!important;
+  background-position:center center,center center!important;
+  background-size:100% 100%,cover!important;
+  opacity:1!important;
+}
+html body:has(.hero-section) #committeesSection>.section-heading,
+html body:has(.hero-section) #committeesSection>.committee-grid,
+html body:has(.hero-section) #projects>.section-heading,
+html body:has(.hero-section) #projects>.project-grid,
+html body:has(.hero-section) #projects>.empty-state,
+html body:has(.hero-section) #gallery>.section-heading,
+html body:has(.hero-section) #gallery>.gallery-grid,
+html body:has(.hero-section) #gallery>.empty-state{
+  position:relative!important;
+  z-index:1!important;
+}
+@media(max-width:700px){
+  html body:has(.hero-section) #committeesSection,
+  html body:has(.hero-section) #projects,
+  html body:has(.hero-section) #gallery{
+    width:100%!important;
+    margin:42px 0!important;
+    padding:42px 16px!important;
+  }
+  html body:has(.hero-section) #committeesSection::before,
+  html body:has(.hero-section) #projects::before,
+  html body:has(.hero-section) #gallery::before{
+    background-size:100% 100%,auto 100%!important;
+    background-position:center center,center center!important;
+  }
+}
+
+
+/* Hero definition text: warm gold-brown for clear contrast on the festive background. */
+html body:has(.hero-section) .hero-section .hero-copy #homeText{
+  color:#76531f!important;
+  text-shadow:0 1px 2px rgba(255,250,235,.78)!important;
+}
+
+
+/* Hero definition text: warm gold-brown for clear contrast on the festive background. */
+html body:has(.hero-section) .hero-section .hero-copy #homeText{
+  color:#76531f!important;
+  text-shadow:0 1px 2px rgba(255,250,235,.78)!important;
+}
+
+
+/* Keep the homepage definition readable over both deep cocoa and pale blush areas. */
+html body:has(.hero-section) .hero-section .hero-copy #homeText{
+  color:#fff8ed!important;
+  -webkit-text-stroke:.55px #60432f!important;
+  paint-order:stroke fill!important;
+  text-shadow:
+    0 1px 2px rgba(48,31,20,.48),
+    0 0 3px rgba(255,248,237,.42)!important;
+}
+
+
+/* Requested: black hero definition text with a subtle black shadow. */
+html body:has(.hero-section) .hero-section .hero-copy #homeText{
+  color:#000!important;
+  -webkit-text-stroke:0!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.22)!important;
+}
+
+
+/* Use the newly uploaded artwork as the background of the main concert-poster section. */
+html body:has(.hero-section) .annual-team-unified .annual-event-section{
+  background-color:#faf4f3!important;
+  background-image:url("../images/c44a6182-ee39-4b25-b498-d86adb02f6de.png")!important;
+  background-repeat:no-repeat!important;
+  background-position:center center!important;
+  background-size:cover!important;
+}
+@media(max-width:700px){
+  html body:has(.hero-section) .annual-team-unified .annual-event-section{
+    background-position:center center!important;
+    background-size:cover!important;
+  }
+}
+
+
+/* Solid blush section backgrounds: no decorative photo layers or gradients. */
+html body:has(.hero-section) #committeesSection,
+html body:has(.hero-section) #projects,
+html body:has(.hero-section) #gallery,
+html body:has(.hero-section) .annual-team-unified #team.team-section-shell{
+  background:#FAF4F3!important;
+  background-color:#FAF4F3!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+html body:has(.hero-section) #committeesSection::before,
+html body:has(.hero-section) #projects::before,
+html body:has(.hero-section) #gallery::before,
+html body:has(.hero-section) .annual-team-unified #team.team-section-shell::before{
+  content:none!important;
+  display:none!important;
+  background:none!important;
+  background-image:none!important;
+}
+
+/* Mobile homepage hero: show the Christmas tree clearly, without overlays,
+   text panels, heavy shadows or artificial zoom. Keep copy on the snowy area. */
+@media(max-width:700px){
+  html body:has(.hero-section) .hero-section{
+    position:relative!important;
+    display:flex!important;
+    flex-direction:column!important;
+    justify-content:flex-end!important;
+    align-items:stretch!important;
+    min-height: min(940px, 112svh)!important;
+    height:auto!important;
+    padding:48px 22px 112px!important;
+    overflow:hidden!important;
+    isolation:isolate!important;
+    background:#f7f0df!important;
+    box-shadow:none!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-background-image{
+    position:absolute!important;
+    inset:0!important;
+    width:100%!important;
+    height:100%!important;
+    object-fit:cover!important;
+    object-position:right center!important;
+    transform:none!important;
+    transform-origin:center center!important;
+    background:none!important;
+    z-index:-2!important;
+  }
+  html body:has(.hero-section) .hero-section::before{
+    content:none!important;
+    display:none!important;
+    background:none!important;
+    box-shadow:none!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-copy{
+    position:relative!important;
+    z-index:2!important;
+    width:100%!important;
+    max-width:none!important;
+    margin:auto 0 0!important;
+    padding:0!important;
+    border:0!important;
+    border-radius:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+    text-align:left!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-copy .eyebrow,
+  html body:has(.hero-section) .hero-section .hero-copy h1,
+  html body:has(.hero-section) .hero-section .hero-copy h1 em,
+  html body:has(.hero-section) .hero-section .hero-copy>p{
+    color:#241d16!important;
+    text-shadow:none!important;
+    -webkit-text-stroke:0!important;
+    filter:none!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-copy h1 em{
+    color:#8c641f!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-copy #homeText{
+    color:#000!important;
+    text-shadow:none!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-primary{
+    box-shadow:none!important;
+    text-shadow:none!important;
+  }
+}
+
+
+/* Mobile: make content cards more compact across every main section. */
+@media(max-width:700px){
+  html body:has(.hero-section) .feature-grid,
+  html body:has(.hero-section) .committee-grid,
+  html body:has(.hero-section) .project-grid,
+  html body:has(.hero-section) .people-grid,
+  html body:has(.hero-section) .gallery-grid{
+    gap:9px!important;
+  }
+  html body:has(.hero-section) .feature-card,
+  html body:has(.hero-section) .committee-card,
+  html body:has(.hero-section) .person-card,
+  html body:has(.hero-section) .project-card,
+  html body:has(.hero-section) .gallery-item,
+  html body:has(.hero-section) .faq-item,
+  html body:has(.hero-section) .update-item,
+  html body:has(.hero-section) .motto{
+    min-height:0!important;
+    padding:13px!important;
+    border-radius:15px!important;
+    box-shadow:0 5px 16px rgba(80,61,31,.045)!important;
+  }
+  html body:has(.hero-section) .feature-card h3{font-size:20px!important;margin:17px 0 0!important}
+  html body:has(.hero-section) .feature-card p,
+  html body:has(.hero-section) .committee-card p,
+  html body:has(.hero-section) .project-card>p,
+  html body:has(.hero-section) .person-content p{font-size:10px!important;line-height:1.45!important;margin:5px 0 9px!important;min-height:0!important}
+  html body:has(.hero-section) .committee-card h3,
+  html body:has(.hero-section) .project-card h2{font-size:16px!important;margin:13px 0 6px!important}
+  html body:has(.hero-section) .person-content{padding:12px!important}
+  html body:has(.hero-section) .person-content h3{font-size:14px!important}
+  html body:has(.hero-section) .person-kicker,
+  html body:has(.hero-section) .person-meta{font-size:8px!important;margin-bottom:7px!important}
+  html body:has(.hero-section) .project-top,
+  html body:has(.hero-section) .project-bottom,
+  html body:has(.hero-section) .card-link{font-size:9px!important}
+  html body:has(.hero-section) .gallery-item{padding:5px!important}
+  html body:has(.hero-section) .gallery-item img{height:112px!important}
+  html body:has(.hero-section) .gallery-item figcaption{font-size:9px!important;padding:6px 3px 2px!important}
+  html body:has(.hero-section) .person-photo{height:175px!important}
+  html body:has(.hero-section) .section-heading{margin-bottom:14px!important}
+}
+
+/* Concert feature: remove secondary copy on phones so the artwork/background
+   has room to breathe; keep only the event title and the actual invitation poster. */
+@media(max-width:700px){
+  html body:has(.hero-section) .annual-event-section{
+    padding:12px!important;
+    background-color:#faf4f3!important;
+    background-size:cover!important;
+    background-position:center center!important;
+  }
+  html body:has(.hero-section) .annual-event-section:before{display:none!important}
+  html body:has(.hero-section) .annual-event-inner{
+    display:flex!important;
+    flex-direction:column!important;
+    gap:10px!important;
+  }
+  html body:has(.hero-section) .annual-event-copy{padding:0!important;text-align:center!important}
+  html body:has(.hero-section) .annual-event-kicker,
+  html body:has(.hero-section) .annual-event-lead,
+  html body:has(.hero-section) .annual-event-motto,
+  html body:has(.hero-section) .annual-event-facts,
+  html body:has(.hero-section) .annual-event-cta{display:none!important}
+  html body:has(.hero-section) .annual-event-copy h2{
+    margin:4px 0 8px!important;
+    font-size:clamp(23px,6.5vw,30px)!important;
+    line-height:1.08!important;
+  }
+  html body:has(.hero-section) .annual-event-poster{
+    order:0!important;
+    width:min(100%,290px)!important;
+    max-width:290px!important;
+    padding:0!important;
+    margin:0 auto!important;
+    border:0!important;
+    border-radius:12px!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    transform:none!important;
+  }
+  html body:has(.hero-section) .annual-event-poster img{
+    width:100%!important;
+    height:auto!important;
+    max-height:unset!important;
+    border-radius:10px!important;
+  }
+  html body:has(.hero-section) .annual-event-poster-hint{display:none!important}
+}
+
+
+/* Mobile-only festive artwork: dedicated narrow compositions, not desktop crops. */
+@media(max-width:700px){
+  html body:has(.hero-section) .hero-section{
+    background:#f8ead2 url("../images/mobile-holiday-hero.svg") center top/100% 100% no-repeat!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-background-image{display:none!important}
+  html body:has(.hero-section) .hero-section .hero-copy{max-width:100%!important}
+  html body:has(.hero-section) #committeesSection,
+  html body:has(.hero-section) #projects,
+  html body:has(.hero-section) #gallery,
+  html body:has(.hero-section) .annual-team-unified #team.team-section-shell,
+  html body:has(.hero-section) .annual-team-unified .annual-event-section{
+    background:#faf4f3 url("../images/mobile-holiday-sections.svg") center top/100% auto repeat-y!important;
+    background-color:#faf4f3!important;
+  }
+  html body:has(.hero-section) #committeesSection::before,
+  html body:has(.hero-section) #projects::before,
+  html body:has(.hero-section) #gallery::before,
+  html body:has(.hero-section) .annual-team-unified #team.team-section-shell::before{display:none!important}
+  html body:has(.hero-section) .feature-grid,
+  html body:has(.hero-section) .committee-grid,
+  html body:has(.hero-section) .project-grid,
+  html body:has(.hero-section) .people-grid,
+  html body:has(.hero-section) .gallery-grid{gap:8px!important}
+  html body:has(.hero-section) .feature-card,
+  html body:has(.hero-section) .committee-card,
+  html body:has(.hero-section) .person-card,
+  html body:has(.hero-section) .project-card,
+  html body:has(.hero-section) .gallery-item,
+  html body:has(.hero-section) .faq-item,
+  html body:has(.hero-section) .update-item{
+    padding:11px!important;min-height:0!important;border-radius:14px!important;
+    box-shadow:0 4px 13px rgba(90,65,30,.05)!important;
+  }
+  html body:has(.hero-section) .feature-card h3{font-size:18px!important;margin:14px 0 0!important}
+  html body:has(.hero-section) .committee-card h3,
+  html body:has(.hero-section) .project-card h2{font-size:15px!important;margin:10px 0 5px!important}
+  html body:has(.hero-section) .feature-card p,
+  html body:has(.hero-section) .committee-card p,
+  html body:has(.hero-section) .project-card>p,
+  html body:has(.hero-section) .person-content p{font-size:10px!important;line-height:1.4!important;margin:4px 0 7px!important;min-height:0!important}
+  html body:has(.hero-section) .person-content{padding:10px!important}
+  html body:has(.hero-section) .person-content h3{font-size:13px!important}
+  html body:has(.hero-section) .person-photo{height:150px!important}
+  html body:has(.hero-section) .gallery-item img{height:105px!important}
+  html body:has(.hero-section) .gallery-item figcaption{font-size:9px!important;padding:5px 2px!important}
+  html body:has(.hero-section) .section-heading{margin-bottom:12px!important}
+  html body:has(.hero-section) .annual-event-section{
+    padding:12px!important;border:0!important;border-radius:18px!important;
+    box-shadow:none!important;background-position:center top!important;
+  }
+  html body:has(.hero-section) .annual-event-inner{display:flex!important;flex-direction:column!important;gap:8px!important}
+  html body:has(.hero-section) .annual-event-copy{text-align:center!important;padding:0!important}
+  html body:has(.hero-section) .annual-event-kicker,
+  html body:has(.hero-section) .annual-event-lead,
+  html body:has(.hero-section) .annual-event-motto,
+  html body:has(.hero-section) .annual-event-facts,
+  html body:has(.hero-section) .annual-event-cta{display:none!important}
+  html body:has(.hero-section) .annual-event-copy h2{font-size:clamp(23px,6vw,29px)!important;margin:4px 0 8px!important}
+  html body:has(.hero-section) .annual-event-poster{
+    order:0!important;width:min(100%,270px)!important;max-width:270px!important;
+    margin:0 auto!important;padding:0!important;border:0!important;border-radius:10px!important;
+    background:transparent!important;box-shadow:none!important;transform:none!important;
+  }
+  html body:has(.hero-section) .annual-event-poster img{width:100%!important;height:auto!important;max-height:none!important;border-radius:9px!important}
+  html body:has(.hero-section) .annual-event-poster-hint{display:none!important}
+}
+
+
+/* Final mobile hero correction: reveal the complete school-and-tree artwork,
+   put copy on a soft snowy fade, and remove all decorative text shadows. */
+@media(max-width:700px){
+  html body:has(.hero-section) .hero-section{
+    position:relative!important;
+    display:flex!important;
+    flex-direction:column!important;
+    justify-content:flex-end!important;
+    min-height: min(940px, 112svh)!important;
+    padding:48px 22px 112px!important;
+    overflow:hidden!important;
+    isolation:isolate!important;
+    background:#f7f0df!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-background-image{
+    display:block!important;
+    position:absolute!important;
+    inset:0 0 auto!important;
+    width:100%!important;
+    height:100%!important;
+    object-fit:contain!important;
+    object-position:center top!important;
+    transform:none!important;
+    background:#f7f0df!important;
+    z-index:-2!important;
+  }
+  html body:has(.hero-section) .hero-section{
+    background-image:linear-gradient(to bottom,
+      rgba(247,240,223,0) 0%,
+      rgba(247,240,223,0) 35%,
+      rgba(247,240,223,.52) 49%,
+      rgba(247,240,223,.94) 67%,
+      #f7f0df 82%)!important;
+  }
+  html body:has(.hero-section) .hero-section::before{
+    content:none!important;display:none!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-copy{
+    position:relative!important;z-index:2!important;
+    width:100%!important;max-width:none!important;
+    margin:auto 0 0!important;padding:0!important;
+    border:0!important;border-radius:0!important;
+    background:transparent!important;box-shadow:none!important;
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+    text-align:left!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-copy .eyebrow,
+  html body:has(.hero-section) .hero-section .hero-copy h1,
+  html body:has(.hero-section) .hero-section .hero-copy h1 em,
+  html body:has(.hero-section) .hero-section .hero-copy>p{
+    color:#30291f!important;
+    text-shadow:none!important;
+    -webkit-text-stroke:0!important;
+    filter:none!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-copy .eyebrow{
+    color:#735a2d!important;font-weight:700!important;letter-spacing:.11em!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-copy h1{
+    color:#30291f!important;font-weight:750!important;
+    text-shadow:none!important;line-height:1.04!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-copy h1 em{
+    color:#96702d!important;font-style:normal!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-copy #homeText{
+    color:#514638!important;font-weight:500!important;
+    text-shadow:none!important;line-height:1.55!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-primary{
+    color:#765b25!important;background:rgba(255,252,244,.9)!important;
+    border:1px solid rgba(153,119,53,.42)!important;
+    box-shadow:none!important;text-shadow:none!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-primary *,
+  html body:has(.hero-section) .hero-section .hero-social-links{
+    filter:none!important;text-shadow:none!important;
+  }
+}
+
+
+/* Mobile home hero: show the complete original school + Christmas tree image,
+   then place readable copy on a clean warm surface below it. */
+@media(max-width:700px){
+  html body:has(.hero-section) .hero-section{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;gap:0!important;min-height:0!important;height:auto!important;padding:0 0 104px!important;overflow:hidden!important;background:#f7f0df!important;background-image:none!important;isolation:auto!important}
+  html body:has(.hero-section) .hero-section .hero-background-image{display:block!important;position:relative!important;inset:auto!important;z-index:0!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:1648 / 928!important;object-fit:contain!important;object-position:center center!important;transform:none!important;background:#f7f0df!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+  html body:has(.hero-section) .hero-section .hero-copy{position:relative!important;z-index:1!important;width:100%!important;max-width:none!important;margin:0!important;padding:25px 22px 22px!important;border:0!important;border-radius:0!important;background:linear-gradient(180deg,#f7f0df 0%,#fffaf0 100%)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;text-align:left!important}
+  html body:has(.hero-section) .hero-section .hero-copy .eyebrow{color:#806329!important;font-size:10px!important;font-weight:800!important;letter-spacing:.12em!important;text-shadow:none!important}
+  html body:has(.hero-section) .hero-section .hero-copy h1{margin:13px 0 14px!important;color:#29251f!important;font-size:clamp(34px,8.5vw,47px)!important;font-weight:800!important;line-height:1.04!important;letter-spacing:-.055em!important;text-shadow:none!important;filter:none!important;-webkit-text-stroke:0!important}
+  html body:has(.hero-section) .hero-section .hero-copy h1 em{display:block!important;margin-top:3px!important;color:#a77a24!important;font-style:normal!important;text-shadow:none!important;filter:none!important;-webkit-text-stroke:0!important}
+  html body:has(.hero-section) .hero-section .hero-copy>p,html body:has(.hero-section) .hero-section .hero-copy #homeText{max-width:560px!important;margin:0!important;color:#51483b!important;font-size:14px!important;font-weight:500!important;line-height:1.62!important;text-shadow:none!important;filter:none!important;-webkit-text-stroke:0!important}
+  html body:has(.hero-section) .hero-section .hero-actions{display:flex!important;align-items:center!important;gap:16px!important;margin-top:21px!important}
+  html body:has(.hero-section) .hero-section .hero-primary{color:#74571d!important;background:#fffaf0!important;border:1px solid #d8c69b!important;box-shadow:none!important;text-shadow:none!important}
+  html body:has(.hero-section) .hero-section .hero-social-links,html body:has(.hero-section) .hero-section .hero-social-links *{filter:none!important;box-shadow:none!important;text-shadow:none!important}
+}
+
+
+/* Mobile hero: use the original school-and-tree photo as the full section background. */
+@media(max-width:700px){
+  html body:has(.hero-section) .hero-section{
+    position:relative!important;
+    display:flex!important;
+    flex-direction:column!important;
+    justify-content:flex-end!important;
+    align-items:stretch!important;
+    min-height: min(820px, 94svh)!important;
+    height:auto!important;
+    padding:0 0 102px!important;
+    overflow:hidden!important;
+    isolation:isolate!important;
+    background:#f7f0df!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-background-image{
+    display:block!important;
+    position:absolute!important;
+    inset:0!important;
+    z-index:-2!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:100%!important;
+    max-height:none!important;
+    object-fit:cover!important;
+    object-position:72% center!important;
+    margin:0!important;
+    border:0!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+    transform:none!important;
+  }
+  html body:has(.hero-section) .hero-section::before{
+    content:""!important;
+    display:block!important;
+    position:absolute!important;
+    inset:0!important;
+    z-index:-1!important;
+    border-radius:0!important;
+    pointer-events:none!important;
+    background:linear-gradient(
+      180deg,
+      rgba(247,240,223,0) 0%,
+      rgba(247,240,223,.04) 34%,
+      rgba(247,240,223,.62) 52%,
+      rgba(247,240,223,.96) 70%,
+      #f7f0df 100%
+    )!important;
+  }
+  html body:has(.hero-section) .hero-section::after{display:none!important}
+  html body:has(.hero-section) .hero-section .hero-copy{
+    position:relative!important;
+    z-index:1!important;
+    width:100%!important;
+    max-width:none!important;
+    margin:auto 0 0!important;
+    padding:clamp(170px,42vh,360px) 22px 24px!important;
+    border:0!important;
+    border-radius:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+    text-align:left!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-copy .eyebrow{
+    color:#6f5528!important;font-size:10px!important;font-weight:800!important;
+    letter-spacing:.12em!important;text-shadow:none!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-copy h1{
+    margin:13px 0 14px!important;
+    color:#29251f!important;
+    font-size:clamp(34px,8.5vw,47px)!important;
+    font-weight:800!important;line-height:1.04!important;letter-spacing:-.055em!important;
+    text-shadow:none!important;filter:none!important;-webkit-text-stroke:0!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-copy h1 em{
+    display:block!important;margin-top:3px!important;color:#956d25!important;
+    font-style:normal!important;text-shadow:none!important;filter:none!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-copy>p,
+  html body:has(.hero-section) .hero-section .hero-copy #homeText{
+    max-width:560px!important;margin:0!important;color:#494238!important;
+    font-size:14px!important;font-weight:600!important;line-height:1.6!important;
+    text-shadow:none!important;filter:none!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-actions{
+    display:flex!important;align-items:center!important;gap:16px!important;margin-top:20px!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-primary{
+    color:#59451f!important;background:#fffaf0!important;
+    border:1px solid #d8c69b!important;box-shadow:none!important;text-shadow:none!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-social-links,
+  html body:has(.hero-section) .hero-section .hero-social-links *{
+    filter:none!important;box-shadow:none!important;text-shadow:none!important;
+  }
+}
+
+
+/* Final mobile dock positioning: anchor the navigation to the visible viewport bottom. */
+@media(max-width:700px){
+  html,body{
+    transform:none!important;
+    perspective:none!important;
+    filter:none!important;
+    contain:none!important;
+  }
+  html body nav.mobile-dock,
+  html body nav.mobile-dock.glass-panel{
+    position:fixed!important;
+    inset:auto 10px calc(env(safe-area-inset-bottom, 0px) + 10px)!important;
+    z-index:2147483000!important;
+    display:flex!important;
+    width:auto!important;
+    height:78px!important;
+    min-height:78px!important;
+    max-height:78px!important;
+    margin:0!important;
+    transform:none!important;
+    translate:none!important;
+    contain:none!important;
+    overflow:hidden!important;
+  }
+  html body{padding-bottom:112px!important}
+}
+
+
+/* Mobile hero typography: white lettering with a crisp dark shadow over the photo. */
+@media(max-width:700px){
+  html body:has(.hero-section) .hero-section .hero-copy .eyebrow,
+  html body:has(.hero-section) .hero-section .hero-copy h1,
+  html body:has(.hero-section) .hero-section .hero-copy>p,
+  html body:has(.hero-section) .hero-section .hero-copy #homeText{
+    color:#fff!important;
+    text-shadow:0 2px 4px rgba(0,0,0,.88),0 1px 12px rgba(0,0,0,.48)!important;
+    -webkit-text-stroke:0!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-copy h1 em{
+    color:#fff!important;
+    text-shadow:0 2px 4px rgba(0,0,0,.9),0 1px 14px rgba(0,0,0,.5)!important;
+  }
+}
+
+
+/* Refined mobile hero contrast: restrained shadow, gold brand name. */
+@media(max-width:700px){
+  html body:has(.hero-section) .hero-section .hero-copy .eyebrow,
+  html body:has(.hero-section) .hero-section .hero-copy h1,
+  html body:has(.hero-section) .hero-section .hero-copy>p,
+  html body:has(.hero-section) .hero-section .hero-copy #homeText{
+    color:#fff!important;
+    text-shadow:0 1px 3px rgba(0,0,0,.52),0 1px 7px rgba(0,0,0,.2)!important;
+  }
+  html body:has(.hero-section) .hero-section .hero-copy h1 em{
+    color:#e7bd69!important;
+    text-shadow:0 1px 3px rgba(0,0,0,.58),0 1px 7px rgba(0,0,0,.22)!important;
+  }
+}
+
+
+/* Mobile cleanup: remove hanging bauble artwork around the team and keep the poster image visible. */
+@media(max-width:700px){
+  html body:has(.hero-section) .annual-team-unified{
+    background-color:#faf4f3!important;
+    background-image:linear-gradient(180deg,#faf4f3 0%,#fffaf5 100%)!important;
+  }
+  html body:has(.hero-section) .annual-team-unified::before,
+  html body:has(.hero-section) .annual-team-unified::after,
+  html body:has(.hero-section) #team.team-section-shell::before,
+  html body:has(.hero-section) #team.team-section-shell::after{
+    display:none!important;
+    content:none!important;
+    background-image:none!important;
+  }
+  html body:has(.hero-section) .annual-event-poster{
+    display:block!important;
+    width:min(100%,340px)!important;
+    max-width:340px!important;
+    min-height:0!important;
+    height:auto!important;
+    overflow:visible!important;
+    background:transparent!important;
+    border:0!important;
+    border-radius:12px!important;
+    box-shadow:none!important;
+  }
+  html body:has(.hero-section) .annual-event-poster img{
+    display:block!important;
+    width:100%!important;
+    height:auto!important;
+    max-height:none!important;
+    min-height:0!important;
+    object-fit:contain!important;
+    object-position:center!important;
+    background:transparent!important;
+    border-radius:10px!important;
+  }
+}
+
+
+/* Lightweight rounded-glass finish for Stories, memories and the admin editor. */
+.stories-rail{scroll-snap-type:x proximity;scrollbar-width:none}
+.stories-rail::-webkit-scrollbar{display:none}
+.memory-bubble{border-radius:20px!important;transition:transform .16s ease!important}
+.memory-bubble:active{transform:scale(.97)}
+.memory-bubble .snow-globe{box-shadow:inset 0 0 0 1px rgba(255,255,255,.82),0 4px 12px rgba(42,72,65,.10)!important}
+.memory-bubble .snow-globe img{filter:saturate(.84)!important}
+.globe-snow{background:linear-gradient(145deg,rgba(255,255,255,.24),transparent 62%)!important}
+.story-viewer{backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important;background:rgba(26,35,31,.78)!important}
+.story-viewer-card{border:1px solid rgba(255,255,255,.35)!important;border-radius:26px!important;box-shadow:0 16px 46px rgba(0,0,0,.24)!important}
+.story-progress span{background:rgba(255,255,255,.32)!important}.story-progress span.is-active{background:#fff!important}
+.story-viewer-caption{padding-bottom:max(22px,env(safe-area-inset-bottom))!important}
+.project-detail-card,.event-row.project-detail-card{border:1px solid rgba(255,255,255,.9)!important;border-radius:21px!important;background:rgba(255,255,255,.74)!important;box-shadow:0 5px 18px rgba(54,58,47,.045)!important;backdrop-filter:blur(7px)!important;-webkit-backdrop-filter:blur(7px)!important;transition:transform .16s ease,border-color .16s ease!important}
+.project-detail-card:active{transform:scale(.992)}
+.project-detail-card.event-upcoming{background:linear-gradient(120deg,rgba(255,249,230,.96),rgba(247,235,203,.88))!important;border-color:rgba(190,148,57,.38)!important;box-shadow:0 5px 16px rgba(166,125,39,.07)!important}
+.project-archive-toggle{border-radius:999px!important;padding:8px 12px!important;text-decoration:none!important}
+.admin-card,.admin-login-card,.admin-subsection{border-radius:22px!important;border:1px solid rgba(255,255,255,.88)!important;background:rgba(255,255,255,.78)!important;box-shadow:0 7px 22px rgba(45,53,43,.055)!important;backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important}
+.story-editor-stage{overflow:hidden!important;border-radius:20px!important;border:1px solid rgba(255,255,255,.9)!important;background:rgba(245,247,241,.82)!important;box-shadow:inset 0 1px 5px rgba(40,50,42,.04)!important}
+.story-editor-stage img,.story-editor-stage video{border-radius:18px!important}
+.story-editor-controls{gap:10px!important}
+.story-editor-controls>label{padding:12px!important;border:1px solid rgba(255,255,255,.9)!important;border-radius:15px!important;background:rgba(255,255,255,.62)!important}
+.admin-list-row{padding:12px 13px!important;border:1px solid rgba(164,151,121,.15)!important;border-radius:15px!important;background:rgba(255,255,255,.55)!important}
+.admin-list-row>div:last-child{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:3px}
+.admin-list-row button{border-radius:999px!important;padding:8px 11px!important;background:rgba(245,239,220,.72)!important}
+.admin-card input:not([type=file]),.admin-card textarea,.admin-card select{border-radius:14px!important;background:rgba(255,255,255,.78)!important}
+.primary-button,.soft-button,.danger-button{min-height:42px!important;transition:transform .15s ease,filter .15s ease!important}
+.primary-button:active,.soft-button:active,.danger-button:active{transform:scale(.98)}
+@media(max-width:700px){
+ .stories-rail{gap:13px!important;padding:9px 2px 14px!important}
+ .memory-bubble{flex-basis:84px!important;width:84px!important}
+ .memory-bubble .story-ring.snow-globe{width:74px!important;height:74px!important}
+ .admin-columns{gap:12px!important}
+ .admin-card,.admin-login-card{padding:17px!important;border-radius:20px!important}
+ .admin-list-row{align-items:flex-start!important;flex-wrap:wrap!important}
+ .admin-list-row>div:last-child{width:100%;justify-content:flex-start!important}
+ .story-editor-controls{display:grid!important;grid-template-columns:1fr 1fr!important}
+ .story-editor-controls>label{min-width:0!important}
+ .story-viewer{padding:10px!important}
+ .story-viewer-card{width:min(420px,100%)!important;height:min(760px,88dvh)!important;border-radius:23px!important}
+}
+@media(prefers-reduced-motion:reduce){.memory-bubble,.project-detail-card,.primary-button,.soft-button,.danger-button{transition:none!important}}
+
+
+/* Visual refinement: pure white canvas, restrained typography and quiet frosted glass. */
+:root{--ink:#292a28;--muted:#777a76;--line:rgba(38,42,38,.09);--glass:rgba(255,255,255,.78);--shadow:0 7px 24px rgba(30,35,30,.045)}
+html,body{background:#fff!important;color:#292a28}
+body{background:#fff!important}
+main,section,.section-shell,.annual-team-unified,.annual-event-section,.team-section-shell,#committeesSection,#projects,#gallery,.faq-section,.updates-section,.stories-section{background-color:#fff!important}
+.site-header.glass-panel{background:rgba(255,255,255,.84)!important;border:1px solid rgba(30,35,30,.07)!important;box-shadow:0 4px 18px rgba(25,30,25,.035)!important;-webkit-backdrop-filter:blur(10px)!important;backdrop-filter:blur(10px)!important}
+.site-header,.main-nav a,.brand b,.section-heading h2,.hero-copy h1,.intro h1,.page-intro h1,.annual-event-copy h2,.feature-card h3,.committee-card h3,.project-card h2,.person-content h3{font-weight:500!important}
+.main-nav a{font-weight:500!important;transition:color .22s ease,opacity .22s ease!important}
+h1,h2,h3,h4,strong,b{font-weight:550}
+p,.hero-copy>p,#homeText{font-weight:400!important}
+.eyebrow,.section-kicker,.annual-event-kicker,.story-author small{font-weight:500!important}
+button,.button,.hero-primary,.primary-button,.soft-button,.danger-button,.main-nav a,.header-tool-button,.menu-toggle,.story-arrow,.story-close,.story-sound-toggle,.story-pause-toggle,.story-like-button{-webkit-tap-highlight-color:transparent}
+button:not(.story-bubble):not(.story-like-button),.header-tool-button,.menu-toggle,.main-nav a,.social-links a,.hero-social-links a{box-shadow:none!important}
+button::before,button::after,.hero-primary::before,.hero-primary::after,.primary-button::before,.primary-button::after,.soft-button::before,.soft-button::after{filter:none!important}
+.hero-primary,.primary-button,.soft-button,.danger-button{border-radius:999px!important;box-shadow:none!important;font-weight:500!important}
+.social-links{gap:16px!important;margin-left:-7px!important}.social-links a{width:39px!important;height:39px!important}
+.hero-social-links{gap:12px!important;margin-left:-5px!important}.hero-social-links a{width:39px!important;height:39px!important}.hero-social-links img{width:100%!important;height:100%!important;object-fit:contain!important}
+.memory-bubble,.story-bubble{width:72px!important;min-width:72px!important;flex:0 0 72px!important;padding:0!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important}
+.memory-bubble-title,.memory-story-count,.globe-snow{display:none!important}
+.memory-bubble .snow-globe,.story-ring.snow-globe{display:block!important;width:66px!important;height:66px!important;border-radius:50%!important;overflow:hidden!important;padding:0!important;background:#fff!important;border:1px solid rgba(65,75,64,.16)!important;box-shadow:none!important;position:relative!important}
+.memory-bubble .snow-globe img,.story-ring.snow-globe img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important;filter:none!important}
+.stories-rail{gap:12px!important;align-items:center!important}
+.story-viewer{background:rgba(20,24,22,.76)!important;backdrop-filter:blur(6px)!important;-webkit-backdrop-filter:blur(6px)!important}
+.story-viewer-card{border-radius:18px!important;box-shadow:none!important;border:1px solid rgba(255,255,255,.22)!important}
+.story-arrow{position:fixed!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;z-index:20!important;width:38px!important;height:44px!important;padding:0!important;display:grid!important;place-items:center!important;border:0!important;border-radius:12px!important;color:#fff!important;background:rgba(255,255,255,.14)!important;box-shadow:none!important;backdrop-filter:blur(5px)!important;-webkit-backdrop-filter:blur(5px)!important;font-size:26px!important;font-weight:400!important}
+.story-prev{left:max(5mm,calc(50% - 250px))!important}.story-next{right:max(5mm,calc(50% - 250px))!important}.story-arrow[hidden]{display:none!important}
+.story-topbar{background:transparent!important;box-shadow:none!important}
+.story-sound-toggle,.story-pause-toggle,.story-close{width:36px!important;height:36px!important;border-radius:50%!important;background:rgba(255,255,255,.15)!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:none!important;backdrop-filter:blur(5px)!important;-webkit-backdrop-filter:blur(5px)!important}
+.story-progress span{border-radius:999px!important}
+.project-detail-card,.event-row.project-detail-card,.admin-card,.admin-login-card,.admin-subsection{background:rgba(255,255,255,.78)!important;border:1px solid rgba(36,42,36,.07)!important;box-shadow:0 5px 18px rgba(30,35,30,.035)!important;backdrop-filter:blur(9px)!important;-webkit-backdrop-filter:blur(9px)!important}
+@media(min-width:701px){.site-header.glass-panel{-webkit-backdrop-filter:blur(9px)!important;backdrop-filter:blur(9px)!important}}
+@media(max-width:700px){.social-links{margin-left:-5px!important}.hero-social-links{margin-left:-5px!important}.story-prev{left:5mm!important}.story-next{right:5mm!important}}
+@media(prefers-reduced-motion:no-preference){.story-arrow,.story-sound-toggle,.story-pause-toggle,.story-close,.memory-bubble,.main-nav a{transition:background .2s ease,opacity .2s ease,transform .2s ease!important}.memory-bubble:active{transform:scale(.96)!important}}
+
+
+/* Administrator workspace: touch-first navigation and focused editing layout. */
+body.admin-page{background:#fff!important;color:#292a28!important}
+body.admin-page .admin-main{width:min(1220px,calc(100% - 36px));margin:28px auto 70px}
+body.admin-page .site-header{position:relative;top:auto;margin:12px auto;width:min(1220px,calc(100% - 36px));min-height:64px;padding:10px 18px;border-radius:19px;background:rgba(255,255,255,.9)!important;border:1px solid rgba(38,42,38,.08)!important;box-shadow:0 4px 18px rgba(30,35,30,.035)!important;backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important}
+body.admin-page .site-header .brand img{width:42px;height:42px}
+body.admin-page .admin-back{font-size:12px;font-weight:500;color:#80652d}
+body.admin-page #adminWorkspace>.admin-tabs{
+ position:sticky;top:0;z-index:50;display:flex;gap:7px;align-items:center;
+ width:100%;padding:10px max(16px,calc((100vw - 1220px)/2));
+ overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;
+ background:rgba(255,255,255,.9);border-block:1px solid rgba(38,42,38,.07);
+ -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+body.admin-page #adminWorkspace>.admin-tabs::-webkit-scrollbar{display:none}
+body.admin-page #adminWorkspace>.admin-tabs button{
+ flex:0 0 auto;min-height:40px;padding:9px 15px;border-radius:999px;
+ border:1px solid rgba(40,44,40,.09)!important;background:rgba(255,255,255,.7)!important;
+ color:#5f625e!important;box-shadow:none!important;text-shadow:none!important;
+ font-size:12px;font-weight:500!important;white-space:nowrap;cursor:pointer;
+}
+body.admin-page #adminWorkspace>.admin-tabs button.active{
+ color:#76591e!important;background:#f7f1e4!important;border-color:#e8ddc4!important;
+}
+body.admin-page .admin-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 22px;padding:13px 15px;border:1px solid rgba(38,42,38,.07);border-radius:16px;background:rgba(255,255,255,.76);font-size:12px}
+body.admin-page .admin-toolbar>span{font-weight:500;color:#62655f}
+body.admin-page .admin-intro{padding:10px 2px 20px}
+body.admin-page .admin-intro h1{font-size:clamp(28px,4vw,42px);font-weight:500;letter-spacing:-.04em}
+body.admin-page .admin-intro p{max-width:760px;font-size:14px;line-height:1.65;color:#777a76}
+body.admin-page .storage-warning,body.admin-page .admin-notice{border-radius:15px;padding:14px 16px;font-size:12px;line-height:1.6}
+body.admin-page .admin-columns{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+body.admin-page .admin-card,body.admin-page .admin-login-card,body.admin-page .admin-subsection{
+ border-radius:20px!important;padding:22px!important;background:rgba(255,255,255,.82)!important;
+ border:1px solid rgba(40,44,40,.08)!important;box-shadow:0 5px 20px rgba(30,35,30,.035)!important;
+ -webkit-backdrop-filter:blur(10px)!important;backdrop-filter:blur(10px)!important;
+}
+body.admin-page .admin-card h2{font-size:18px;font-weight:550;letter-spacing:-.025em;margin:0 0 17px}
+body.admin-page .admin-card label{display:block;margin:0 0 14px;font-size:12px;font-weight:500;color:#555a54}
+body.admin-page .admin-card input:not([type=file]),body.admin-page .admin-card textarea,body.admin-page .admin-card select{
+ display:block;width:100%;min-height:45px;margin-top:7px;padding:11px 13px;
+ border-radius:12px!important;border:1px solid rgba(48,55,47,.12)!important;
+ background:rgba(255,255,255,.92)!important;box-shadow:none!important;color:#292d28;font-size:14px;
+}
+body.admin-page .admin-card textarea{min-height:94px;resize:vertical;line-height:1.5}
+body.admin-page .admin-card input:focus,body.admin-page .admin-card textarea:focus,body.admin-page .admin-card select:focus{
+ outline:3px solid rgba(184,148,72,.16);border-color:#c9ae76!important
+}
+body.admin-page .admin-card input[type=file]{display:block;width:100%;max-width:100%;margin-top:7px;padding:10px;border:1px dashed rgba(70,78,67,.2);border-radius:12px;background:#fafaf8;font-size:12px}
+body.admin-page .form-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+body.admin-page .form-actions button,body.admin-page .admin-card>.primary-button,body.admin-page .admin-card>.soft-button{
+ min-height:44px;padding:11px 17px;border-radius:12px!important;font-size:13px;font-weight:500;
+}
+body.admin-page .admin-card .primary-button{background:#f4eddd!important;color:#76591e!important;border:1px solid #e9ddc3!important;box-shadow:none!important}
+body.admin-page .admin-card .soft-button{background:#f5f6f3!important;color:#555b53!important;border:1px solid #e8eae5!important;box-shadow:none!important}
+body.admin-page .admin-card .danger-button{background:#fff5f3!important;color:#9a4f46!important;border:1px solid #f0dfdc!important;box-shadow:none!important}
+body.admin-page .admin-list{display:grid;gap:9px}
+body.admin-page .admin-list-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px!important;border:1px solid rgba(45,52,43,.08)!important;border-radius:14px!important;background:#fff!important}
+body.admin-page .admin-list-row>div:last-child{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+body.admin-page .admin-list-row button{min-height:36px;padding:8px 11px;border:1px solid #e8e8e3!important;border-radius:10px!important;background:#f8f8f5!important;color:#555!important;box-shadow:none!important;font-size:11px}
+body.admin-page .admin-help{font-size:12px;line-height:1.55;color:#777d75}
+body.admin-page .admin-photo-grid{gap:14px}
+body.admin-page .photo-setting{min-width:0}
+body.admin-page .form-preview,body.admin-page .wide-preview{max-width:100%;border-radius:13px}
+body.admin-page .mobile-dock{display:none!important}
+body.admin-page .admin-tab[hidden],body.admin-page #adminHeaderTabs[hidden]{display:none!important}
+@media(max-width:760px){
+ body.admin-page .site-header{width:calc(100% - 20px);margin:10px auto 8px;padding:8px 12px;min-height:56px;border-radius:16px}
+ body.admin-page .site-header .brand{min-width:0;gap:8px}
+ body.admin-page .site-header .brand img{width:36px;height:36px}
+ body.admin-page .site-header .brand b{font-size:10px}
+ body.admin-page .site-header .brand small{font-size:9px}
+ body.admin-page .admin-back{font-size:11px;white-space:nowrap}
+ body.admin-page #adminWorkspace>.admin-tabs{top:0;padding:9px 10px;gap:7px}
+ body.admin-page #adminWorkspace>.admin-tabs button{min-height:42px;padding:10px 14px;font-size:12px}
+ body.admin-page .admin-main{width:calc(100% - 22px);margin:16px auto 40px}
+ body.admin-page .admin-toolbar{position:relative;margin:0 0 16px;padding:11px 12px;font-size:11px;border-radius:13px}
+ body.admin-page .admin-toolbar .soft-button{min-height:38px;padding:8px 13px;border-radius:10px!important}
+ body.admin-page .admin-intro{padding:4px 2px 14px}
+ body.admin-page .admin-intro .eyebrow{font-size:10px;letter-spacing:.13em}
+ body.admin-page .admin-intro h1{font-size:30px;line-height:1.12;margin:8px 0}
+ body.admin-page .admin-intro p{font-size:12px;line-height:1.55;margin:7px 0}
+ body.admin-page .storage-warning{padding:12px 13px;margin:0 0 12px;font-size:11px}
+ body.admin-page .admin-notice{margin:10px 0;padding:12px}
+ body.admin-page .admin-columns{display:flex;flex-direction:column;gap:12px}
+ body.admin-page .admin-columns>.admin-card{width:100%;min-width:0}
+ body.admin-page .admin-card,body.admin-page .admin-login-card,body.admin-page .admin-subsection{padding:16px!important;border-radius:17px!important}
+ body.admin-page .admin-card h2{font-size:16px;margin-bottom:14px}
+ body.admin-page .admin-card label{font-size:12px;margin-bottom:12px}
+ body.admin-page .admin-card input:not([type=file]),body.admin-page .admin-card textarea,body.admin-page .admin-card select{min-height:46px;font-size:16px;padding:11px 12px;border-radius:12px!important}
+ body.admin-page .admin-card textarea{min-height:100px}
+ body.admin-page .admin-card input[type=file]{font-size:12px;padding:11px}
+ body.admin-page .form-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ body.admin-page .form-actions button,body.admin-page .admin-card>.primary-button,body.admin-page .admin-card>.soft-button{width:100%;min-height:46px;padding:11px 9px;font-size:12px}
+ body.admin-page .form-actions button[type=submit],body.admin-page .form-actions .primary-button{grid-column:1/-1}
+ body.admin-page .admin-list{gap:8px}
+ body.admin-page .admin-list-row{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:12px!important;border-radius:13px!important}
+ body.admin-page .admin-list-row>div:last-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:100%}
+ body.admin-page .admin-list-row button{min-height:40px;width:100%;font-size:12px}
+ body.admin-page .admin-photo-grid{grid-template-columns:1fr;gap:12px}
+ body.admin-page .analytics-heading{display:flex;align-items:flex-start;gap:8px;flex-direction:column}
+ body.admin-page .analytics-columns{display:block}
+ body.admin-page .story-editor-controls{grid-template-columns:1fr 1fr}
+ body.admin-page .story-editor-controls>label{padding:10px!important}
+ body.admin-page .story-editor-stage{width:100%}
+ body.admin-page .admin-push-setup{padding:12px;border-radius:13px;background:#f8f8f5}
+ body.admin-page .upload-label{display:flex;align-items:center;justify-content:center;min-height:46px}
+ body.admin-page .admin-login-wrap{width:calc(100% - 24px);margin:12vh auto 50px}
+ body.admin-page .admin-login-card{padding:21px!important}
+ body.admin-page .admin-login-card .primary-button{width:100%;min-height:48px}
+}
+@media(min-width:761px) and (max-width:1050px){
+ body.admin-page .admin-columns{grid-template-columns:1fr}
+ body.admin-page #adminWorkspace>.admin-tabs{padding-inline:16px}
+}
+@media(prefers-reduced-motion:no-preference){
+ body.admin-page .admin-card,body.admin-page .admin-list-row,body.admin-page .admin-tabs button{transition:border-color .18s ease,background .18s ease,transform .18s ease!important}
+ body.admin-page .admin-list-row:hover{border-color:rgba(184,148,72,.3)!important}
+}
+@media(prefers-reduced-motion:reduce){body.admin-page *{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Gallery editor proportions: balanced split on desktop, stacked on phones. */
+body.admin-page #tab-gallery>.admin-columns{display:grid!important;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)!important;gap:18px!important;align-items:start!important}
+body.admin-page #tab-gallery #galleryForm,body.admin-page #tab-gallery>.admin-columns>.admin-card{min-width:0!important;width:100%!important}
+body.admin-page #tab-gallery #galleryPreview{display:block;width:100%;max-width:100%;max-height:300px;object-fit:contain;margin:12px auto 2px;border-radius:14px;background:#f7f7f4}
+body.admin-page #tab-gallery .gallery-admin-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+body.admin-page #tab-gallery .gallery-admin-list>*{min-width:0;max-width:100%}
+body.admin-page #tab-gallery .gallery-admin-list img{display:block;width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;border-radius:12px}
+body.admin-page #tab-gallery .gallery-admin-list button{min-height:38px;border-radius:10px!important}
+@media(min-width:1100px){body.admin-page #tab-gallery .gallery-admin-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){
+ body.admin-page #tab-gallery>.admin-columns{display:flex!important;flex-direction:column!important;gap:12px!important}
+ body.admin-page #tab-gallery #galleryForm,body.admin-page #tab-gallery>.admin-columns>.admin-card{width:100%!important}
+ body.admin-page #tab-gallery .gallery-admin-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ body.admin-page #tab-gallery #galleryPreview{max-height:230px}
+}
+@media(max-width:360px){body.admin-page #tab-gallery .gallery-admin-list{grid-template-columns:1fr}}
+/* Keep the existing gallery action button styling unchanged. */
+
+
+
+/* ── Calm liquid-glass visual system · whole site ── */
+:root{
+ --gc-ink:#343832;--gc-muted:#777d74;--gc-line:rgba(78,88,73,.105);
+ --gc-glass:rgba(255,255,255,.72);--gc-glass-strong:rgba(255,255,255,.86);
+ --gc-gold:#b99a5c;--gc-gold-soft:#f5efdf;--gc-radius:24px;
+ --gc-shadow:0 12px 38px rgba(48,57,45,.055),inset 0 1px 0 rgba(255,255,255,.82);
+}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body:not(.admin-page){
+ color:var(--gc-ink);
+ font-weight:400;
+ letter-spacing:-.012em;
+ -webkit-font-smoothing:antialiased;
+ text-rendering:optimizeLegibility;
+}
+body:not(.admin-page) :is(h1,h2,h3,h4,strong,b,.brand b,.main-nav a,.dock-link){
+ font-weight:500!important;
+ letter-spacing:-.035em;
+}
+body:not(.admin-page) :is(p,li,label,small){font-weight:400}
+body:not(.admin-page) .site-header{
+ background:rgba(255,255,255,.68)!important;
+ border:1px solid rgba(255,255,255,.82)!important;
+ box-shadow:0 8px 30px rgba(52,62,49,.055),inset 0 1px 0 rgba(255,255,255,.9)!important;
+ -webkit-backdrop-filter:blur(24px) saturate(155%);
+ backdrop-filter:blur(24px) saturate(155%);
+ border-radius:22px!important;
+}
+body:not(.admin-page) .brand b{font-weight:500!important}
+body:not(.admin-page) .main-nav a,body:not(.admin-page) .subpage-nav a{
+ font-weight:450!important;transition:background .22s ease,color .22s ease,transform .22s ease;
+}
+body:not(.admin-page) .main-nav a:hover,body:not(.admin-page) .subpage-nav a:hover{
+ background:rgba(245,239,223,.72);transform:translateY(-1px)
+}
+body:not(.admin-page) :is(.glass-panel,.section-shell,.faq-group,.faq-item,.idea-section,.project-card,.team-card,.update-item,.empty-state,.ideas-form-section){
+ background:var(--gc-glass)!important;
+ border:1px solid rgba(255,255,255,.88)!important;
+ box-shadow:var(--gc-shadow)!important;
+ -webkit-backdrop-filter:blur(20px) saturate(145%);
+ backdrop-filter:blur(20px) saturate(145%);
+}
+body:not(.admin-page) :is(.section-shell,.faq-group,.idea-section,.ideas-form-section,.empty-state){
+ border-radius:var(--gc-radius)!important;
+}
+body:not(.admin-page) :is(.page-intro,.faq-hero,.ideas-intro){
+ background:linear-gradient(135deg,rgba(255,255,255,.8),rgba(250,248,241,.66))!important;
+ border:1px solid rgba(255,255,255,.9);
+ border-radius:28px;
+ box-shadow:var(--gc-shadow);
+}
+body:not(.admin-page) :is(.page-intro h1,.faq-hero h1,.ideas-intro h1,.faq-hero-copy h1){
+ font-weight:500!important;line-height:1.08;letter-spacing:-.055em!important;
+}
+body:not(.admin-page) .eyebrow{
+ color:#a18a5c!important;font-weight:500!important;letter-spacing:.14em!important;
+}
+body:not(.admin-page) :is(button,.button,a.hero-primary){
+ transition:transform .2s ease,background-color .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+body:not(.admin-page) :is(button,.button,a.hero-primary):active{transform:scale(.985)}
+body:not(.admin-page) :is(input,textarea,select){
+ border-radius:14px!important;border:1px solid var(--gc-line)!important;
+ background:rgba(255,255,255,.78)!important;box-shadow:inset 0 1px 2px rgba(45,55,42,.025)!important;
+}
+body:not(.admin-page) :is(input,textarea,select):focus{
+ outline:3px solid rgba(185,154,92,.14)!important;border-color:rgba(185,154,92,.48)!important;
+}
+body:not(.admin-page) .hero-primary{
+ border-radius:999px!important;background:linear-gradient(135deg,#d9c18e,#b99a5c)!important;
+ color:#fff!important;box-shadow:0 8px 20px rgba(160,129,69,.16)!important;font-weight:500!important;
+}
+body:not(.admin-page) .mobile-dock{
+ background:rgba(255,255,255,.74)!important;
+ border:1px solid rgba(255,255,255,.9)!important;
+ box-shadow:0 8px 28px rgba(42,51,40,.09),inset 0 1px 0 #fff!important;
+ -webkit-backdrop-filter:blur(24px) saturate(160%)!important;
+ backdrop-filter:blur(24px) saturate(160%)!important;
+ border-radius:24px!important;
+}
+body:not(.admin-page) .dock-link{font-weight:450!important}
+body:not(.admin-page) .dock-link.is-active{color:#987a43!important}
+body:not(.admin-page) .site-footer{font-weight:400;color:#858a82}
+body:not(.admin-page) img{image-rendering:auto}
+@media(min-width:761px){
+ body:not(.admin-page) .page-main,body:not(.admin-page) .faq-main,body:not(.admin-page) .ideas-main{
+  padding-top:clamp(28px,4vw,58px);
+ }
+ body:not(.admin-page) .section-shell{padding:clamp(22px,3vw,38px)}
+}
+@media(max-width:760px){
+ body:not(.admin-page) .site-header{
+  border-radius:18px!important;background:rgba(255,255,255,.78)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);
+ }
+ body:not(.admin-page) :is(.page-intro,.faq-hero,.ideas-intro){border-radius:22px}
+ body:not(.admin-page) :is(.section-shell,.faq-group,.idea-section,.ideas-form-section){border-radius:19px!important}
+ body:not(.admin-page) .mobile-dock{border-radius:21px!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.admin-page) :is(.section-shell,.faq-group,.idea-section,.project-card,.team-card,.update-item){
+  transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease;
+ }
+ body:not(.admin-page) :is(.project-card,.team-card,.update-item):hover{
+  transform:translateY(-3px);border-color:rgba(185,154,92,.24)!important;
+  box-shadow:0 16px 38px rgba(48,57,45,.075),inset 0 1px 0 #fff!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ body:not(.admin-page) *,body:not(.admin-page) *::before,body:not(.admin-page) *::after{transition:none!important;animation:none!important}
+}

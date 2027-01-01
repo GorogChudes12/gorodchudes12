@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1600" viewBox="0 0 900 1600">
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#f8ead2"/><stop offset=".52" stop-color="#fff8ed"/><stop offset="1" stop-color="#ead8b8"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#fffdf5" stop-opacity=".95"/><stop offset="1" stop-color="#fffdf5" stop-opacity="0"/></radialGradient>
+ <linearGradient id="pine" x2="1" y2="1"><stop stop-color="#526b4b"/><stop offset="1" stop-color="#1f382c"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="26"/></filter>
+</defs>
+<rect width="900" height="1600" fill="url(#bg)"/>
+<circle cx="340" cy="320" r="280" fill="url(#glow)"/><circle cx="700" cy="700" r="230" fill="#fff" opacity=".22" filter="url(#blur)"/>
+<g fill="#fff" opacity=".7"><circle cx="120" cy="210" r="5"/><circle cx="470" cy="170" r="4"/><circle cx="580" cy="430" r="6"/><circle cx="230" cy="720" r="4"/><circle cx="770" cy="980" r="5"/><circle cx="390" cy="1210" r="4"/></g>
+<g stroke="url(#pine)" stroke-width="8" stroke-linecap="round" fill="none">
+ <path d="M900 0 C790 120 820 260 900 370 M900 230 C790 280 770 360 720 430 M900 430 C790 450 770 560 690 630 M900 650 C790 680 780 790 690 850 M900 900 C790 940 780 1050 700 1120 M900 1180 C790 1210 780 1320 700 1390"/>
+ <path d="M0 0 C90 100 90 200 0 300 M0 240 C110 290 120 380 190 440 M0 520 C110 570 120 660 200 720 M0 1250 C100 1320 100 1410 0 1500"/>
+</g>
+<g stroke="#6e835e" stroke-width="4" stroke-linecap="round">
+ <path d="M900 70l-110 25m90 40-120-5m130 90-115-35m90 140-130-15m120 130-135-50m120 160-140-15m130 140-140-55m120 160-145-20m120 160-145-55m110 165-140-20m-700-1050 110 35M0 380l120 15M0 650l130 45M0 1390l110 20"/>
+</g>
+<g fill="#c99a3b" stroke="#f8e6b9" stroke-width="7">
+ <circle cx="790" cy="300" r="46"/><circle cx="720" cy="780" r="33"/><circle cx="820" cy="1110" r="42"/><circle cx="120" cy="570" r="25"/>
+</g>
+<g fill="#fff5d8" opacity=".9"><circle cx="790" cy="286" r="8"/><circle cx="720" cy="768" r="6"/><circle cx="820" cy="1096" r="8"/></g>
+<path d="M0 1450 Q200 1380 410 1460 T900 1430V1600H0Z" fill="#fffaf0" opacity=".92"/>
+<g fill="#fff" opacity=".75"><circle cx="180" cy="1500" r="8"/><circle cx="450" cy="1480" r="6"/><circle cx="670" cy="1530" r="9"/></g>
+</svg>
